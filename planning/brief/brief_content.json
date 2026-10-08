@@ -1,0 +1,127 @@
+[
+  {
+    "title": "1 데이터와 사진",
+    "lead": "KSDD2 실제 산업 사진으로 먼저 검증한다.",
+    "blocks": [
+      {
+        "kind": "figure",
+        "name": "actual_photos",
+        "caption": "박스는 데이터 제공자의 불량 위치 정답이다. AI 탐지 결과는 검증 전이다."
+      },
+      {
+        "kind": "table",
+        "headers": [
+          "전체 사진",
+          "정상",
+          "불량"
+        ],
+        "rows": [
+          [
+            "3,335장",
+            "2,979장",
+            "356장"
+          ]
+        ],
+        "widths": [
+          5.65,
+          5.65,
+          5.7
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "사진과 불량 위치 정답을 함께 사용한다. M&C 자체 제품 사진은 확보 후 추가한다."
+      },
+      {
+        "kind": "h",
+        "text": "사진을 정리하는 순서"
+      },
+      {
+        "kind": "figure",
+        "name": "cleaning",
+        "caption": "사진별로 ID와 출처 및 정상 여부와 용도를 기록한다."
+      },
+      {
+        "kind": "source",
+        "text": "사진: Kolektor Group · ViCoS Lab / KSDD2 / CC BY-NC-SA 4.0",
+        "url": "https://www.vicos.si/resources/kolektorsdd2/"
+      }
+    ]
+  },
+  {
+    "title": "2 처리와 탐지 원리",
+    "lead": "DINOv3가 읽은 모양과 질감의 특징을 정상 제품과 비교한다.",
+    "blocks": [
+      {
+        "kind": "figure",
+        "name": "preprocessing",
+        "caption": "불량사진 12071의 원본과 실제 크기 맞춤 처리 및 확대 보기"
+      },
+      {
+        "kind": "p",
+        "text": "사진 비율을 유지해 448 × 448 크기로 맞추고 색상 값을 같은 기준으로 정리한다."
+      },
+      {
+        "kind": "figure",
+        "name": "principle",
+        "caption": "정상 사진의 특징을 저장해 두고 검사 사진의 특징과 비교한다."
+      },
+      {
+        "kind": "list",
+        "items": [
+          "정상 사진 → DINOv3 특징 추출 → 정상 기준 저장",
+          "새 사진 → 같은 특징 추출 → 정상과 다른 부위 표시",
+          "검수자 → 원본과 표시를 비교 → 유형과 상태 확인"
+        ]
+      },
+      {
+        "kind": "h",
+        "text": "현재 PC에서 시작한다"
+      },
+      {
+        "kind": "p",
+        "text": "DINOv3 Small을 고정해 사용한다. 모델 전체 재학습 없이 정상 특징을 모은다. 개발 기준은 RTX 4070 Ti 12GB다."
+      },
+      {
+        "kind": "source",
+        "text": "DINOv3 공식 모델과 사용 안내",
+        "url": "https://github.com/facebookresearch/dinov3"
+      }
+    ]
+  },
+  {
+    "title": "3 검수와 보고서",
+    "lead": "의심 부위는 AI가 제안하고 최종 확인은 검수자가 한다.",
+    "blocks": [
+      {
+        "kind": "figure",
+        "name": "inspection_screen",
+        "caption": "목표 화면 구성안  주황색 표시는 데이터 정답을 사용한 설명 예시다."
+      },
+      {
+        "kind": "p",
+        "text": "보고서에는 사진과 표시 부위, 확인한 유형, 메모, 확인자와 시점을 저장한다. 원인은 근거가 있을 때 후보로 제시한다."
+      },
+      {
+        "kind": "h",
+        "text": "개발 순서"
+      },
+      {
+        "kind": "figure",
+        "name": "build_flow",
+        "caption": "각 단계의 결과와 선택 이유 및 실패 사례를 기록한다."
+      },
+      {
+        "kind": "list",
+        "items": [
+          "화면은 한국어·영어·베트남어를 지원한다. 번역은 언어·업무 검수와 현지 확인을 거친다.",
+          "발표는 실제 사진·검사 결과·보고서를 보여준다. 서버 접속이나 현지 노트북 실행은 사전에 확인한다."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "현재는 하네스와 UI 시작 코드가 준비돼 있다. 실제 탐지 성능과 현지 용어 검수는 다음 단계다."
+      }
+    ]
+  }
+]
