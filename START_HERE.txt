@@ -1,0 +1,33 @@
+주제 1 개발 시작 패키지 2026-10-08
+
+이 패키지는 개발 명세와 연결되는 실행 가능한 데이터 검사 및 실험 하네스와 3개 언어 검수 UI 시작 코드입니다.
+완료된 공장 제품이 아닙니다. PyTorch 및 모델 가중치가 설치되지 않은 상태에서 ML 경로를 실행 검증하지 않았습니다.
+같이 전달한 개발 명세의 단계별 완료 조건을 따라 개발하십시오.
+
+1. Python 3.12 프로젝트 전용 가상환경을 만들고 requirements-core.txt를 설치합니다.
+2. PyTorch 공식 설치 조합으로 torch와 torchvision을 설치하고 pip check 및 GPU preflight를 실행합니다.
+3. KSDD2를 공식 배포처에서 내려받아 data/raw/KolektorSDD2/train 및 test에 풉니다.
+   정상/불량 이미지를 그대로 보존합니다. <id>.png 와 <id>_GT.png 쌍입니다.
+4. DINOv3 공식 저장소를 vendor/dinov3에 확보하고 접근 조건에 따라 받은 Small 가중치를 models에 둡니다.
+   DINOv2 대체 구성은 별도 configs/dinov2.json입니다. 모델 대체를 기록하고 결과를 섞지 않습니다.
+5. 아래 명령을 이 디렉터리에서 실행합니다. Python 명령은 가상환경 Python으로 바꿉니다.
+
+python -m unittest discover -s tests -v
+python harness.py --config configs/dinov3.json --stage audit
+python harness.py --config configs/dinov3.json --stage preflight
+python harness.py --config configs/dinov3.json --stage run
+python harness.py --config configs/dinov3.json --stage test --release-note "Selected on validation; see ADR record"
+python -m streamlit run app.py --server.address 127.0.0.1
+python harness.py --config configs/dinov3.json --stage locale
+python role_runner.py --endpoint http://127.0.0.1:8080 --model-id ACTUAL_MODEL_AND_REVISION --language all
+
+run 단계는 validation까지만 평가합니다. 공식 test는 선택 완료 후 별도 test 명령으로 평가합니다.
+하네스는 모델 또는 데이터가 없으면 FAILED로 중단합니다. 가짜 결과로 성공 처리하지 않습니다.
+로그에는 설정, 데이터/코드/가중치 해시, Python 및 패키지 버전, 단계 상태, 지표와 실행시간이 남습니다.
+UI 시작 코드는 이미 계산된 validation 결과를 보고 사람이 유형/메모를 확인하는 경로입니다.
+role_runner는 별도로 실행한 로컬 llama.cpp 호환 서버에 번역 검수 6개 역할을 요청합니다. 서버와 모델은 자동 설치하지 않습니다.
+입력/응답/오류와 수정 이유를 기록하며 의미 검수에 미확인 항목이 있으면 승인을 만들지 않습니다.
+새 사진 업로드 분석, 권한별 API, 승인자 인증, 지식 검색, PDF 내보내기, 배포 보호는 명세의 후속 구현 항목입니다.
+베트남어 번역은 현지 검수자 확인 전 초안입니다. 프로토타입 서버를 인터넷에 그대로 공개하지 마십시오.
+
+코어 검증은 tests 및 verification.json 참고. 실제 탐지 정확도/VRAM/지연시간은 아직 측정되지 않았습니다.

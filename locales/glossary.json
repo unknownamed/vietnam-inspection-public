@@ -1,0 +1,10 @@
+{
+  "status":"DRAFT_NEEDS_FACTORY_REVIEW",
+  "terms":[
+    {"code":"scratch","ko":"긁힘","en":"Scratch","vi":"Vết xước","review_note":"Confirm factory defect naming and image examples"},
+    {"code":"dent","ko":"찍힘","en":"Dent","vi":"Vết lõm","review_note":"Confirm distinction from indentation and impact mark"},
+    {"code":"burr","ko":"버","en":"Burr","vi":"Ba via","review_note":"Confirm local spelling ba via or ba-via and process usage"},
+    {"code":"part","ko":"부품","en":"Part","vi":"Chi tiết","review_note":"Factory may use linh kiện or mã hàng; confirm actual field"},
+    {"code":"normal","ko":"정상","en":"Normal","vi":"Đạt","review_note":"Đạt means pass; use only for inspector-confirmed/reference status. Never use for no anomaly detected"}
+  ]
+}

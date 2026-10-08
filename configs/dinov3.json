@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": {"name": "ksdd2", "root": "data/raw/KolektorSDD2", "strict_counts": true},
+  "seed": 42,
+  "calibration_fraction": 0.2,
+  "validation_fraction": 0.2,
+  "encoder": {"family": "dinov3", "name": "dinov3_vits16", "repo": "vendor/dinov3", "checkpoint": "models/dinov3_vits16.pth", "patch_size": 16, "dimension": 384, "device": "cuda"},
+  "preprocess": {"version": "letterbox_v1", "size": 448, "normalization_mean": [0.485, 0.456, 0.406], "normalization_std": [0.229, 0.224, 0.225]},
+  "bank": {"reference_images": 64, "search_chunk": 4096},
+  "threshold": {"normal_quantile": 0.99, "image_score_quantile": 0.99},
+  "run_root": "runs",
+  "kb": "kb/entries.json",
+  "locale_default": "vi"
+}

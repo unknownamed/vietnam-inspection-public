@@ -1,0 +1,18 @@
+Prototype: bind localhost only. No public deployment has been performed.
+
+Local development:
+python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+
+School or factory server after authentication/authorization and backups are implemented:
+1. Confirm server OS, GPU/RAM and authorized data handling with its operator.
+2. Install a fresh environment from platform-specific lockfile.
+3. Copy compatible backbone code, authorized checkpoint, bank, thresholds, locale pack and reviewed KB.
+4. Check bundle_manifest checksums and run a fixed reference inspection.
+5. Put the application behind HTTPS, authentication and role authorization. Bind app to loopback.
+6. Have operator configure permitted VPN/access path. Private LAN does not imply overseas reachability.
+7. Test from an external network then Vietnam network. Prepare offline reference results/video.
+8. Versioned bundles, readiness check, backups and rollback must pass before a real inspector trial.
+
+Do not expose this prototype through public port forwarding or a tunnel as a substitute for auth.
+The server can keep inference on the RTX GPU and make a weak laptop just a browser client.
+Offline laptop requires its own compatible environment, weights and encoder; the normal bank alone is insufficient.

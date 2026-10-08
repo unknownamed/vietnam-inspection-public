@@ -1,0 +1,18 @@
+{
+ "checked_at":"2026-10-08", "scope":"Primary-source review; no claim that all packages were executed on this PC",
+ "choices":[
+  {"name":"DINOv3","role":"Frozen visual encoder","url":"https://github.com/facebookresearch/dinov3","license":"DINOv3 custom terms; checkpoint access required","decision":"Small first; no backbone training","runtime_tested":false},
+  {"name":"DINOv2","role":"Explicit fallback and comparison encoder","url":"https://github.com/facebookresearch/dinov2","license":"Apache-2.0 official model card","decision":"Public small checkpoint alternative","runtime_tested":false},
+  {"name":"AnomalyDINO","role":"Few-shot nearest normal patch method reference","url":"https://github.com/dammsi/AnomalyDINO","decision":"Use independently implemented patch-bank baseline; record differences from paper","runtime_tested":false},
+  {"name":"Anomalib","role":"PatchCore and AnomalyDINO baselines","url":"https://github.com/open-edge-platform/anomalib","license":"Apache-2.0","decision":"Separate baseline environment to avoid dependency coupling","runtime_tested":false},
+  {"name":"FiftyOne","role":"Near duplicate review and feature exploration","url":"https://docs.voxel51.com/brain.html","decision":"Optional EDA, not necessary for inference","runtime_tested":false},
+  {"name":"FAISS","role":"Large normal bank search","url":"https://github.com/facebookresearch/faiss/blob/main/INSTALL.md","decision":"Optional CPU; default exact numpy chunking on Windows","runtime_tested":false},
+  {"name":"LangGraph","role":"Persistent tool workflow and human interruption","url":"https://docs.langchain.com/oss/python/langgraph/overview","decision":"Upgrade option; initial deterministic CLI harness reduces dependencies","runtime_tested":false},
+  {"name":"MLflow","role":"Experiment registry","url":"https://mlflow.org/docs/latest/ml/tracking/","decision":"Optional upgrade from local JSON records; not required initially","runtime_tested":false},
+  {"name":"DVC","role":"Versioned data artifacts","url":"https://dvc.org/doc/start/data-management/data-versioning","decision":"Optional upgrade; never put raw datasets or weights directly into Git","runtime_tested":false},
+  {"name":"Streamlit","role":"Fast inspector workflow prototype","url":"https://docs.streamlit.io/","decision":"Current UI starter; production permissions and API require follow-up","runtime_tested":false},
+  {"name":"FastAPI","role":"Production service contract","url":"https://fastapi.tiangolo.com/deployment/docker/","decision":"Follow-up implementation for queue, authentication and uploads","runtime_tested":false},
+  {"name":"Docling","role":"Optional quality document ingestion","url":"https://docling-project.github.io/docling/usage/advanced_options/","decision":"Preparse verified documents; don't require OCR at inspection time","runtime_tested":false},
+  {"name":"llama.cpp","role":"Optional local multilingual wording","url":"https://github.com/ggml-org/llama.cpp","decision":"No mandatory LLM and no LLM training; constrained text only","runtime_tested":false}
+ ]
+}

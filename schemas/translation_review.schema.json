@@ -1,0 +1,10 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object",
+ "required":["language","role","content_sha256","reviewer_id","reviewed_at","review_method","status","findings"],
+ "properties":{
+  "language":{"enum":["ko","en","vi"]},"role":{"enum":["language_reviewer","domain_reviewer"]},"content_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+  "reviewer_id":{"type":"string","minLength":1},"reviewed_at":{"type":"string","format":"date-time"},"review_method":{"type":"string","minLength":1},"status":{"enum":["APPROVED","CHANGES_REQUESTED"]},
+  "findings":{"type":"array","items":{"type":"object","required":["key","severity","reason"],"properties":{"key":{"type":"string"},"severity":{"enum":["blocker","minor"]},"reason":{"type":"string"},"suggested_text":{"type":"string"}}}},
+  "model_id":{"type":["string","null"]},"prompt_sha256":{"type":["string","null"]},"glossary_version":{"type":"string"}
+ }
+}
