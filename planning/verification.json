@@ -1,0 +1,35 @@
+{
+  "checked_on": "2026-10-08",
+  "purpose": "Separate reader-first service planning document; existing specification and application unchanged",
+  "sections": 10,
+  "diagrams": 9,
+  "document_qa": {
+    "pages": 10,
+    "all_pages_visually_inspected": true,
+    "method": "Packaged render_docx.py rasterization with existing hidden Word PDF fallback; page PNG inspection at original detail",
+    "revision_check": "Unaffected pages match inspected renders by SHA256; changed pages inspected again",
+    "docx_sha256": "5e1209b4e570db1249cb695585703bf7c4c748acf92913c4352d2547d2fbfa79"
+  },
+  "html_qa": {
+    "desktop": {
+      "sections": 10,
+      "diagrams": 9,
+      "missingAnchors": 0,
+      "documentOverflow": false,
+      "textOverflow": 0,
+      "title": "주제 1 공장 외관 검사 서비스 기획서"
+    },
+    "mobile": {
+      "documentOverflow": false,
+      "readableSections": 10
+    },
+    "pageErrors": [],
+    "externalRequests": 0,
+    "anchorNavigation": "PASS"
+  },
+  "html_sha256": "b03da5ffb54369a106f543ae075180f1773085a6acadced85c8b6e4f83bfe678",
+  "content_scope": "Diagrams describe planned service workflow, not completed production deployment",
+  "model_evaluation": "NOT_RUN_IN_THIS_DOCUMENT_TASK",
+  "native_translation_review": "NOT_DONE",
+  "existing_tracked_files_modified": false
+}
