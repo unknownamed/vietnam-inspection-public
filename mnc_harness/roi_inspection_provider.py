@@ -64,6 +64,7 @@ class OwnedROIBackend(ABC):
     test_fixture=False
     @abstractmethod
     def admission(self)->VerifiedROIAdmission:...
+    def admission_for_request(self,request)->VerifiedROIAdmission:return self.admission()
     @abstractmethod
     def execute(self,request,image_path)->dict:...
     @abstractmethod
@@ -120,6 +121,7 @@ class OwnedROICropEngine(ABC):
     test_fixture=False
     @abstractmethod
     def admission(self)->VerifiedROIAdmission:...
+    def admission_for_request(self,request)->VerifiedROIAdmission:return self.admission()
     @abstractmethod
     def execute(self,request,crops:tuple[ImmutableROICrop,...])->dict:...
     @abstractmethod
@@ -134,6 +136,7 @@ class RegisteredROICropAdapter(OwnedROIBackend):
             raise ROIProviderUnavailable('roi_typed_owned_crop_engine_required')
         self.engine=engine;self.image_resolver=image_resolver;self.test_fixture=engine.test_fixture
     def admission(self):return self.engine.admission()
+    def admission_for_request(self,request):return self.engine.admission_for_request(deepcopy(request))
     def execute(self,request,image_path):
         if str(image_path)!=str(self.image_resolver(request['inspection_id'])):raise ROIError('roi_store_image_path_changed')
         return self.engine.execute(deepcopy(request),prepare_roi_crops(request,image_path))
@@ -155,8 +158,8 @@ def sha(value):return type(value) is str and len(value)==64 and all(c in '012345
 def pin(value):return type(value) is dict and set(value)=={'path','sha256'} and type(value['path']) is str and bool(value['path']) and sha(value['sha256'])
 
 
-def checked_admission(backend):
-    value=backend.admission()
+def checked_admission(backend,*,request=None):
+    value=backend.admission() if request is None else backend.admission_for_request(deepcopy(request))
     if (type(value) is not VerifiedROIAdmission or type(value.model_binding) is not ModelBinding
             or not sha(value.registration_sha256) or not pin(value.qualification_receipt)
             or value.use_scope not in ('development_review','validated_pilot')
@@ -242,9 +245,9 @@ class ROIInspectionJournal:
                 CREATE TABLE IF NOT EXISTS roi_provider_owner(id INTEGER PRIMARY KEY CHECK(id=1),token TEXT);
                 INSERT OR IGNORE INTO roi_provider_owner VALUES(1,NULL);''')
 
-    def admission(self):
+    def admission(self,request=None):
         if self.backend is None:raise ROIProviderUnavailable('roi_executor_not_registered')
-        return checked_admission(self.backend)
+        return checked_admission(self.backend,request=request)
 
     def readiness(self):
         try:
@@ -342,7 +345,7 @@ class ROIInspectionJournal:
         if (value['snapshot_sha256']!=digest(current.model_dump(mode='json')) or request['image']!=image
                 or request['roi_version']!=state['roi_version'] or request['roi_sha256']!=state['roi_sha256']
                 or request['store_binding_sha256']!=self.manual.binding_sha256):raise ROIError('roi_current_model_receipt_changed')
-        admission=self.admission()
+        admission=self.admission(request)
         if admission_document(admission)!=value['admission']:raise ROIError('roi_provider_registration_changed')
         proof=self.backend.verify(value['execution_receipt'],request)
         if canonical(project_execution(proof,request,admission))!=canonical(value['result']):raise ROIError('roi_retained_result_changed')
