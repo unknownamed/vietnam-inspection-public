@@ -1,7 +1,7 @@
-# 선정한 7B 체크포인트에서 제한된 추가 학습 진행
+# 7B 추가 학습 범위와 단계별 비교 계획 정리
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `0c576a8ec8400e91f98d983729d8467ec3104ddd`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `a5f56332bc3bf86ce5755e60de981c5e2daa4d67`
 
-Continue the qualified 7B checkpoint within a bounded comparison stage
+Add bounded 7B GPU settling trial and staged comparison notes
 
-원본 변경 경로 5개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 8개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
