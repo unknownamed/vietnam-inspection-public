@@ -1,7 +1,7 @@
-# 7B 상태 메시지를 한 번에 기록하고 D-FINE CPU 비교 범위 설정
+# D-FINE 후보를 CPU에서 별도로 비교하는 설정 추가
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `0259adf61d1b566f084bf28ae5d20de6e5d55c68`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `35cf5296d1719462d6cef822671868f32688617f`
 
-Publish atomic 7B quiet messages and bounded D-FINE CPU screening
+Add isolated 16-core D-FINE CPU screening profile
 
-원본 변경 경로 6개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 2개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
