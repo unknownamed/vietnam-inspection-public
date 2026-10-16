@@ -1,7 +1,7 @@
-# 학습 상태를 넘겨받아 검사 영역 후보를 교체할 수 있게 구성
+# 학습을 이어가고 DINO 후보의 실행 조건 확인
 
-2026-10-16 · mnc-inspection-harness · 원본 커밋 `c98b7c99368772771c259678a75d3fd223da8088`
+2026-10-16 · mnc-inspection-harness · 원본 커밋 `4445947e8a436641af89cb4d10f301c2d8f5296e`
 
-Preserve trained-state transfers and add swappable ROI candidate bundles
+Continue verified TRAIN and add DINO candidate execution checks
 
-원본 변경 경로 28개 중 이 단계에서 공개 파일의 추가·수정·삭제는 1개입니다.
+원본 변경 경로 29개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
