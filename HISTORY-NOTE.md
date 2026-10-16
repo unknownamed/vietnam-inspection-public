@@ -1,7 +1,7 @@
-# 중간 DINO 체크포인트를 고정 표본에서 비교
+# 추가 학습 범위와 후보 선택 기준 설정
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `a8aebb0ae196ce563789f8102f85f7e8221626cb`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `516275ef8091c50257968aaa2518248598bb89bf`
 
-Screen intermediate DINO checkpoints on a fixed comparison cohort
+Bound DINO follow-up training and evidence-based selection
 
-원본 변경 경로 15개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 11개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
