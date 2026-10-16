@@ -1,7 +1,7 @@
-# R18을 우선 후보로 선택하고 학습 세트에서만 개선 실험
+# 같은 157개 표본으로 R18 변경 효과 측정
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `fd68e99123bf26c9324353040766d959da7fad81`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `78fcc05e5349d711ca48dfaadc0bc4afa6160cc5`
 
-Select R18 development focus and run bounded TRAIN-only improvement
+Measure selected R18 improvement on the unchanged clean157 cohort
 
-원본 변경 경로 12개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 6개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
