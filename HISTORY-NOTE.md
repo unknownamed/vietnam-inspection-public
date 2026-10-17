@@ -1,7 +1,7 @@
-# 주조 부품 분류 결과를 확정 영역과 이중언어 보고서에 연결
+# 표면 위치 학습 결과를 기존 기록에서 확인
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `2c70ec22402bc295a76f33f3c2a8709b1c8d8e73`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `a919ebbe186ea48452baa6eb1ac48a0a01fdcd55`
 
-Connect the fixed Casting image head to confirmed ROI API and bilingual reports
+Record the completed Surface weak-bbox patch head result without computation replay
 
-원본 변경 경로 36개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 5개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
