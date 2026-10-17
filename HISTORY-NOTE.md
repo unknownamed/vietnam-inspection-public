@@ -1,7 +1,7 @@
-# 주조 부품 계산 결과를 검토한 영역 버전에 묶고 조명 실험 기록
+# 양성 영역에 여백을 주었을 때 위치 성능이 떨어진 결과 기록
 
-2026-10-18 · mnc-inspection-harness · 원본 커밋 `e9f5c53757fcdc1545de051456f09a9627144a3e`
+2026-10-18 · mnc-inspection-harness · 원본 커밋 `89c63b34719385636e213ec0d5c0114cf1a7d162`
 
-Bind Casting API14 results to reviewed ROI revisions; record fixed lighting trial
+Record controlled positive-margin location regression and finite handoff
 
-원본 변경 경로 12개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 5개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
