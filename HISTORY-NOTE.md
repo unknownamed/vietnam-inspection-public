@@ -1,7 +1,7 @@
-# 주조 부품의 정상 참조 후보를 비교하고 실패 사례 보존
+# MPDD 비교 후 DINO-L 정상 참조 방식에 집중
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `fc89caa7867d747fb666d946e174f785f952f7e5`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `e7df60c0611453ff5d01e971ef43311d6b0bb5e1`
 
-Compare bounded Casting normal-reference packages and preserve failures
+Focus DINO-L normal-reference development after native MPDD comparison
 
-원본 변경 경로 14개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 10개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
