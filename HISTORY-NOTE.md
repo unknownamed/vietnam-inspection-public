@@ -1,7 +1,7 @@
-# 주조 부품 학습·보정 실험과 표면 패치 분류 코드 보존
+# 주조 부품 분류 결과를 확정 영역과 이중언어 보고서에 연결
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `17ac7009f515bf88a4939c0aa03dbfb85f66bf85`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `2c70ec22402bc295a76f33f3c2a8709b1c8d8e73`
 
-Publish bounded Casting TRAIN256/CAL128 improvement and Surface patch-head execution sources
+Connect the fixed Casting image head to confirmed ROI API and bilingual reports
 
-원본 변경 경로 23개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 36개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
