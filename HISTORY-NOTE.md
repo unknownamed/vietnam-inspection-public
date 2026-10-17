@@ -1,7 +1,7 @@
-# 대규모 리팩터링을 최종 전달 준비 단계로 연기
+# 확정한 검사 영역의 참조 버전을 7B 검사에 연결
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `40e539cd824fdc8e304a0f741e5cf2c8093fc78f`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `cbc9c34c5cb94bc66daeff7030fa553e3662e05e`
 
-Defer broad refactoring to final delivery preparation
+Connect confirmed ROI reference versions to selected 7B inspection
 
-원본 변경 경로 3개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 13개 중 이 단계에서 공개 파일의 추가·수정·삭제는 2개입니다.
