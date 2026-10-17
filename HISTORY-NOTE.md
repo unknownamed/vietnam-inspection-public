@@ -1,7 +1,7 @@
-# R18의 관심 영역과 어려운 정상 표본 추출 방식 조정
+# 양성 학습 표본의 범위를 실제 추론 타일에 맞춤
 
-2026-10-17 · mnc-inspection-harness · 원본 커밋 `65b9df907ef4edcabc349321f77250d5a01e3b10`
+2026-10-17 · mnc-inspection-harness · 원본 커밋 `7a57db0743ac84781c52f727245e4302e0441e87`
 
-Connect focused R18 development ROI and refresh normal hard-pool sampling
+Align selected R18 positive training support with native inference tiles
 
-원본 변경 경로 21개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 8개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
