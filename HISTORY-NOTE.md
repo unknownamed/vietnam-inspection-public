@@ -1,7 +1,7 @@
-# 상주 모델의 입력 검증을 수정하고 복수 영역 보고서 확인
+# 이름을 붙인 영역의 저장 보고서와 HTTPS 프런트엔드 연결
 
-2026-10-19 · mnc-inspection-harness · 원본 커밋 `2614e749c021c97d5da74fdef2125d0a3f137f9b`
+2026-10-19 · mnc-inspection-harness · 원본 커밋 `bc373e2cec5ce6e2d5a97133e0afed1099ab07d6`
 
-Fix resident input verification and qualify fresh multi-ROI reports
+Connect retained named ROI reports and deploy fixed HTTPS frontend
 
-원본 변경 경로 39개 중 이 단계에서 공개 파일의 추가·수정·삭제는 2개입니다.
+원본 변경 경로 36개 중 이 단계에서 공개 파일의 추가·수정·삭제는 2개입니다.
