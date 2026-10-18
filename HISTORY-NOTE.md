@@ -1,7 +1,7 @@
-# 추가 성능 실험보다 제출용 제품 완성을 우선하기로 결정
+# 나사산·주조 부품 검사 요청 취소와 재시작 흐름 확인
 
-2026-10-18 · mnc-inspection-harness · 원본 커밋 `4041dc0670ad10d81f6fb16eb343151e7b0ae096`
+2026-10-18 · mnc-inspection-harness · 원본 커밋 `0d1caf42af20706126e7533dcd7b17e95e95b6f8`
 
-Prioritize actual submission product completion before new performance experiments
+Verify owned Thread and Casting cancellation and product restart flows
 
-원본 변경 경로 11개 중 이 단계에서 공개 파일의 추가·수정·삭제는 0개입니다.
+원본 변경 경로 38개 중 이 단계에서 공개 파일의 추가·수정·삭제는 4개입니다.
