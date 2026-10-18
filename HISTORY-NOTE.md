@@ -1,7 +1,7 @@
-# 복수 검사 영역과 메모리에 적재된 모델을 재사용하는 흐름 확인
+# 상주 모델의 입력 검증을 수정하고 복수 영역 보고서 확인
 
-2026-10-18 · mnc-inspection-harness · 원본 커밋 `89c519b3f9f6820ef6e35a8cc56feee1e80ae989`
+2026-10-19 · mnc-inspection-harness · 원본 커밋 `2614e749c021c97d5da74fdef2125d0a3f137f9b`
 
-Verify multi-region mapping and retained warm model workflows
+Fix resident input verification and qualify fresh multi-ROI reports
 
-원본 변경 경로 51개 중 이 단계에서 공개 파일의 추가·수정·삭제는 10개입니다.
+원본 변경 경로 39개 중 이 단계에서 공개 파일의 추가·수정·삭제는 2개입니다.
