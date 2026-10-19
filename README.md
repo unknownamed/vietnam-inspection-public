@@ -20,6 +20,59 @@ Dịch vụ cục bộ để xác nhận ảnh và vùng kiểm tra, rồi lưu 
 | [학습·평가·실측 성능](docs/guide/performance.ko.md) | [Huấn luyện, đánh giá và kết quả đo](docs/guide/performance.vi.md) |
 | [버튼 동작·하네스·에이전트·스킬 구조](docs/guide/architecture.ko.md) | [Nút, harness, tác nhân và skill](docs/guide/architecture.vi.md) |
 
+## 하네스 내부 폴더와 역할 / Thư mục và vai trò bên trong harness
+
+실행 코드와 학습 자산은 **[Releases의 ZIP](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** 안에 있습니다. 아래는 동봉 ZIP의 실제 하네스 경로를 줄인 것입니다. 저장소 첫 화면에서는 안내와 화면 자료를 제공합니다.
+
+Mã chạy và tài sản đã huấn luyện nằm trong **[ZIP tại Releases](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)**. Dưới đây là các đường dẫn harness thực tế được rút gọn trong ZIP; trang chính của kho cung cấp hướng dẫn và tư liệu giao diện.
+
+```text
+ZIP/
+├─ Setup.cmd / Start.cmd / Stop.cmd
+├─ configuration/                      # 연결 설정 예시 / Cấu hình mẫu
+├─ installer/current-source/
+│  ├─ mnc_harness/
+│  │  ├─ roi_inspection_static/        # 프론트·ROI / Giao diện và ROI
+│  │  ├─ Team_named_ROI_operator_factory_v58.py
+│  │  ├─ operator_roi_reuse_v2.py
+│  │  ├─ product_codex_profile_api_v12.py
+│  │  ├─ product_codex_report_api_v7.py
+│  │  ├─ product_codex_requests_v3.py
+│  │  ├─ product_codex_worker_v3.py
+│  │  ├─ product_codex_transport_v3.py
+│  │  └─ operator_saved_report_pdf_v2.py
+│  └─ configs/
+│     ├─ product/                     # 제품 설정 / Cấu hình sản phẩm
+│     └─ knowledge/                   # 근거 자료 / Tài liệu căn cứ
+├─ mnc_harness/                       # 검사 실행 모듈 / Mô-đun thực thi
+├─ profiles/                          # 실행 진입점 / Điểm vào phiên chạy
+├─ deploy/                            # 설치·소유 실행 / Cài đặt và phiên sở hữu
+├─ runtime/deployment-preparation/     # 준비된 학습 자산 / Tài sản đã chuẩn bị
+└─ docs/guide/architecture.ko.md / architecture.vi.md
+```
+
+| 파일·폴더 / Tệp, thư mục | 한국어 역할 | Vai trò tiếng Việt |
+|---|---|---|
+| `roi_inspection_static/` | 사진 등록, ROI 편집, 언어 전환과 결과·보고서 화면 | Đăng ảnh, sửa ROI, đổi ngôn ngữ và xem kết quả/báo cáo |
+| `Team_named_ROI_operator_factory_v58.py` | 품목·사진·ROI·검사·보고서 흐름을 제품 API로 연결 | Nối quy trình sản phẩm/ảnh/ROI/kiểm tra/báo cáo qua API |
+| `operator_roi_reuse_v2.py` | 이전 ROI를 현재 사진의 초안으로 불러와 확인·조정 | Lấy ROI cũ làm bản nháp cho ảnh hiện tại để xác nhận/điều chỉnh |
+| `product_codex_profile_api_v12.py`, `product_codex_report_api_v7.py` | 제품 문안 설정과 보고서 생성 요청을 연결 | Kết nối cấu hình nội dung và yêu cầu tạo báo cáo |
+| `product_codex_requests_v3.py` | 문안 생성 요청·상태·취소와 중복 방지 관리 | Quản lý yêu cầu/trạng thái/hủy và chống yêu cầu trùng |
+| `product_codex_worker_v3.py`, `product_codex_transport_v3.py` | 근거·검사 결과를 바탕으로 Codex 문안을 생성하고 실행 결과 수신 | Tạo nội dung Codex từ căn cứ/kết quả kiểm tra và nhận kết quả thực thi |
+| `operator_saved_report_pdf_v2.py` | 선택한 저장 차수와 언어의 PDF 생성·내보내기 | Tạo/xuất PDF đúng phiên bản đã lưu và ngôn ngữ |
+| `configs/knowledge/` | 문안 검토에 쓰는 출처와 적용 범위 | Nguồn và phạm vi áp dụng dùng để rà soát nội dung |
+| `profiles/`, `deploy/` | 설치·기동·소유 확인·자원 보호·해당 세션 종료 | Cài/chạy, xác nhận sở hữu, bảo vệ tài nguyên và đóng đúng phiên |
+
+**버튼 → 내부 처리:** 사진·ROI 조작 → 제품 API의 입력·확정 확인 → 검사 요청 시 기존 모델 실행 또는 검증 결과 재사용 → 결과·부위 연결 → 문안 생성 버튼을 누르면 제품 Codex 호출 → 검증·보고서 차수 저장 → 선택한 저장본 PDF. 단순 화면 이동·ROI 편집은 새 모델 호출을 만들지 않습니다.
+
+**Nút → xử lý bên trong:** thao tác ảnh/ROI → API xác nhận đầu vào/ROI → khi yêu cầu kiểm tra, chạy mô hình hiện có hoặc dùng lại kết quả đã xác minh → liên kết kết quả với vùng → bấm tạo nội dung để gọi Codex → xác minh/lưu phiên bản báo cáo → xuất PDF bản đã lưu. Chuyển màn hình hoặc sửa ROI không tạo lần gọi mô hình mới.
+
+**서브에이전트·스킬:** 제품 문안 에이전트는 논리적으로 1개입니다. 개발용 `.codex/agents/`와 외부 `mnc-inspection-evidence/SKILL.md`는 개발을 돕는 설정·지침이며, 모든 버튼에서 실행되는 제품 내부 폴더로 표시하지 않습니다. 각 역할과 실제 버튼별 처리표는 아래 문서에 있습니다.
+
+**Tác nhân phụ và skill:** sản phẩm có một tác nhân nội dung về mặt logic. `.codex/agents/` trong môi trường phát triển và `mnc-inspection-evidence/SKILL.md` ở kho bên ngoài là cấu hình/hướng dẫn hỗ trợ phát triển; không phải các thư mục sản phẩm được chạy ở mọi nút. Vai trò và bảng xử lý từng nút nằm trong tài liệu dưới đây.
+
+**[하네스 상세 구조·버튼별 설명 — 한국어](docs/guide/architecture.ko.md)** · **[Cấu trúc harness và xử lý từng nút — Tiếng Việt](docs/guide/architecture.vi.md)**
+
 ## 실제 로컬 프론트 / Giao diện cục bộ thực tế
 
 **[원본 실행 화면 영상 · Video giao diện hoạt động gốc](https://drive.google.com/file/d/1x1op-cG_Yp3yufwdmRT-WbPMwdksG7-2/view)**
