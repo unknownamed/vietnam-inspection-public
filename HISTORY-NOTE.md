@@ -1,7 +1,7 @@
-# 참조 사진 검토와 팀 모델의 보호된 추론 흐름 복구
+# 부품 유형과 보고서 관찰 기록 연결
 
-2026-10-19 · mnc-inspection-harness · 원본 커밋 `83c0815637c5208478b58bba9199310f9d4157da`
+2026-10-19 · mnc-inspection-harness · 원본 커밋 `d626c2b57b44959ada6d910d938df65a96e66655`
 
-Connect photo reference review and restore protected Team inference
+Connect component types and qualify atomic report observations
 
-원본 변경 경로 46개 중 이 단계에서 공개 파일의 추가·수정·삭제는 13개입니다.
+원본 변경 경로 42개 중 이 단계에서 공개 파일의 추가·수정·삭제는 25개입니다.
