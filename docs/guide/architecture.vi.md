@@ -1,116 +1,138 @@
-# Từ giao diện đến kiểm tra và báo cáo
+# Dịch vụ kiểm tra được kết nối bởi harness
 
-[Giới thiệu dịch vụ](overview.vi.md) · [Huấn luyện, đánh giá và hiệu năng](performance.vi.md) · [한국어](architecture.ko.md)
+[한국어](architecture.ko.md) · [Trang chính](../../README.md) · [Cách sử dụng](overview.vi.md) · [Huấn luyện/số đo](performance.vi.md)
 
-## 하네스 · 모델 · 프론트 / Harness · Mô hình · Giao diện
+**Harness là trung tâm tích hợp của dịch vụ.** Harness nhận thao tác từ giao diện, xác minh ảnh/ROI/xác nhận, kết nối mô hình cần thiết rồi quản lý kết quả, nội dung, lịch sử, báo cáo và PDF trong cùng một lượt kiểm tra. Khả năng suy luận của mô hình và màn hình thao tác là những thành phần của quy trình này.
 
-우리 서비스는 **하네스가 모델과 프론트를 연결해 하나의 검사 흐름을 만드는 구조**입니다. 아래 세 구성의 역할을 함께 봐야 합니다.
+Sản phẩm có một harness. Sơ đồ dưới mô tả **vai trò và quan hệ trong sản phẩm**. Cách bố trí các bản sao mã trong ZIP cài đặt được giải thích riêng ở phụ lục.
 
-Dịch vụ dùng **harness để kết nối mô hình và giao diện thành một quy trình kiểm tra**. Ba thành phần có các vai trò sau.
+<a id="control-flow"></a>
 
-| 구성 / Thành phần | 한국어 역할 | Vai trò tiếng Việt |
-|---|---|---|
-| **하네스 / Harness** | 사진·ROI·확정·버전 검증, 검사 모델 실행/재사용, 부위 결과 연결, Codex 문안 요청·검증, 저장·이력·PDF, 중복 방지·취소·소유와 자원 보호를 연결 | Nối xác minh ảnh/ROI/xác nhận/phiên bản, chạy hoặc dùng lại kết quả mô hình, liên kết vùng, yêu cầu/xác minh nội dung Codex, lưu/lịch sử/PDF, chống trùng/hủy và bảo vệ sở hữu/tài nguyên |
-| **모델 / Mô hình** | 우리 7B 기반 구성과 팀원 AMF/ANMF가 등록 경로별 검사 추론을 담당. 제품 Codex는 원 검사 사실을 바탕으로 원인 후보·조치·KO/VI 문안을 작성 | Cấu hình 7B của nhóm và AMF/ANMF thực hiện suy luận theo đường dẫn đăng ký. Codex soạn nguyên nhân có thể có, biện pháp và nội dung Hàn–Việt từ kết quả kiểm tra gốc |
-| **프론트 / Giao diện** | 품목·사진 선택, ROI 편집/확정, 검사·문안 요청, 결과·근거·보고서 검토, 언어 전환과 PDF 다운로드 | Chọn sản phẩm/ảnh, sửa/xác nhận ROI, yêu cầu kiểm tra/nội dung, xem kết quả/căn cứ/báo cáo, đổi ngôn ngữ và tải PDF |
-
-```text
-프론트 / Giao diện
-  → 하네스: 입력·ROI·요청 검증 / Harness: xác minh đầu vào, ROI, yêu cầu
-  → 검사 모델 / Mô hình kiểm tra
-  → 하네스: 원 결과·부위·이력 연결 / Harness: liên kết kết quả, vùng, lịch sử
-  → 문안 생성 요청 시 Codex / Codex khi có yêu cầu tạo nội dung
-  → 하네스: 문안 검증·차수 저장·PDF / Harness: xác minh, lưu phiên bản, PDF
-  → 프론트: 결과·보고서 / Giao diện: kết quả, báo cáo
-```
-
-**Tài liệu này mô tả giao diện cục bộ thực tế và xử lý bên trong toàn bộ dịch vụ kiểm tra.** Cấu hình đã trình diễn hiện tại kết hợp API, môi trường trên máy người dùng, mô hình tại phòng nghiên cứu cùng cấu hình kết nối đã duyệt để thực hiện từ đăng ký ảnh đến kiểm tra, báo cáo tiếng Hàn/tiếng Việt và PDF.
-
-**ZIP cục bộ để nộp gồm mã chạy, cài phụ thuộc cố định, tài sản đã huấn luyện và cấu hình mẫu.** Setup/Start/Stop chuẩn bị, chạy và đóng phiên sở hữu trên PC chỉ định và máy chủ đăng ký. Cần thiết lập máy chủ/GPU/mô hình nền/đăng nhập lần đầu. Đã cài trong thư mục mới nhưng khởi động mô hình mới bị dừng theo bảo vệ I/O; công bố không kiểm thử thêm. [Phạm vi cài đặt/vận hành](installation-status.md). Quản lý thông tin xác thực ở ngoài gói.
-
-Liên kết HTTPS cố định: **sẽ bổ sung sau**. Không triển khai HTTPS mới để tạo bộ tài liệu nộp này.
-
-## Quy trình sử dụng thực tế
+## Harness kết nối mô hình với giao diện
 
 ```mermaid
-flowchart TD
-    A[Cấu hình đã trình diễn · trình khởi chạy] --> B[Chọn sản phẩm · mặt chụp]
-    B --> C[Đăng ký ảnh]
-    C --> D[Chọn tham chiếu · nạp ROI trước]
-    D --> E[Sửa nhiều ROI bằng chuột · cảm ứng · số]
-    E --> F[Lưu vùng · người vận hành xác nhận]
-    F --> G[Yêu cầu kiểm tra]
-    G --> H[Chạy hoặc dùng lại mô hình · phân tích gốc]
-    H --> I[Liên kết vùng · loại lỗi · kết luận · bằng chứng]
-    I --> J[Codex tạo nguyên nhân và biện pháp KO/VI]
-    J --> K[Mã kiểm tra · lưu phiên bản báo cáo]
-    K --> L[Người vận hành sửa · lưu phiên bản mới]
-    K --> M[Chọn bản lưu · lịch sử · ngôn ngữ]
-    L --> M
-    M --> N[Tải trực tiếp PDF của phiên bản đã chọn]
-    E -. Đổi ROI .-> O[Vô hiệu xác nhận và liên kết hiện tại]
-    O --> F
+flowchart TB
+    F["Giao diện · ảnh/ROI, nút thao tác, màn hình kết quả"]
+    subgraph H["Harness · quản lý một quy trình kiểm tra sản phẩm"]
+        A["Quản lý đầu vào · ảnh, sản phẩm, ROI, xác nhận rõ ràng"]
+        B["Điều phối yêu cầu · phiên bản, chống trùng, sở hữu/tài nguyên"]
+        C["Liên kết kết quả · phân tích gốc và vùng kiểm tra"]
+        T["Chuẩn bị nội dung · kết quả thực tế và căn cứ phù hợp"]
+        D["Quản lý báo cáo · xác minh, người dùng sửa, lưu phiên bản"]
+        E["Cung cấp bản lưu · kết quả/lịch sử/ngôn ngữ/PDF"]
+        A --> B
+        B -->|Dùng lại phân tích gốc hợp lệ| C
+        C -->|Yêu cầu tạo nội dung| T
+        C -->|Phân tích gốc và nội dung người viết| D
+        D --> E
+    end
+    M["Mô hình kiểm tra · cấu hình 7B / AMF·ANMF của nhóm"]
+    L["Codex sản phẩm · nguyên nhân có thể có/biện pháp/nội dung Hàn–Việt"]
+    K["Căn cứ đã rà soát · nguồn và phạm vi áp dụng"]
+    F -->|Yêu cầu người dùng| A
+    B -->|Khi cần kiểm tra mới| M
+    M -->|Kết luận/vị trí/loại được hỗ trợ gốc| C
+    K --> T
+    T -->|Yêu cầu tạo nội dung rõ ràng| L
+    L -->|Nội dung ứng viên| D
+    E -->|Kết quả và phiên bản đã lưu được chọn| F
 ```
 
-ROI là vùng quan tâm trên ảnh. Lưu nhiều ROI không có nghĩa hệ thống đã suy luận độc lập lại từng vùng. Luồng AMF/ANMF liên kết phân tích toàn ảnh thực tế vào từng vùng và có thể tái sử dụng cùng phân tích gốc đã xác minh. Không sao chép điểm toàn ảnh thành kết luận độc lập cho mọi ROI. Khi ROI đổi, hệ thống kiểm tra lại hiệu lực của liên kết hiện tại và giữ kết quả, báo cáo trước trong lịch sử.
-
-## Khi nhấn nút, harness làm gì?
-
-Tên nút có thể khác đôi chút giữa các màn hình sản phẩm. Bảng dưới mô tả xử lý thực tế của giao diện và API. “Không gọi mô hình mới” vẫn có thể bao gồm lưu dữ liệu, xác minh và xử lý ảnh thông thường.
-
-| Thao tác trên giao diện | Xử lý bên trong harness | Gọi mô hình mới |
+| Thành phần | Trách nhiệm | Trao đổi với harness |
 |---|---|---|
-| Chọn sản phẩm, mở màn hình | Chọn đường dẫn sản phẩm đã đăng ký, đọc trạng thái và kết quả có sẵn. Mở trang không tự gửi kiểm tra. | Không |
-| Đăng ký ảnh | Đăng ký ảnh cùng sản phẩm, mặt chụp; tạo mục kiểm tra và trạng thái chỉnh sửa. | Không gọi mô hình kiểm tra hoặc tạo nội dung |
-| Xem hướng dẫn chụp | Dùng luồng hướng dẫn xét ảnh và điều kiện đăng ký hiện tại. Tách biệt với kết quả kiểm tra. | Luồng riêng với suy luận kiểm tra |
-| Nạp ROI trước | Lấy hình học từ tham chiếu theo sản phẩm, mặt chụp, phiên bản hoặc ảnh trước làm bản nháp cho ảnh hiện tại. Không tự xác nhận ảnh mới. | Không |
-| Vẽ, di chuyển, đổi kích thước, nhập số ROI | Sửa bản nháp ROI trong trình duyệt và đánh dấu đã thay đổi. | Không |
-| Lưu vùng | Kiểm tra tọa độ, tên, ảnh và phiên bản tham chiếu; lưu phiên bản ROI mới sau khi kiểm tra phiên bản mong đợi. | Không |
-| Áp dụng cho ảnh hiện tại, xác nhận rõ ràng | Ghi người xác nhận và phiên bản ROI hiện tại. Lưu không tự thay thế xác nhận. | Không |
-| Lưu tham chiếu mới | Bảo tồn hình học đã lưu thành tham chiếu hoặc phiên bản tham chiếu mới. Không ghi đè dữ liệu cũ và không tự chọn, xác nhận tham chiếu cho ảnh hiện tại. | Không |
-| Kiểm tra vùng đã xác nhận | Kiểm tra ảnh, ROI, xác nhận, quyền sở hữu và phạm vi được phép; đăng ký một yêu cầu gốc. Tái sử dụng cùng phân tích đã xác minh hoặc gọi mô hình qua trình thực thi hiện có, rồi liên kết vào vùng. | Gọi mô hình kiểm tra khi cần kiểm tra mới; không gọi khi tái sử dụng kết quả hợp lệ |
-| Xem trạng thái kiểm tra | Đọc tiến trình, kết thúc và liên kết kết quả của yêu cầu gốc. Hết thời gian chờ HTTP không tự được coi là thất bại hoặc đã hủy. | Không |
-| Yêu cầu hủy kiểm tra | Gửi hủy theo định danh chính xác và xác minh kết thúc. Phân biệt hủy trước khi gọi mô hình với loại bỏ kết quả mới đã tạo. | Không gọi mới; tiếp tục theo dõi yêu cầu đang chạy |
-| Xem kết quả, bằng chứng, phóng to | Đọc kết quả gốc, liên kết ROI, giải thích dễ hiểu, nguồn và vùng phóng to. | Không |
-| Tạo nội dung | Kết hợp ROI đã xác nhận, kết quả gốc thực tế và bằng chứng phù hợp trong một tác vụ Codex có giới hạn. Mô hình kiểm tra quyết định loại lỗi, kết luận; Codex viết nguyên nhân có thể có, biện pháp và nội dung KO/VI. Mã xác minh dữ kiện, nguồn, phiên bản và định dạng rồi lưu. | Gọi Codex theo yêu cầu rõ ràng; không gọi lại mô hình kiểm tra |
-| Xem trạng thái tạo | Đọc cùng lần tạo và kiểm tra lại đúng phiên bản báo cáo đã lưu. Không tự gửi yêu cầu tạo mới. | Không |
-| Hủy nội dung mới | Gửi hủy cho cùng lần tạo, giữ kết quả gốc và dữ liệu người dùng đang nhập. Không tắt mô hình kiểm tra thường trú. | Không gọi mới |
-| Sửa nội dung, lưu phiên bản | Kiểm tra nội dung, người sửa và phiên bản hiện tại; lưu phiên bản mới và đọc lại để xác minh. Giữ phân tích gốc. | Không |
-| Đọc tiếng Hàn, tiếng Việt, lịch sử | Đọc ngôn ngữ của phiên bản đã lưu được chọn. Phân biệt lịch sử với kết quả hiện tại và giữ bản sửa chưa lưu. | Không |
-| Xuất, tải PDF | Trả trực tiếp PDF ghép ảnh, ROI, kết luận và nội dung người vận hành của đúng phiên bản, ngôn ngữ đã lưu. Không tự lưu bản sửa còn dang dở. | Không |
+| Giao diện | Chọn sản phẩm/ảnh, sửa/xác nhận ROI, bấm nút, xem kết quả/báo cáo | Gửi yêu cầu người dùng; nhận trạng thái đã lưu, kết quả và PDF |
+| **Harness** | Xác minh đầu vào/phiên bản/sở hữu, điều phối yêu cầu, kết nối mô hình, liên kết vùng, xác minh nội dung, lưu lịch sử/báo cáo/PDF | Nối đầu vào → yêu cầu thực thi đã xác minh → kết quả gốc → bản lưu đã kiểm tra |
+| Mô hình kiểm tra | Cấu hình 7B và AMF/ANMF thực hiện suy luận theo đường dẫn đăng ký | Nhận yêu cầu qua harness; trả kết luận, vị trí, loại được hỗ trợ và kết quả tương ứng của đường chạy |
+| Codex sản phẩm | Soạn nguyên nhân có thể có, biện pháp và nội dung Hàn–Việt từ kết quả gốc và căn cứ | Nhận ngữ cảnh/căn cứ do harness chuẩn bị; trả ứng viên để mã xác minh trước khi lưu |
 
-Surface dùng lại mô hình 7B thường trú. Đường dẫn Thread đã kiểm chứng hiện chạy và dọn 7B theo từng yêu cầu có bảo vệ; không ghi là dùng lại mô hình thường trú. Số lần gọi và tiền xử lý encoder có thể khác theo đường dẫn kiểm tra. Đăng ký của trình khởi chạy đặt tối đa một truy vấn mô hình gốc cho mỗi yêu cầu đã xác nhận, cùng giới hạn encoder forward riêng cho Surface. Điều đó không có nghĩa mọi sản phẩm dùng cùng cách suy luận.
+Các hộp biểu thị trách nhiệm, không yêu cầu người dùng vận hành nhiều harness/máy chủ riêng hoặc khẳng định chỉ có một tiến trình. Sửa ảnh/ROI, đọc kết quả, sửa báo cáo và xuất PDF không cần gọi mô hình mỗi lần.
 
-## Thành phần và trách nhiệm
+## Những trách nhiệm được harness kết nối
+
+| Trách nhiệm | Quan hệ và xử lý | Ý nghĩa với người dùng |
+|---|---|---|
+| Ảnh/ROI/chuẩn | Sản phẩm/mặt chụp/ảnh → phiên bản chuẩn → ROI nháp → lưu → xác nhận rõ ràng | Quản lý để không dùng nhầm ROI ảnh trước hoặc bản nháp chưa xác nhận |
+| Yêu cầu/thực thi | Đầu vào đã xác nhận → phiên bản/sở hữu/tài nguyên/chống trùng → trình thực thi → mô hình đăng ký | Mở trang không tự gửi kiểm tra; không tự lặp yêu cầu gốc |
+| Kết quả/vùng | Phân tích gốc → xác minh ảnh/phiên bản ROI/trạng thái hiện tại → hiển thị vùng/lịch sử | Giữ phạm vi kết quả gốc; không sao chép điểm toàn ảnh thành kết luận độc lập mọi ROI |
+| Tạo/xác minh nội dung | Kết luận/loại/vùng thực tế + căn cứ phù hợp → Codex → kiểm tra định dạng/dữ kiện/phiên bản | Phân biệt giá trị kiểm tra gốc với dự đoán nguyên nhân/biện pháp; chỉ lưu nội dung hợp lệ |
+| Báo cáo/lịch sử/PDF | Phân tích gốc + nội dung tạo + sửa của người dùng → phiên bản mới → PDF đúng phiên bản/ngôn ngữ | Giữ bản cũ và khớp bản lưu được chọn với nội dung xuất |
+| Hủy/bảo vệ | Định danh yêu cầu → đóng nhận yêu cầu/gửi hủy → theo dõi kết thúc/tài nguyên thực tế | Không coi hết thời gian chờ là đã hủy; chỉ điều khiển tác vụ thuộc quyền sở hữu |
+
+## Điều gì diễn ra khi bấm nút?
+
+Tên nút có thể khác nhẹ giữa các màn hình. Mỗi hàng nối thao tác người dùng với trạng thái và đầu ra do harness quản lý.
+
+| Nút/thao tác | Harness xác minh, kết nối và lưu | Gọi mô hình | Kết quả trên giao diện |
+|---|---|---|---|
+| Chọn sản phẩm/đăng ảnh | Chọn đường sản phẩm → gắn ảnh với sản phẩm/mặt chụp → tạo mục kiểm tra và trạng thái sửa ROI | Không gọi kiểm tra/nội dung | Ảnh đăng ký và mục kiểm tra có thể sửa |
+| Nạp ROI cũ/sửa vị trí, kích thước, số | Lấy hình học chuẩn trước làm bản nháp ảnh hiện tại → người dùng điều chỉnh; mỗi ảnh cần xác nhận | Không | ROI nháp trên ảnh hiện tại và trạng thái thay đổi |
+| Lưu vùng/áp dụng và xác nhận | Kiểm tra tọa độ/tên/chuẩn/phiên bản mong đợi → lưu ROI → ghi người xác nhận và phiên bản hiện tại | Không | Vùng đã lưu và trạng thái xác nhận |
+| Lưu thành chuẩn mới | Giữ hình học ROI đã lưu thành chuẩn/phiên bản mới; không tự thay thế xác nhận ảnh hiện tại | Không | Chuẩn có thể nạp cho ảnh tiếp theo |
+| Kiểm tra vùng đã xác nhận | Kiểm tra ảnh/ROI/xác nhận/sở hữu/phạm vi → đăng ký một yêu cầu → chạy mô hình hoặc dùng lại phân tích gốc hợp lệ → liên kết vùng/lưu | Mô hình kiểm tra khi cần mới; không gọi khi dùng lại hợp lệ | Kết quả gắn với vùng hoặc trạng thái yêu cầu gốc |
+| Xem kết quả/căn cứ/phóng to | Đọc phân tích gốc, liên kết ROI, giải thích, căn cứ và ảnh phóng to đã lưu | Không | Kết luận, vùng phóng to và căn cứ |
+| Tạo nguyên nhân/biện pháp | Xác minh ROI đã xác nhận/phân tích gốc/căn cứ → yêu cầu Codex → kiểm tra định dạng/dữ kiện/phiên bản → lưu phiên bản tạo | Codex sản phẩm; không gọi lại mô hình kiểm tra | Nội dung Hàn–Việt đã xác minh/lưu hoặc trạng thái/lỗi tạo |
+| Sửa báo cáo/lưu phiên bản | Kiểm tra nội dung/người sửa/phiên bản mong đợi → giữ phân tích gốc, lưu phiên bản mới và đọc lại | Không | Phiên bản lưu mới và nội dung người viết |
+| Đổi ngôn ngữ/xem lịch sử | Đọc ngôn ngữ của phiên bản đã lưu được chọn; phân biệt với kết quả hiện tại và bản sửa chưa lưu | Không | Nội dung Hàn/Việt của đúng phiên bản |
+| Xuất PDF | Ghép ảnh/ROI/kết luận/nội dung của đúng phiên bản và ngôn ngữ đã lưu, trả tệp trực tiếp | Không | Tải PDF của bản đã lưu |
+| Xem trạng thái/hủy | Đọc cùng yêu cầu hoặc gửi hủy theo định danh chính xác → xác nhận kết thúc thực tế; không tự gửi kiểm tra/tạo lại | Không gọi mới | Trạng thái đang chạy/hoàn tất/lỗi/hủy |
+
+Hướng dẫn chụp là đường xử lý riêng cho ảnh/điều kiện chụp, được phân biệt với kết quả kiểm tra gốc. Lưu nhiều ROI không đồng nghĩa từng vùng đã được suy luận độc lập.
+
+## Ví dụ 1 · Từ nút kiểm tra đến kết quả
 
 ```mermaid
-flowchart LR
-    U[Người vận hành · trình duyệt cục bộ] --> F[Giao diện KO/VI]
-    F --> A[API sản phẩm trên máy người dùng]
-    A --> V[Xác minh ảnh · ROI · phiên bản · quyền sở hữu]
-    V --> R[Trình thực thi đã duyệt]
-    R --> M[Mô hình hiện có: 7B · AMF/ANMF]
-    M --> S[Phân tích gốc · liên kết vùng · lịch sử]
-    S --> C[Tác nhân Codex tạo nội dung]
-    E[Nguồn đã duyệt · vị trí · phạm vi áp dụng] --> C
-    C --> Q[Mã xác minh đầu ra · lưu phiên bản]
-    Q --> P[Giao diện · báo cáo KO/VI · PDF]
-    S --> P
-    P --> F
+sequenceDiagram
+    actor U as Người vận hành
+    participant F as Giao diện
+    participant H as Harness
+    participant M as Mô hình kiểm tra
+    participant S as Kho lưu/lịch sử
+    U->>F: Bấm kiểm tra vùng đã xác nhận
+    F->>H: Gửi ảnh/ROI/xác nhận hiện tại
+    H->>H: Kiểm tra phiên bản/sở hữu/phạm vi/chống trùng
+    alt Cần kiểm tra mới
+        H->>M: Gọi mô hình qua trình thực thi đã duyệt
+        M-->>H: Phân tích gốc
+    else Có thể dùng lại cùng phân tích gốc
+        H->>S: Đọc kết quả gốc hợp lệ
+        S-->>H: Phân tích gốc đã xác minh
+    end
+    H->>H: Kiểm tra lại trạng thái hiện tại và liên kết vùng
+    H->>S: Lưu kết quả hợp lệ và liên kết ROI
+    S-->>H: Kết quả đã lưu
+    H-->>F: Kết quả hoặc trạng thái của yêu cầu gốc
+    F-->>U: Hiển thị kết luận/vùng/căn cứ
 ```
 
-| Thành phần | Trách nhiệm |
-|---|---|
-| Mô hình kiểm tra | Suy luận kết luận, vị trí và loại lỗi được hỗ trợ từ ảnh gốc. Mô hình 7B của nhóm và động cơ AMF/ANMF giữ đường dẫn đăng ký, phạm vi xác minh riêng. |
-| Mã harness | Xác minh đầu vào, quyền sở hữu và phiên bản; ngăn trùng yêu cầu; kết nối trình thực thi; ràng buộc kết quả với ROI; lưu, lịch sử, hủy và PDF. |
-| Tác nhân Codex của sản phẩm | **Một tác nhân logic** xét bằng chứng và viết nguyên nhân có thể có, biện pháp, nội dung tiếng Hàn/tiếng Việt. Không tự quyết định lại hoặc ghi đè kết luận, tọa độ, loại lỗi gốc. |
-| Người vận hành | Xem và xác nhận ảnh, ROI; đọc kết quả; lưu ý kiến cần thiết thành phiên bản mới có ghi người viết. |
+Đây là đường xử lý thành công. Với ROI chưa xác nhận, ngoài phạm vi, phiên bản thay đổi hoặc điều kiện sở hữu/tài nguyên không đạt, yêu cầu bị chặn hoặc trả trạng thái tương ứng. Nếu ảnh/ROI/trạng thái hủy đổi trong lúc xử lý, harness kiểm tra lại trước khi nhận kết quả; không tự nâng mọi kết quả mới thành kết quả hiện tại. Phần chưa xử lý không được đổi thành bình thường.
 
-Cấu hình mặc định cho nội dung là `gpt-6.1-sol / medium`. Trích xuất và chỉnh câu đơn giản dùng low; xung đột bằng chứng phức tạp dùng high khi có lý do và phạm vi giới hạn. Không tự chọn ultra làm mặc định. **Có tệp cấu hình không chứng minh đã gọi mô hình.** Mô hình, effort thực tế và thành công của lần gọi cần được đối chiếu với bản ghi thực thi gốc.
+Nếu HTTP chậm, giao diện đọc lại cùng yêu cầu gốc. Hết thời gian chờ không tự xác nhận lỗi/hủy hoặc gửi POST kiểm tra mới. Surface, Thread và AMF/ANMF giữ đường thực thi và điều kiện dùng lại riêng; không được mô tả là cùng cách nạp/suy luận.
 
-## Cách đọc cấu trúc thư mục
+## Ví dụ 2 · Từ nút tạo nội dung đến báo cáo đã lưu
 
-Đây là các đường dẫn chính rút gọn trong ZIP tải xuống. Nhánh mặc định trên GitHub riêng tư chứa giới thiệu, hướng dẫn và tư liệu giao diện; mã chạy và tài sản huấn luyện nằm trong ZIP tại Releases. Trình cài tạo bản chạy riêng sau khi thiết lập.
+1. **Giao diện → harness:** gửi yêu cầu tạo nội dung rõ ràng cho lượt kiểm tra hiện tại.
+2. **Harness:** chuẩn bị ROI đã xác nhận, phân tích gốc thực tế, phiên bản hiện tại và căn cứ phù hợp.
+3. **Harness → Codex:** yêu cầu nguyên nhân có thể có, biện pháp và nội dung Hàn–Việt từ dữ kiện kiểm tra. Giữ kết luận/tọa độ/loại gốc do mô hình kiểm tra cung cấp.
+4. **Codex → harness:** trả nội dung ứng viên. Mã xác minh định dạng, dữ kiện, liên kết căn cứ và phiên bản hiện tại. Ứng viên lỗi không được ghi là lưu thành công.
+5. **Harness → kho lưu/giao diện:** lưu nội dung đạt kiểm tra thành phiên bản báo cáo mới và đọc cùng bản lưu trên màn hình. Sửa của người vận hành được ghi thành phiên bản tiếp theo có tác giả.
+
+Sản phẩm có một tác nhân nội dung về mặt logic. Tác nhân phụ/skill phát triển có vai trò riêng ở phụ lục; không mô tả mỗi nút đều tạo tác nhân phụ mới.
+
+## Ví dụ 3 · Từ nút PDF đến tệp
+
+**Chọn phiên bản/ngôn ngữ đã lưu → harness đọc đúng bản → ghép ảnh/ROI/kết luận gốc/nội dung người viết → tải PDF trực tiếp.** Không gọi lại mô hình kiểm tra hoặc Codex. Nội dung đang sửa nhưng chưa lưu không tự đi vào PDF của bản đã lưu.
+
+## Phạm vi mô tả và xác nhận thực thi
+
+Tài liệu mô tả vai trò/kết nối dựa trên mã gói và hồ sơ trước. Sơ đồ không chứng minh toàn bộ ZIP mới khởi động hoặc mọi chức năng đã đạt. Đã cài môi trường vào thư mục mới nhưng khởi động mô hình mới bị dừng theo bảo vệ I/O máy chủ. Không kiểm thử thêm; dùng lại kiểm chứng/số đo trước. Giới hạn tạo nội dung và môi trường hỗ trợ được ghi tại [phạm vi cài đặt/vận hành](installation-status.md).
+
+**Liên kết HTTPS cố định: bổ sung sau. Không triển khai trong công việc tài liệu này.**
+
+## Phụ lục A · Bố trí tệp trong ZIP cài đặt
+
+Sản phẩm có một harness nhưng các bản sao mã mà đầu vào/công cụ cài đặt tham chiếu nằm ở nhiều đường dẫn. `installer/current-source/mnc_harness/` là bản sao nguồn sản phẩm được cố định lúc đóng gói; `mnc_harness/` ở gốc ZIP chứa mã mà công cụ chuẩn bị cài đặt tham chiếu theo PROJECT. Một số tệp trùng nhau. Không chạy hai đường dẫn thành hai dịch vụ sản phẩm riêng.
+
+`Setup` dùng đầu vào gói cố định, mã chuẩn bị cài đặt và phần thay đổi cần thiết để tạo bản chạy tại `runtime/application/<mã cài đặt>/`. `Start` khởi động bản đã cài đó. Vì vậy không mô tả riêng `installer/current-source/` là dịch vụ được thực thi trực tiếp. Cây dưới đây là bố trí tệp cài đặt, không phải sơ đồ vai trò sản phẩm.
 
 ```text
 ZIP/
