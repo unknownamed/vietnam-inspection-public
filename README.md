@@ -8,9 +8,9 @@ Dịch vụ cục bộ để xác nhận ảnh và vùng kiểm tra, rồi lưu 
 
 ## 핵심은 하나의 검사 흐름을 연결하는 하네스 / Harness kết nối một quy trình kiểm tra
 
-**하네스가 프론트의 조작을 받아 모델 실행과 결과·보고서·이력을 같은 검사 건으로 연결합니다.** 모델은 검사 추론을, 프론트는 입력과 결과 표시를 담당합니다. 제품 하네스는 하나이며 설치 ZIP의 중복 코드 폴더는 별도 서비스 두 개를 뜻하지 않습니다.
+**하네스가 프론트의 조작을 받아 모델 실행과 결과·보고서·이력을 같은 검사 건으로 연결합니다.** 모델은 검사 추론을, 프론트는 입력과 결과 표시를 담당합니다. 제품 하네스는 하나입니다. 제출 ZIP에서 미사용 소스 사본을 제거했고, 하네스 모듈은 `mnc_harness/`를 기준으로 설명합니다.
 
-**Harness nhận thao tác từ giao diện, kết nối mô hình, kết quả, báo cáo và lịch sử trong cùng một lượt kiểm tra.** Mô hình thực hiện suy luận; giao diện nhận đầu vào và hiển thị kết quả. Sản phẩm có một harness; các thư mục mã trùng trong ZIP không có nghĩa hai dịch vụ riêng.
+**Harness nhận thao tác từ giao diện, kết nối mô hình, kết quả, báo cáo và lịch sử trong cùng một lượt kiểm tra.** Mô hình thực hiện suy luận; giao diện nhận đầu vào và hiển thị kết quả. Sản phẩm có một harness. Đã bỏ bản sao nguồn không dùng khỏi ZIP; các mô-đun harness được giải thích theo `mnc_harness/`.
 
 ```mermaid
 flowchart TB

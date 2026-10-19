@@ -25,3 +25,9 @@ Cung cấp một bản phát hành gồm mô hình/chức năng hiện có, trì
 별도 실제 Surface 검사 뒤 Codex 문안 생성은 실행 기록의 세션 식별 검사에서 실패했습니다. UTC/로컬 날짜 경계의 수정본을 준비했지만 실제 서비스에 연결한 새 생성 통과는 확인하지 않았습니다. 원 검사와 이전 저장 보고서는 보존합니다. 추가 테스트를 하지 않는 이번 게시에서는 이 항목을 통과로 바꾸지 않습니다.
 
 Sau một lần kiểm tra Surface thực tế riêng, tạo nội dung Codex thất bại ở kiểm tra định danh phiên trong hồ sơ thực thi. Đã chuẩn bị sửa ranh giới ngày UTC/cục bộ nhưng chưa xác nhận tạo mới thành công khi gắn vào dịch vụ. Giữ nguyên kiểm tra gốc và báo cáo đã lưu; lần công bố không kiểm thử thêm này không đổi mục đó thành đạt.
+
+## 제출 ZIP 정리 / Dọn ZIP nộp
+
+미사용 소스 사본 252개와 관련 목록 파일 1개를 제거하고 매니페스트 참조를 동일 내용의 보존 파일로 옮겼습니다. 기존 설치기가 사용하는 실행 소스·고정 설치 입력·가중치·원본 영상은 보존했습니다. 정리 후 추가 설치·기동·기능 테스트는 사용자 요청에 따라 하지 않았으며, 기존 실행 제한을 통과로 바꾸지 않습니다.
+
+Đã bỏ 252 tệp sao nguồn không dùng cùng một tệp danh mục, chuyển tham chiếu manifest tới tệp cùng nội dung được giữ lại. Giữ mã thực thi, đầu vào cố định, trọng số và video gốc mà trình cài dùng. Theo yêu cầu người dùng, không thử cài/khởi động/chức năng thêm sau khi dọn; không đổi các giới hạn thực thi đã biết thành đạt.

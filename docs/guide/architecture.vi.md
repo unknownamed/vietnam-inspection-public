@@ -4,7 +4,7 @@
 
 **Harness là trung tâm tích hợp của dịch vụ.** Harness nhận thao tác từ giao diện, xác minh ảnh/ROI/xác nhận, kết nối mô hình cần thiết rồi quản lý kết quả, nội dung, lịch sử, báo cáo và PDF trong cùng một lượt kiểm tra. Khả năng suy luận của mô hình và màn hình thao tác là những thành phần của quy trình này.
 
-Sản phẩm có một harness. Sơ đồ dưới mô tả **vai trò và quan hệ trong sản phẩm**. Cách bố trí các bản sao mã trong ZIP cài đặt được giải thích riêng ở phụ lục.
+Sản phẩm có một harness. Sơ đồ dưới mô tả **vai trò và quan hệ trong sản phẩm**. Vị trí đầu vào cài đặt cố định và bản chạy được giải thích riêng ở phụ lục.
 
 <a id="control-flow"></a>
 
@@ -128,11 +128,13 @@ Tài liệu mô tả vai trò/kết nối dựa trên mã gói và hồ sơ trư
 
 **Liên kết HTTPS cố định: bổ sung sau. Không triển khai trong công việc tài liệu này.**
 
-## Phụ lục A · Bố trí tệp trong ZIP cài đặt
+## Phụ lục A · Bố trí ZIP cài đặt sau khi dọn
 
-Sản phẩm có một harness nhưng các bản sao mã mà đầu vào/công cụ cài đặt tham chiếu nằm ở nhiều đường dẫn. `installer/current-source/mnc_harness/` là bản sao nguồn sản phẩm được cố định lúc đóng gói; `mnc_harness/` ở gốc ZIP chứa mã mà công cụ chuẩn bị cài đặt tham chiếu theo PROJECT. Một số tệp trùng nhau. Không chạy hai đường dẫn thành hai dịch vụ sản phẩm riêng.
+Sản phẩm có một harness; `mnc_harness/` bên dưới là đường dẫn để đọc các mô-đun của harness. Đã bỏ 252 tệp sao nguồn có cùng nội dung và một tệp danh mục mà mã cài/chạy không trực tiếp tham chiếu. Các tham chiếu tương ứng trong manifest được nối tới tệp cùng nội dung đã giữ lại.
 
-`Setup` dùng đầu vào gói cố định, mã chuẩn bị cài đặt và phần thay đổi cần thiết để tạo bản chạy tại `runtime/application/<mã cài đặt>/`. `Start` khởi động bản đã cài đó. Vì vậy không mô tả riêng `installer/current-source/` là dịch vụ được thực thi trực tiếp. Cây dưới đây là bố trí tệp cài đặt, không phải sơ đồ vai trò sản phẩm.
+Giữ nguyên `deploy/`, `profiles/` và đầu vào cố định mà trình cài hiện có thực sự sử dụng. `runtime/deployment-preparation/` chứa tài sản đã huấn luyện, nguồn phụ thuộc cần thiết và thay đổi đã rà soát; không phải harness sản phẩm riêng. `Setup` dùng các đầu vào cần thiết để tạo bản chạy tại `runtime/application/<mã cài đặt>/`; `Start` khởi động bản đã cài đó.
+
+Lần dọn này chỉ bỏ bản sao không dùng và sửa danh mục/mô tả gói. Không đổi mã thực thi, trọng số hoặc video gốc; theo yêu cầu người dùng, không chạy thêm thử cài đặt, khởi động hay chức năng sau khi dọn.
 
 ```text
 ZIP/
@@ -142,8 +144,7 @@ ZIP/
 ├─ docs/media/                     # MP4 / GIF / JPG / SVG
 ├─ configuration/                  # installation-settings.example.json
 ├─ requirements/                   # fixed dependencies
-├─ installer/current-source/
-│  ├─ mnc_harness/
+├─ mnc_harness/
 │  │  ├─ roi_inspection_static/    # frontend / ROI / KO-VI
 │  │  ├─ product_codex_worker_v3.py
 │  │  └─ operator_saved_report_pdf_v2.py
@@ -207,9 +208,9 @@ ZIP/
 | `process_runner.py`, `Surface_resident_guard_v5.py`, `product_submission_drain_v1.py`, `windows_nvml_snapshot_v1.py` | 소유 프로세스 실행·자원 관측·신규 요청 차단/진행 요청 종료 확인 | Chạy tiến trình sở hữu, quan sát tài nguyên, đóng nhận yêu cầu/xác nhận yêu cầu đang chạy kết thúc |
 | `roi_inspection_static/`, `manual_roi_static/`, `branding_static/` | 브라우저 화면·ROI 조작·표시 자산. 프론트 파일이 하네스 패키지 안에 함께 배치됨 | Giao diện, thao tác ROI và tài sản hiển thị; tệp giao diện được đặt cùng trong gói harness |
 
-여러 버전의 파일은 호환 의존성·고정된 실행 구성을 보존하기 위해 함께 들어 있습니다. 이 목록은 **동봉 파일 목록**이며 모든 버전이 동시에 실행되거나 가장 큰 버전 번호가 항상 활성이라는 뜻은 아닙니다. 실제 선택은 설치 연결과 고정 소스 설정이 결정합니다. `installer/current-source/mnc_harness/`에도 설치용 제품 소스가 들어 있으며, 아래 전체 목록은 ZIP 루트의 `mnc_harness/` 기준입니다.
+여러 버전의 파일은 호환 의존성·고정된 실행 구성을 보존하기 위해 함께 들어 있습니다. 이 목록은 **동봉 파일 목록**이며 모든 버전이 동시에 실행되거나 가장 큰 버전 번호가 항상 활성이라는 뜻은 아닙니다. 실제 선택은 설치 연결과 고정 소스 설정이 결정합니다. 아래 전체 목록은 ZIP 루트의 `mnc_harness/` 기준입니다.
 
-Nhiều phiên bản được giữ cho phụ thuộc tương thích và cấu hình thực thi cố định. Đây là **danh sách tệp đi kèm**, không có nghĩa mọi phiên bản đều chạy đồng thời hoặc số phiên bản cao nhất luôn hoạt động. Điểm nối cài đặt và cấu hình nguồn cố định quyết định mã được dùng. `installer/current-source/mnc_harness/` cũng chứa nguồn sản phẩm cho cài đặt; danh sách đầy đủ dưới đây là `mnc_harness/` ở gốc ZIP.
+Nhiều phiên bản được giữ cho phụ thuộc tương thích và cấu hình thực thi cố định. Đây là **danh sách tệp đi kèm**, không có nghĩa mọi phiên bản đều chạy đồng thời hoặc số phiên bản cao nhất luôn hoạt động. Điểm nối cài đặt và cấu hình nguồn cố định quyết định mã được dùng. Danh sách đầy đủ dưới đây là `mnc_harness/` ở gốc ZIP.
 
 <details>
 <summary>전체 실제 파일 트리 / Toàn bộ cây tệp thực tế (163 tệp / 파일)</summary>

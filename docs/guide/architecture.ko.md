@@ -4,7 +4,7 @@
 
 **우리 서비스의 통합 중심은 하네스입니다.** 프론트에서 시작한 작업을 하네스가 받아 사진·ROI·확정을 확인하고, 필요한 모델을 연결한 뒤 결과·문안·이력·보고서·PDF까지 같은 검사 건으로 관리합니다. 모델의 추론 능력과 프론트의 조작 화면은 이 흐름의 각 구성입니다.
 
-제품 하네스는 하나입니다. 아래 그림은 **제품의 역할과 연결 관계**입니다. 설치 ZIP의 코드 사본 배치는 뒤의 부록에서 따로 설명합니다.
+제품 하네스는 하나입니다. 아래 그림은 **제품의 역할과 연결 관계**입니다. 고정 설치 입력과 실행본의 위치는 뒤의 부록에서 설명합니다.
 
 <a id="control-flow"></a>
 
@@ -128,11 +128,13 @@ HTTP 응답이 늦어도 프론트는 같은 원 요청을 조회합니다. 대�
 
 **고정 HTTPS 링크: 추후 추가 예정. 이번 문서 작업에서는 배포하지 않습니다.**
 
-## 부록 A · 설치 ZIP의 파일 배치
+## 부록 A · 정리된 설치 ZIP 배치
 
-제품 하네스는 하나지만 설치 입력·도구가 참조하는 코드 사본은 여러 경로에 있습니다. `installer/current-source/mnc_harness/`는 패키징할 때 고정한 제품 소스 사본이고, ZIP 루트 `mnc_harness/`에는 설치 준비 도구가 PROJECT 기준으로 참조하는 코드가 들어 있습니다. 일부 파일이 중복됩니다. 두 경로를 별도 제품 서비스로 실행하지 않습니다.
+제품 하네스는 하나이며, 아래 `mnc_harness/`가 하네스 모듈을 읽는 기준 경로입니다. 설치·기동 코드가 직접 참조하지 않던 동일 내용의 소스 사본 252개와 관련 목록 파일 1개를 제거했습니다. 매니페스트의 해당 파일 참조는 보존된 동일 파일로 연결했습니다.
 
-`Setup`은 고정된 패키지 입력·설치 준비 코드·필요한 변경분을 사용해 `runtime/application/<설치 식별자>/`에 실행본을 구성합니다. `Start`는 이 설치된 실행본을 기동합니다. 따라서 `installer/current-source/` 폴더 자체를 곧바로 실행되는 서비스라고 설명하지 않습니다. 아래 트리는 제품 역할도가 아니라 설치 파일 배치도입니다.
+기존 설치기가 실제로 사용하는 `deploy/`, `profiles/`와 고정 설치 입력은 유지합니다. `runtime/deployment-preparation/`에는 학습 자산·필수 의존 소스·검토된 변경분이 들어 있으며 별도의 제품 하네스가 아닙니다. `Setup`은 필요한 입력으로 `runtime/application/<설치 식별자>/`에 실행본을 구성하고 `Start`는 그 설치본을 기동합니다.
+
+이번 정리는 미사용 사본과 패키지 목록·설명에 한정합니다. 실행 소스·가중치·원본 영상은 변경하지 않았으며, 사용자 요청에 따라 정리 후 설치·기동·기능 테스트를 추가로 하지 않습니다.
 
 ```text
 ZIP/
@@ -142,8 +144,7 @@ ZIP/
 ├─ docs/media/                     # MP4 / GIF / JPG / SVG
 ├─ configuration/                  # installation-settings.example.json
 ├─ requirements/                   # fixed dependencies
-├─ installer/current-source/
-│  ├─ mnc_harness/
+├─ mnc_harness/
 │  │  ├─ roi_inspection_static/    # frontend / ROI / KO-VI
 │  │  ├─ product_codex_worker_v3.py
 │  │  └─ operator_saved_report_pdf_v2.py
@@ -207,9 +208,9 @@ ZIP/
 | `process_runner.py`, `Surface_resident_guard_v5.py`, `product_submission_drain_v1.py`, `windows_nvml_snapshot_v1.py` | 소유 프로세스 실행·자원 관측·신규 요청 차단/진행 요청 종료 확인 | Chạy tiến trình sở hữu, quan sát tài nguyên, đóng nhận yêu cầu/xác nhận yêu cầu đang chạy kết thúc |
 | `roi_inspection_static/`, `manual_roi_static/`, `branding_static/` | 브라우저 화면·ROI 조작·표시 자산. 프론트 파일이 하네스 패키지 안에 함께 배치됨 | Giao diện, thao tác ROI và tài sản hiển thị; tệp giao diện được đặt cùng trong gói harness |
 
-여러 버전의 파일은 호환 의존성·고정된 실행 구성을 보존하기 위해 함께 들어 있습니다. 이 목록은 **동봉 파일 목록**이며 모든 버전이 동시에 실행되거나 가장 큰 버전 번호가 항상 활성이라는 뜻은 아닙니다. 실제 선택은 설치 연결과 고정 소스 설정이 결정합니다. `installer/current-source/mnc_harness/`에도 설치용 제품 소스가 들어 있으며, 아래 전체 목록은 ZIP 루트의 `mnc_harness/` 기준입니다.
+여러 버전의 파일은 호환 의존성·고정된 실행 구성을 보존하기 위해 함께 들어 있습니다. 이 목록은 **동봉 파일 목록**이며 모든 버전이 동시에 실행되거나 가장 큰 버전 번호가 항상 활성이라는 뜻은 아닙니다. 실제 선택은 설치 연결과 고정 소스 설정이 결정합니다. 아래 전체 목록은 ZIP 루트의 `mnc_harness/` 기준입니다.
 
-Nhiều phiên bản được giữ cho phụ thuộc tương thích và cấu hình thực thi cố định. Đây là **danh sách tệp đi kèm**, không có nghĩa mọi phiên bản đều chạy đồng thời hoặc số phiên bản cao nhất luôn hoạt động. Điểm nối cài đặt và cấu hình nguồn cố định quyết định mã được dùng. `installer/current-source/mnc_harness/` cũng chứa nguồn sản phẩm cho cài đặt; danh sách đầy đủ dưới đây là `mnc_harness/` ở gốc ZIP.
+Nhiều phiên bản được giữ cho phụ thuộc tương thích và cấu hình thực thi cố định. Đây là **danh sách tệp đi kèm**, không có nghĩa mọi phiên bản đều chạy đồng thời hoặc số phiên bản cao nhất luôn hoạt động. Điểm nối cài đặt và cấu hình nguồn cố định quyết định mã được dùng. Danh sách đầy đủ dưới đây là `mnc_harness/` ở gốc ZIP.
 
 <details>
 <summary>전체 실제 파일 트리 / Toàn bộ cây tệp thực tế (163 tệp / 파일)</summary>
