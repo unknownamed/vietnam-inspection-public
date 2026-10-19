@@ -1,7 +1,7 @@
-# 등록 사진의 촬영 안내를 연결하고 대기 중 상태 조회를 줄임
+# 참조 사진 검토와 팀 모델의 보호된 추론 흐름 복구
 
-2026-10-19 · mnc-inspection-harness · 원본 커밋 `28b52dfa59a886836bebe7bf13a55e298f3c6aed`
+2026-10-19 · mnc-inspection-harness · 원본 커밋 `83c0815637c5208478b58bba9199310f9d4157da`
 
-Connect registered-photo capture advice and reduce idle status checks
+Connect photo reference review and restore protected Team inference
 
-원본 변경 경로 27개 중 이 단계에서 공개 파일의 추가·수정·삭제는 4개입니다.
+원본 변경 경로 46개 중 이 단계에서 공개 파일의 추가·수정·삭제는 13개입니다.
