@@ -6,9 +6,13 @@
 
 Dịch vụ cục bộ để xác nhận ảnh và vùng kiểm tra, rồi lưu kết quả kiểm tra thực tế thành báo cáo và PDF bằng tiếng Hàn hoặc tiếng Việt.
 
-**완성 설치 ZIP은 최종 검증 후 [Releases](https://github.com/unknownamed/mnc-inspection-release/releases)에 1개로 제공합니다. 현재 새 설치·기동 검증은 진행 중입니다.** 실행 소스·환경 설치·학습 가중치·설정을 묶고, 큰 기본 모델은 고정 모델명·버전으로 준비합니다. [현재 준비 상태와 남은 검증](docs/guide/installation-status.md).
+**[로컬 제출 릴리즈 다운로드](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** · 실행 ZIP 한 개, 한국어·베트남어 안내, 원본 영상·GIF를 제공합니다. 설치 런처와 학습 자산을 포함하며 큰 기본 모델은 고정 모델명·버전으로 준비합니다.
 
-**Một ZIP cài đặt hoàn chỉnh sẽ được cung cấp tại [Releases](https://github.com/unknownamed/mnc-inspection-release/releases) sau khi kiểm chứng cuối cùng. Hiện đang kiểm chứng cài đặt và khởi động mới.** Gói gồm mã chạy, cài môi trường, trọng số đã huấn luyện và cấu hình; mô hình nền lớn được chuẩn bị theo tên/phiên bản cố định. [Tiến độ và kiểm chứng còn lại](docs/guide/installation-status.md).
+**[Tải bản phát hành cục bộ để nộp](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** · Một ZIP chạy, hướng dẫn Hàn–Việt và video/GIF gốc. Kèm trình cài/chạy và tài sản đã huấn luyện; chuẩn bị mô hình nền lớn theo tên/phiên bản cố định.
+
+새 폴더 설치는 완료했습니다. 새 모델 기동은 서버 자원 보호 조건으로 중단됐으며, 사용자 요청에 따라 추가 테스트 없이 게시합니다. 최초 서버·모델·로그인 설정이 필요합니다. **[설치 범위와 알려진 제한](docs/guide/installation-status.md)**.
+
+Đã cài vào thư mục mới. Khởi động mô hình mới bị dừng theo bảo vệ tài nguyên máy chủ; công bố không kiểm thử thêm theo yêu cầu người dùng. Cần thiết lập máy chủ, mô hình và đăng nhập lần đầu. **[Phạm vi và giới hạn đã biết](docs/guide/installation-status.md)**.
 
 | 한국어 | Tiếng Việt |
 |---|---|

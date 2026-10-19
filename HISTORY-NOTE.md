@@ -1,7 +1,7 @@
-# 시연 GIF를 브라우저 표시 크기로 다시 인코딩
+# 로컬 제출 패키지와 실행 가능 범위 문서화
 
-2026-10-20 · mnc-inspection-release · 원본 커밋 `83b760a22ad03abb62544224f853ada44a3d7129`
+2026-10-20 · mnc-inspection-release · 원본 커밋 `bcedf4e8eb76435ed4f175aa73845271a63cc923`
 
-docs: encode raw demo GIF at the browser viewport size
+docs: publish bilingual local submission package and execution scope
 
-원본 변경 경로 1개 중 이 단계에서 공개 파일의 추가·수정·삭제는 1개입니다.
+원본 변경 경로 6개 중 이 단계에서 공개 파일의 추가·수정·삭제는 6개입니다.

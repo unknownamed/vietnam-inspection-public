@@ -8,11 +8,13 @@
 
 ## Tải xuống và chạy
 
-**Sau khi kiểm chứng, một ZIP cài đặt cuối cùng sẽ được đăng tại [Releases](https://github.com/unknownamed/mnc-inspection-release/releases) của kho này. Hiện vẫn đang kiểm chứng khởi động gói đầy đủ.** Không đăng ZIP chỉ kết nối máy chủ cũ dưới tên gói cài hoàn chỉnh.
+**Tải một ZIP từ [bản phát hành để nộp](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1).** Kèm mã chạy/giao diện, cài phụ thuộc cố định, head đã huấn luyện và tài sản mô hình của nhóm, cấu hình mẫu, ảnh công khai được phép và hướng dẫn Hàn–Việt.
 
-Gói đang được chuẩn bị để gồm mã chạy và giao diện, cài phụ thuộc cố định, trọng số đã huấn luyện, cấu hình kết nối, ảnh mẫu công khai được phép và hướng dẫn Hàn/Việt. Mô hình nền lớn dùng `facebook/dinov3-vit7b16-pretrain-lvd1689m`, revision cố định `b80367753773648a6793235ab9c65cdbb029506f`, tải về hoặc kiểm tra và dùng lại bộ nhớ đệm cùng phiên bản. Không kèm tài khoản, mật khẩu hoặc token.
+Mô hình nền lớn dùng `facebook/dinov3-vit7b16-pretrain-lvd1689m`, revision `b80367753773648a6793235ab9c65cdbb029506f`; tải về hoặc dùng cache máy chủ đã chuẩn bị cùng phiên bản. Không kèm phần nền khoảng 25 GiB, tài khoản, mật khẩu hoặc token.
 
-Quy trình là thiết lập môi trường, mô hình và kết nối, rồi dùng `Start.cmd` mở giao diện cục bộ. Môi trường hỗ trợ và lệnh cụ thể sẽ theo README ở gốc ZIP đã kiểm chứng. Xem [trạng thái cài đặt](installation-status.md) để biết tiến độ và lỗi đã biết.
+Giải nén vào đường dẫn ngắn như `C:\MNC`, làm theo `README.vi.md` ở gốc ZIP để chuẩn bị Python 3.12, kết nối máy chủ/GPU và đăng nhập Codex. Cài bằng `Setup.cmd --settings "C:\outside\settings.json"`, sau đó dùng `Start.cmd`. Kết thúc bằng `Stop.cmd` để đóng phiên của gói. Hỗ trợ PC Windows chỉ định và máy chủ phòng thí nghiệm đã đăng ký.
+
+Đã cài vào thư mục mới nhưng khởi động mô hình mới bị dừng theo bảo vệ I/O của máy chủ. Công bố không kiểm thử thêm, không tuyên bố toàn bộ khởi động thành công. Xem [phạm vi và giới hạn đã biết](installation-status.md).
 
 ## Quy trình sử dụng thực tế
 
@@ -42,3 +44,5 @@ Một ảnh giao diện đã lưu của trường hợp Thread riêng; không ph
 30 ca chức năng cục bộ bắt buộc đã đạt bằng chứng thực tế tích lũy: thiết lập/chạy/dừng/mở lại; ảnh/ROI; kiểm tra thực; sửa/lịch sử; tải PDF KO/VI trực tiếp và rà soát mọi trang; lỗi/hủy/yêu cầu liên tiếp. Điều này không có nghĩa mô hình đã đạt mục tiêu hiệu năng trên mọi ảnh. Hồ sơ ổn định gốc được giữ làm tham chiếu; hướng dẫn tiếng Việt này trình bày phạm vi tương ứng.
 
 **Truy cập trực tuyến: sẽ bổ sung liên kết triển khai sau.** Hướng dẫn hiện tại dành cho chạy cục bộ. Công việc này không triển khai HTTPS cố định hoặc kết nối bên ngoài; H01–H03 vẫn chưa được kiểm chứng.
+
+30 hạng mục tích lũy thuộc bản phát hành trước; không phải toàn bộ chức năng ZIP cài mới đã được kiểm chứng.

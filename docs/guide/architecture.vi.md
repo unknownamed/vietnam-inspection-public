@@ -4,7 +4,7 @@
 
 **Tài liệu này mô tả giao diện cục bộ thực tế và xử lý bên trong toàn bộ dịch vụ kiểm tra.** Cấu hình đã trình diễn hiện tại kết hợp API, môi trường trên máy người dùng, mô hình tại phòng nghiên cứu cùng cấu hình kết nối đã duyệt để thực hiện từ đăng ký ảnh đến kiểm tra, báo cáo tiếng Hàn/tiếng Việt và PDF.
 
-**Gói phát hành hoàn chỉnh để nộp đang được chuẩn bị.** Mục tiêu là một bản phát hành có môi trường, trọng số mô hình, mã thực thi và hướng dẫn cấu hình để có thể sử dụng thực tế sau khi thiết lập môi trường và nạp mô hình. Trình khởi chạy hiện có xác minh đăng ký, quyền sở hữu và kết nối rồi dùng lại dịch vụ đã sẵn sàng theo cấu trúc attach-only. Không giới thiệu ZIP hiện có là gói hoàn chỉnh đó hoặc khẳng định đã xác minh chạy độc lập trên máy khác. Thông tin xác thực được giữ trên máy quản lý, không đưa vào GitHub, video hoặc tệp phát hành.
+**ZIP cục bộ để nộp gồm mã chạy, cài phụ thuộc cố định, tài sản đã huấn luyện và cấu hình mẫu.** Setup/Start/Stop chuẩn bị, chạy và đóng phiên sở hữu trên PC chỉ định và máy chủ đăng ký. Cần thiết lập máy chủ/GPU/mô hình nền/đăng nhập lần đầu. Đã cài trong thư mục mới nhưng khởi động mô hình mới bị dừng theo bảo vệ I/O; công bố không kiểm thử thêm. [Phạm vi cài đặt/vận hành](installation-status.md). Quản lý thông tin xác thực ở ngoài gói.
 
 Liên kết HTTPS cố định: **sẽ bổ sung sau**. Không triển khai HTTPS mới để tạo bộ tài liệu nộp này.
 
@@ -88,28 +88,28 @@ Cấu hình mặc định cho nội dung là `gpt-6.1-sol / medium`. Trích xu�
 
 ## Cách đọc cấu trúc thư mục
 
-Đây là cấu trúc rút gọn của các thư mục chính thực sự có trong checkout GitHub riêng tư. Nó không đại diện cho bản sao dữ liệu vận hành, trọng số hoặc thông tin xác thực.
+Đây là các đường dẫn chính rút gọn trong ZIP tải xuống. Nhánh mặc định trên GitHub riêng tư chứa giới thiệu, hướng dẫn và tư liệu giao diện; mã chạy và tài sản huấn luyện nằm trong ZIP tại Releases. Trình cài tạo bản chạy riêng sau khi thiết lập.
 
 ```text
-repository/
-├─ README.md                    # Giới thiệu hai ngôn ngữ và tài liệu nộp
-├─ docs/guide/                  # Giới thiệu, quy trình, kiến trúc, hiệu năng
-├─ mnc_harness/
-│  ├─ roi_inspection_static/     # Giao diện, ROI, KO/VI, tải tệp
-│  ├─ Team_named_ROI_operator_factory_v58.py
-│  ├─ product_codex_report_api_v7.py
-│  ├─ product_codex_profile_api_v12.py
-│  ├─ product_codex_requests_v3.py
-│  ├─ product_codex_worker_v3.py
-│  ├─ product_codex_transport_v3.py
-│  ├─ operator_roi_reuse_v2.py
-│  ├─ operator_saved_report_pdf_v2.py
-│  └─ development_agent_policy_v1.py
-├─ profiles/                    # Cấu hình thực thi, sở hữu, mã trình khởi chạy
-├─ configs/product/             # Hợp đồng, phạm vi, tiêu chí nghiệm thu
-├─ references/                  # Tài liệu tham khảo có thể chia sẻ
-├─ tools/                       # Công cụ chạy, đóng gói, xác minh
-└─ tests/                       # Kiểm tra mã
+ZIP/
+├─ README.md / README.ko.md / README.vi.md
+├─ Setup.cmd / Start.cmd / Stop.cmd
+├─ docs/guide/                     # KO/VI
+├─ docs/media/                     # MP4 / GIF / JPG / SVG
+├─ configuration/                  # installation-settings.example.json
+├─ requirements/                   # fixed dependencies
+├─ installer/current-source/
+│  ├─ mnc_harness/
+│  │  ├─ roi_inspection_static/    # frontend / ROI / KO-VI
+│  │  ├─ product_codex_worker_v3.py
+│  │  └─ operator_saved_report_pdf_v2.py
+│  └─ configs/                     # product / knowledge
+├─ mnc_harness/                    # required engine/runtime modules
+├─ profiles/                       # reviewed session entry points
+├─ deploy/                         # installer / parent / owned runtime
+├─ runtime/deployment-preparation/ # required prepared model assets/vendor
+├─ samples/                        # permitted public examples
+└─ package-manifest.json
 ```
 
 **Cấu hình tác nhân hỗ trợ chỉ có trong không gian phát triển**; hiện không nằm trong checkout Git này.
@@ -124,7 +124,7 @@ development-workspace/
    └─ deep-analysis.toml        # Vấn đề cụ thể chưa giải được bằng high; cần lý do; ultra
 ```
 
-Đây là công cụ hỗ trợ các phần việc được tác nhân chính giao trong phát triển. Mỗi nút sản phẩm không tự tạo tác nhân con hoặc chạy nhiều LLM song song. `development_agent_policy_v1.py` định nghĩa lựa chọn cấu hình và xác minh quan sát thực tế; riêng tệp này không khởi tạo tác nhân.
+Đây là công cụ hỗ trợ các phần việc được tác nhân chính giao trong phát triển. Mỗi nút sản phẩm không tự tạo tác nhân con hoặc chạy nhiều LLM song song. Chính sách tác nhân phát triển định nghĩa lựa chọn cấu hình và xác minh quan sát thực tế; riêng tệp này không khởi tạo tác nhân.
 
 ## Vai trò của skill
 

@@ -4,7 +4,7 @@
 
 **이 문서는 전체 검사 서비스의 실제 로컬 프론트와 내부 처리 구조를 설명합니다.** 현재 실증 구성은 준비된 사용자 PC의 API·실행 환경과 연구실 모델, 검토된 연결 설정을 함께 사용해 사진 등록부터 검사, 한국어·베트남어 보고서와 PDF까지 이어집니다.
 
-**제출용 완성 번들은 제작 중입니다.** 목표는 환경·모델 가중치·실행 코드·설정 안내를 갖춰 환경 설정과 모델 로드 후 실제 사용할 수 있는 하나의 릴리즈입니다. 기존 런처는 설치 등록과 서비스 소유·연결을 확인하고 이미 준비된 서비스를 재사용하는 attach-only 구성입니다. 기존 ZIP을 그 완성 번들이라고 소개하거나 다른 PC의 독립 실행 검증을 마쳤다고 주장하지 않습니다. 인증정보는 관리 호스트에 보관하며 GitHub·영상·배포 파일에 넣지 않습니다.
+**로컬 제출 ZIP은 실행 소스·고정 의존성 설치·학습 자산·설정 예시를 포함합니다.** Setup/Start/Stop으로 지정 PC와 등록 서버의 소유 세션을 준비·시작·종료하는 구성입니다. 최초 서버·GPU·기본 모델·로그인 설정이 필요합니다. 새 폴더 설치는 완료했지만 새 모델 기동은 I/O 자원 보호로 중단됐으며 추가 테스트 없이 게시합니다. [설치·실행 범위](installation-status.md). 인증정보는 패키지 밖에서 관리합니다.
 
 고정 HTTPS 접속 링크: **추후 추가 예정**. 이 제출 자료를 위해 새 HTTPS 배포를 진행하지 않습니다.
 
@@ -88,28 +88,28 @@ flowchart LR
 
 ## 폴더를 읽는 방법
 
-아래는 비공개 GitHub 체크아웃에 실제 존재하는 주요 폴더를 줄여 표시한 구조입니다. 운영 데이터·가중치·인증정보의 복사본을 의미하지 않습니다.
+아래는 다운로드 ZIP의 실제 주요 경로를 줄인 구조입니다. 비공개 GitHub의 기본 브랜치는 소개·설명·화면 자료를 담고, 실행 코드와 학습 자산은 Releases의 ZIP으로 제공합니다. 설치 후 실행 사본은 런처가 별도 경로에 구성합니다.
 
 ```text
-repository/
-├─ README.md                    # 두 언어 소개와 제출 자료 진입점
-├─ docs/guide/                  # 서비스 소개 · 사용 흐름 · 구조 · 실측 성능
-├─ mnc_harness/
-│  ├─ roi_inspection_static/     # 브라우저 화면 · ROI 편집 · KO/VI · 다운로드
-│  ├─ Team_named_ROI_operator_factory_v58.py
-│  ├─ product_codex_report_api_v7.py
-│  ├─ product_codex_profile_api_v12.py
-│  ├─ product_codex_requests_v3.py
-│  ├─ product_codex_worker_v3.py
-│  ├─ product_codex_transport_v3.py
-│  ├─ operator_roi_reuse_v2.py
-│  ├─ operator_saved_report_pdf_v2.py
-│  └─ development_agent_policy_v1.py
-├─ profiles/                    # 검토된 실행·소유 설정과 릴리즈 런처 소스
-├─ configs/product/             # 제품 계약 · 지원 범위 · 검수 기준
-├─ references/                  # 공유 가능한 참고 자료
-├─ tools/                       # 실행·패키징·검증 도구
-└─ tests/                       # 코드 검증
+ZIP/
+├─ README.md / README.ko.md / README.vi.md
+├─ Setup.cmd / Start.cmd / Stop.cmd
+├─ docs/guide/                     # KO/VI
+├─ docs/media/                     # MP4 / GIF / JPG / SVG
+├─ configuration/                  # installation-settings.example.json
+├─ requirements/                   # fixed dependencies
+├─ installer/current-source/
+│  ├─ mnc_harness/
+│  │  ├─ roi_inspection_static/    # frontend / ROI / KO-VI
+│  │  ├─ product_codex_worker_v3.py
+│  │  └─ operator_saved_report_pdf_v2.py
+│  └─ configs/                     # product / knowledge
+├─ mnc_harness/                    # required engine/runtime modules
+├─ profiles/                       # reviewed session entry points
+├─ deploy/                         # installer / parent / owned runtime
+├─ runtime/deployment-preparation/ # required prepared model assets/vendor
+├─ samples/                        # permitted public examples
+└─ package-manifest.json
 ```
 
 **개발 작업공간에만 있는 보조 에이전트 설정**은 현재 이 Git 체크아웃에 포함되지 않습니다.
@@ -124,7 +124,7 @@ development-workspace/
    └─ deep-analysis.toml        # high로 풀리지 않은 구체적 문제, 사유 필요, ultra
 ```
 
-이들은 개발 중 메인이 맡긴 일을 돕는 도구입니다. 제품의 모든 버튼이 서브에이전트를 만들거나 여러 LLM을 병렬 실행하는 구조는 아닙니다. `development_agent_policy_v1.py`는 작업에 맞는 설정과 실제 관측 검증을 정의하며 그 파일만으로 에이전트를 생성하지 않습니다.
+이들은 개발 중 메인이 맡긴 일을 돕는 도구입니다. 제품의 모든 버튼이 서브에이전트를 만들거나 여러 LLM을 병렬 실행하는 구조는 아닙니다. 개발용 에이전트 정책은 작업에 맞는 설정과 실제 관측 검증을 정의하며 정책 파일만으로 에이전트를 생성하지 않습니다. 이 설정은 제출 ZIP의 필수 실행 파일이 아닙니다.
 
 ## 스킬이 담당하는 것
 
