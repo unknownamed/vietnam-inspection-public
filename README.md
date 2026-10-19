@@ -6,6 +6,28 @@
 
 Dịch vụ cục bộ để xác nhận ảnh và vùng kiểm tra, rồi lưu kết quả kiểm tra thực tế thành báo cáo và PDF bằng tiếng Hàn hoặc tiếng Việt.
 
+## 하네스 · 모델 · 프론트 / Harness · Mô hình · Giao diện
+
+우리 서비스는 **하네스가 모델과 프론트를 연결해 하나의 검사 흐름을 만드는 구조**입니다. 아래 세 구성의 역할을 함께 봐야 합니다.
+
+Dịch vụ dùng **harness để kết nối mô hình và giao diện thành một quy trình kiểm tra**. Ba thành phần có các vai trò sau.
+
+| 구성 / Thành phần | 한국어 역할 | Vai trò tiếng Việt |
+|---|---|---|
+| **하네스 / Harness** | 사진·ROI·확정·버전 검증, 검사 모델 실행/재사용, 부위 결과 연결, Codex 문안 요청·검증, 저장·이력·PDF, 중복 방지·취소·소유와 자원 보호를 연결 | Nối xác minh ảnh/ROI/xác nhận/phiên bản, chạy hoặc dùng lại kết quả mô hình, liên kết vùng, yêu cầu/xác minh nội dung Codex, lưu/lịch sử/PDF, chống trùng/hủy và bảo vệ sở hữu/tài nguyên |
+| **모델 / Mô hình** | 우리 7B 기반 구성과 팀원 AMF/ANMF가 등록 경로별 검사 추론을 담당. 제품 Codex는 원 검사 사실을 바탕으로 원인 후보·조치·KO/VI 문안을 작성 | Cấu hình 7B của nhóm và AMF/ANMF thực hiện suy luận theo đường dẫn đăng ký. Codex soạn nguyên nhân có thể có, biện pháp và nội dung Hàn–Việt từ kết quả kiểm tra gốc |
+| **프론트 / Giao diện** | 품목·사진 선택, ROI 편집/확정, 검사·문안 요청, 결과·근거·보고서 검토, 언어 전환과 PDF 다운로드 | Chọn sản phẩm/ảnh, sửa/xác nhận ROI, yêu cầu kiểm tra/nội dung, xem kết quả/căn cứ/báo cáo, đổi ngôn ngữ và tải PDF |
+
+```text
+프론트 / Giao diện
+  → 하네스: 입력·ROI·요청 검증 / Harness: xác minh đầu vào, ROI, yêu cầu
+  → 검사 모델 / Mô hình kiểm tra
+  → 하네스: 원 결과·부위·이력 연결 / Harness: liên kết kết quả, vùng, lịch sử
+  → 문안 생성 요청 시 Codex / Codex khi có yêu cầu tạo nội dung
+  → 하네스: 문안 검증·차수 저장·PDF / Harness: xác minh, lưu phiên bản, PDF
+  → 프론트: 결과·보고서 / Giao diện: kết quả, báo cáo
+```
+
 **[로컬 제출 릴리즈 다운로드](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** · 실행 ZIP 한 개, 한국어·베트남어 안내, 원본 영상·GIF를 제공합니다. 설치 런처와 학습 자산을 포함하며 큰 기본 모델은 고정 모델명·버전으로 준비합니다.
 
 **[Tải bản phát hành cục bộ để nộp](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** · Một ZIP chạy, hướng dẫn Hàn–Việt và video/GIF gốc. Kèm trình cài/chạy và tài sản đã huấn luyện; chuẩn bị mô hình nền lớn theo tên/phiên bản cố định.
@@ -44,12 +66,44 @@ ZIP/
 │  └─ configs/
 │     ├─ product/                     # 제품 설정 / Cấu hình sản phẩm
 │     └─ knowledge/                   # 근거 자료 / Tài liệu căn cứ
-├─ mnc_harness/                       # 검사 실행 모듈 / Mô-đun thực thi
+├─ mnc_harness/
+│  ├─ roi_inspection_static/
+│  ├─ Team_named_ROI_operator_factory_v58.py
+│  ├─ Team_photo_registration_api_v6.py
+│  ├─ product_multi_roi_v1.py
+│  ├─ product_multi_roi_api_v1.py
+│  ├─ product_multi_roi_api_team_v1.py
+│  ├─ operator_roi_reuse_v2.py
+│  ├─ roi_inspection_provider.py
+│  ├─ dino7b_surface_location_engine_v1.py
+│  ├─ thread_context25_type_engine_v2.py
+│  ├─ casting_head512_image_engine_v2.py
+│  ├─ team_amf_anmf_engine_v15.py
+│  ├─ team_amf_anmf_runner_v15.py
+│  ├─ product_codex_requests_v3.py
+│  ├─ product_codex_worker_v3.py
+│  ├─ product_codex_transport_v3.py
+│  ├─ product_codex_store_v5.py
+│  ├─ knowledge.py
+│  ├─ operator_store.py
+│  ├─ editable_report_v5.py
+│  ├─ operator_saved_report_pdf_v2.py
+│  ├─ contracts.py
+│  ├─ model_port.py
+│  ├─ process_runner.py
+│  ├─ Surface_resident_guard_v5.py
+│  ├─ product_submission_drain_v1.py
+│  ├─ team_amf_anmf_session_v3.py
+│  └─ adapters/
 ├─ profiles/                          # 실행 진입점 / Điểm vào phiên chạy
 ├─ deploy/                            # 설치·소유 실행 / Cài đặt và phiên sở hữu
 ├─ runtime/deployment-preparation/     # 준비된 학습 자산 / Tài sản đã chuẩn bị
 └─ docs/guide/architecture.ko.md / architecture.vi.md
 ```
+
+**위 트리는 핵심 파일을 펼친 것입니다.** 전체 실제 파일 트리와 모듈별 역할: [한국어](docs/guide/architecture.ko.md#harness-internals) · [Tiếng Việt](docs/guide/architecture.vi.md#harness-internals).
+
+**Cây trên đã mở các tệp cốt lõi.** Toàn bộ cây tệp thực tế và vai trò: [한국어](docs/guide/architecture.ko.md#harness-internals) · [Tiếng Việt](docs/guide/architecture.vi.md#harness-internals).
 
 | 파일·폴더 / Tệp, thư mục | 한국어 역할 | Vai trò tiếng Việt |
 |---|---|---|

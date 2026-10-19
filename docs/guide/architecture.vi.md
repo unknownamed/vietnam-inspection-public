@@ -2,6 +2,28 @@
 
 [Giới thiệu dịch vụ](overview.vi.md) · [Huấn luyện, đánh giá và hiệu năng](performance.vi.md) · [한국어](architecture.ko.md)
 
+## 하네스 · 모델 · 프론트 / Harness · Mô hình · Giao diện
+
+우리 서비스는 **하네스가 모델과 프론트를 연결해 하나의 검사 흐름을 만드는 구조**입니다. 아래 세 구성의 역할을 함께 봐야 합니다.
+
+Dịch vụ dùng **harness để kết nối mô hình và giao diện thành một quy trình kiểm tra**. Ba thành phần có các vai trò sau.
+
+| 구성 / Thành phần | 한국어 역할 | Vai trò tiếng Việt |
+|---|---|---|
+| **하네스 / Harness** | 사진·ROI·확정·버전 검증, 검사 모델 실행/재사용, 부위 결과 연결, Codex 문안 요청·검증, 저장·이력·PDF, 중복 방지·취소·소유와 자원 보호를 연결 | Nối xác minh ảnh/ROI/xác nhận/phiên bản, chạy hoặc dùng lại kết quả mô hình, liên kết vùng, yêu cầu/xác minh nội dung Codex, lưu/lịch sử/PDF, chống trùng/hủy và bảo vệ sở hữu/tài nguyên |
+| **모델 / Mô hình** | 우리 7B 기반 구성과 팀원 AMF/ANMF가 등록 경로별 검사 추론을 담당. 제품 Codex는 원 검사 사실을 바탕으로 원인 후보·조치·KO/VI 문안을 작성 | Cấu hình 7B của nhóm và AMF/ANMF thực hiện suy luận theo đường dẫn đăng ký. Codex soạn nguyên nhân có thể có, biện pháp và nội dung Hàn–Việt từ kết quả kiểm tra gốc |
+| **프론트 / Giao diện** | 품목·사진 선택, ROI 편집/확정, 검사·문안 요청, 결과·근거·보고서 검토, 언어 전환과 PDF 다운로드 | Chọn sản phẩm/ảnh, sửa/xác nhận ROI, yêu cầu kiểm tra/nội dung, xem kết quả/căn cứ/báo cáo, đổi ngôn ngữ và tải PDF |
+
+```text
+프론트 / Giao diện
+  → 하네스: 입력·ROI·요청 검증 / Harness: xác minh đầu vào, ROI, yêu cầu
+  → 검사 모델 / Mô hình kiểm tra
+  → 하네스: 원 결과·부위·이력 연결 / Harness: liên kết kết quả, vùng, lịch sử
+  → 문안 생성 요청 시 Codex / Codex khi có yêu cầu tạo nội dung
+  → 하네스: 문안 검증·차수 저장·PDF / Harness: xác minh, lưu phiên bản, PDF
+  → 프론트: 결과·보고서 / Giao diện: kết quả, báo cáo
+```
+
 **Tài liệu này mô tả giao diện cục bộ thực tế và xử lý bên trong toàn bộ dịch vụ kiểm tra.** Cấu hình đã trình diễn hiện tại kết hợp API, môi trường trên máy người dùng, mô hình tại phòng nghiên cứu cùng cấu hình kết nối đã duyệt để thực hiện từ đăng ký ảnh đến kiểm tra, báo cáo tiếng Hàn/tiếng Việt và PDF.
 
 **ZIP cục bộ để nộp gồm mã chạy, cài phụ thuộc cố định, tài sản đã huấn luyện và cấu hình mẫu.** Setup/Start/Stop chuẩn bị, chạy và đóng phiên sở hữu trên PC chỉ định và máy chủ đăng ký. Cần thiết lập máy chủ/GPU/mô hình nền/đăng nhập lần đầu. Đã cài trong thư mục mới nhưng khởi động mô hình mới bị dừng theo bảo vệ I/O; công bố không kiểm thử thêm. [Phạm vi cài đặt/vận hành](installation-status.md). Quản lý thông tin xác thực ở ngoài gói.
@@ -104,13 +126,245 @@ ZIP/
 │  │  ├─ product_codex_worker_v3.py
 │  │  └─ operator_saved_report_pdf_v2.py
 │  └─ configs/                     # product / knowledge
-├─ mnc_harness/                    # required engine/runtime modules
+├─ mnc_harness/
+│  ├─ roi_inspection_static/
+│  ├─ Team_named_ROI_operator_factory_v58.py
+│  ├─ Team_photo_registration_api_v6.py
+│  ├─ product_multi_roi_v1.py
+│  ├─ product_multi_roi_api_v1.py
+│  ├─ product_multi_roi_api_team_v1.py
+│  ├─ operator_roi_reuse_v2.py
+│  ├─ roi_inspection_provider.py
+│  ├─ dino7b_surface_location_engine_v1.py
+│  ├─ thread_context25_type_engine_v2.py
+│  ├─ casting_head512_image_engine_v2.py
+│  ├─ team_amf_anmf_engine_v15.py
+│  ├─ team_amf_anmf_runner_v15.py
+│  ├─ product_codex_requests_v3.py
+│  ├─ product_codex_worker_v3.py
+│  ├─ product_codex_transport_v3.py
+│  ├─ product_codex_store_v5.py
+│  ├─ knowledge.py
+│  ├─ operator_store.py
+│  ├─ editable_report_v5.py
+│  ├─ operator_saved_report_pdf_v2.py
+│  ├─ contracts.py
+│  ├─ model_port.py
+│  ├─ process_runner.py
+│  ├─ Surface_resident_guard_v5.py
+│  ├─ product_submission_drain_v1.py
+│  ├─ team_amf_anmf_session_v3.py
+│  └─ adapters/
 ├─ profiles/                       # reviewed session entry points
 ├─ deploy/                         # installer / parent / owned runtime
 ├─ runtime/deployment-preparation/ # required prepared model assets/vendor
 ├─ samples/                        # permitted public examples
 └─ package-manifest.json
 ```
+
+<a id="harness-internals"></a>
+
+## mnc_harness 내부 구조 / Cấu trúc bên trong mnc_harness
+
+`mnc_harness/`는 프론트 파일만 담은 폴더가 아닙니다. API, ROI·기준·이력, 모델 실행 연결, Codex 문안 처리, 보고서/PDF와 자원 보호 모듈을 함께 담습니다. 실제 소스는 대부분 같은 폴더의 Python 모듈로 배치되어 있으므로, 설명을 위해 존재하지 않는 `agents/`, `models/`, `reports/` 하위 폴더를 만들어 표시하지 않습니다.
+
+`mnc_harness/` chứa API, ROI/chuẩn/lịch sử, kết nối thực thi mô hình, xử lý nội dung Codex, báo cáo/PDF và bảo vệ tài nguyên, cùng các tệp giao diện. Phần lớn mã Python nằm trực tiếp trong cùng thư mục; không vẽ thêm các thư mục con `agents/`, `models/`, `reports/` không tồn tại.
+
+| 실제 파일·폴더 / Tệp, thư mục thực tế | 한국어 역할 | Vai trò tiếng Việt |
+|---|---|---|
+| `Team_named_ROI_operator_factory_v58.py`, `Team_photo_registration_api_v6.py` | 제품 API 구성과 사진 등록 연결 | Ghép API sản phẩm và đăng ký ảnh |
+| `product_multi_roi_v1.py`, `product_multi_roi_api_v1.py`, `product_multi_roi_api_team_v1.py` | 복수 ROI 차수·확정과 원 분석의 부위 연결. 이 코드 자체가 새 추론을 하는 것은 아님 | Phiên bản/xác nhận nhiều ROI và ánh xạ phân tích gốc vào vùng; bản thân mã này không chạy suy luận mới |
+| `operator_roi_reuse_v2.py`, `roi_reference_api_v1.py`, `roi_reference_review_v1.py` | 이전 ROI 재사용과 기준 검토 | Dùng lại ROI và rà soát chuẩn tham chiếu |
+| `roi_inspection_provider.py`, `model_port.py`, `adapters/` | 검사 실행 경계와 모델별 연결 계약. import만으로 모델을 적재하지 않음 | Ranh giới thực thi và hợp đồng kết nối mô hình; import không tự nạp mô hình |
+| `dino7b_surface_location_engine_v1.py`, `thread_context25_type_engine_v2.py`, `casting_head512_image_engine_v2.py` | 우리 Surface·Thread·Casting 검사 경로 | Đường kiểm tra Surface, Thread và Casting của nhóm |
+| `team_amf_anmf_engine_v15.py`, `team_amf_anmf_runner_v15.py`, `team_amf_anmf_session_v3.py` | 팀원 AMF/ANMF 엔진 연결, 소유 실행과 세션 제어 | Kết nối engine AMF/ANMF, thực thi sở hữu và điều khiển phiên |
+| `product_codex_requests_v3.py`, `product_codex_worker_v3.py`, `product_codex_transport_v3.py`, `product_codex_store_v5.py` | 문안 요청·상태·실행·전송·저장 연결. 검사 판정과 문안 생성의 역할을 구분 | Nối yêu cầu/trạng thái/thực thi/truyền/lưu nội dung; tách vai trò phán định kiểm tra và soạn nội dung |
+| `knowledge.py` | 검토한 산업 자료를 적용 범위에 맞게 조회. 사진 판독·유형 결정·현장 원인 확정은 하지 않음 | Tra cứu tài liệu công nghiệp đã rà soát theo phạm vi; không đọc ảnh, quyết định loại lỗi hoặc xác nhận nguyên nhân tại xưởng |
+| `operator_store.py`, `storage.py`, `editable_report_v5.py`, `operator_saved_report_pdf_v2.py` | 원 분석·사진·차수 이력, 작업자 보고서 편집과 저장본 PDF | Lịch sử phân tích/ảnh/phiên bản, sửa báo cáo người vận hành và PDF bản đã lưu |
+| `contracts.py`, `catalog.py` | 공통 입력·결과 형식 검증과 사용자 용어 | Xác minh định dạng đầu vào/kết quả và thuật ngữ giao diện |
+| `process_runner.py`, `Surface_resident_guard_v5.py`, `product_submission_drain_v1.py`, `windows_nvml_snapshot_v1.py` | 소유 프로세스 실행·자원 관측·신규 요청 차단/진행 요청 종료 확인 | Chạy tiến trình sở hữu, quan sát tài nguyên, đóng nhận yêu cầu/xác nhận yêu cầu đang chạy kết thúc |
+| `roi_inspection_static/`, `manual_roi_static/`, `branding_static/` | 브라우저 화면·ROI 조작·표시 자산. 프론트 파일이 하네스 패키지 안에 함께 배치됨 | Giao diện, thao tác ROI và tài sản hiển thị; tệp giao diện được đặt cùng trong gói harness |
+
+여러 버전의 파일은 호환 의존성·고정된 실행 구성을 보존하기 위해 함께 들어 있습니다. 이 목록은 **동봉 파일 목록**이며 모든 버전이 동시에 실행되거나 가장 큰 버전 번호가 항상 활성이라는 뜻은 아닙니다. 실제 선택은 설치 연결과 고정 소스 설정이 결정합니다. `installer/current-source/mnc_harness/`에도 설치용 제품 소스가 들어 있으며, 아래 전체 목록은 ZIP 루트의 `mnc_harness/` 기준입니다.
+
+Nhiều phiên bản được giữ cho phụ thuộc tương thích và cấu hình thực thi cố định. Đây là **danh sách tệp đi kèm**, không có nghĩa mọi phiên bản đều chạy đồng thời hoặc số phiên bản cao nhất luôn hoạt động. Điểm nối cài đặt và cấu hình nguồn cố định quyết định mã được dùng. `installer/current-source/mnc_harness/` cũng chứa nguồn sản phẩm cho cài đặt; danh sách đầy đủ dưới đây là `mnc_harness/` ở gốc ZIP.
+
+<details>
+<summary>전체 실제 파일 트리 / Toàn bộ cây tệp thực tế (163 tệp / 파일)</summary>
+
+```text
+└─ mnc_harness/
+   ├─ Surface_resident_guard_v4.py
+   ├─ Surface_resident_guard_v5.py
+   ├─ Surface_resident_protocol_v1.py
+   ├─ Team_multi_roi_submission_v11.py
+   ├─ Team_named_ROI_local_delegate_v12.py
+   ├─ Team_named_ROI_local_delegate_v13.py
+   ├─ Team_named_ROI_local_factory_v22.py
+   ├─ Team_named_ROI_local_factory_v23.py
+   ├─ Team_named_ROI_operator_factory_v58.py
+   ├─ Team_photo_registration_api_v6.py
+   ├─ __init__.py
+   ├─ adapters/
+   │  ├─ __init__.py
+   │  ├─ casting_head512_cal128_v1.py
+   │  └─ dino_normal_query_v1.py
+   ├─ branding_static/
+   │  ├─ SOURCE.json
+   │  └─ mnc-electronics-logo.png
+   ├─ casting_A512_mean_query1_verifier_v1.py
+   ├─ casting_head512_cal128_profile_v1.py
+   ├─ casting_head512_image_api_v12.py
+   ├─ casting_head512_image_engine_v2.py
+   ├─ catalog.py
+   ├─ company_branding_v1.py
+   ├─ company_branding_v2.py
+   ├─ company_branding_v3.py
+   ├─ contracts.py
+   ├─ dfine_operator_contract.py
+   ├─ dino7b_surface_location_api_v1.py
+   ├─ dino7b_surface_location_contract_v1.py
+   ├─ dino7b_surface_location_engine_v1.py
+   ├─ dino_normal_product_v1.py
+   ├─ dino_surface_geometry_v1.py
+   ├─ dinov3_7b_casting_A512_mean_query1_guard_v1.py
+   ├─ dinov3_7b_offline_backbone.py
+   ├─ dinov3_7b_train_assets_v2.py
+   ├─ editable_report_v5.py
+   ├─ frozen_operator_assets_v2.py
+   ├─ knowledge.py
+   ├─ lab_gpu_quiescence_v2.py
+   ├─ lab_guard.py
+   ├─ manual_roi.py
+   ├─ manual_roi_api.py
+   ├─ manual_roi_static/
+   │  ├─ index.html
+   │  ├─ manual-roi.css
+   │  └─ manual-roi.js
+   ├─ model_port.py
+   ├─ operator_api.py
+   ├─ operator_concise_display_v1.py
+   ├─ operator_r01_observation_v2.py
+   ├─ operator_r01_r02_report_api_v2.py
+   ├─ operator_r02_observation_v1.py
+   ├─ operator_roi_reuse_v2.py
+   ├─ operator_saved_report_pdf_v2.py
+   ├─ operator_store.py
+   ├─ original_saved_report_downloads_v6.py
+   ├─ process_runner.py
+   ├─ product_capture_advisory_api_v3.py
+   ├─ product_capture_advisory_v3.py
+   ├─ product_codex_profile_api_v12.py
+   ├─ product_codex_profile_api_v13.py
+   ├─ product_codex_report_api_v7.py
+   ├─ product_codex_report_api_v8.py
+   ├─ product_codex_report_v5.py
+   ├─ product_codex_requests_v3.py
+   ├─ product_codex_store_v5.py
+   ├─ product_codex_transport_v3.py
+   ├─ product_codex_transport_v4.py
+   ├─ product_codex_worker_v3.py
+   ├─ product_codex_worker_v4.py
+   ├─ product_multi_roi_api_team_v1.py
+   ├─ product_multi_roi_api_v1.py
+   ├─ product_multi_roi_v1.py
+   ├─ product_operator_summary_api_v9.py
+   ├─ product_operator_summary_v1.py
+   ├─ product_original_profile_binder_v3.py
+   ├─ product_original_profile_handoff_v5.py
+   ├─ product_original_profile_index_v2.py
+   ├─ product_original_profile_report_v2.py
+   ├─ product_profile_document_v1.py
+   ├─ product_profile_read_phase_v1.py
+   ├─ product_start_v1.py
+   ├─ product_submission_drain_v1.py
+   ├─ reports.py
+   ├─ roi_alignment_proposal_v1.py
+   ├─ roi_inspection_provider.py
+   ├─ roi_inspection_static/
+   │  ├─ Team-named-ROI-operator-v6.js
+   │  ├─ Team-named-ROI-operator-v9.js
+   │  ├─ Team-operator-summary-report-v5.js
+   │  ├─ Team-photo-registration-v5.html
+   │  ├─ Team-photo-registration-v5.js
+   │  ├─ Team-product-navigation-v1.js
+   │  ├─ casting-assessment-binding-v14.js
+   │  ├─ casting-head-history-language-v11.js
+   │  ├─ casting-head512-image-overlay-v12.js
+   │  ├─ dino7b_surface_location_overlay_v1.js
+   │  ├─ editable_report_v3.css
+   │  ├─ editable_report_v3.js
+   │  ├─ operator-r01-r02-report-v2.js
+   │  ├─ operator-saved-report-pdf-v1.js
+   │  ├─ original-saved-report-downloads-v4.js
+   │  ├─ product-capture-advisory-binding-v1.js
+   │  ├─ product-capture-advisory-v1.js
+   │  ├─ product-codex-profile-v7.js
+   │  ├─ product-codex-report-v4.js
+   │  ├─ product-multi-roi-v1.css
+   │  ├─ product-multi-roi-v1.js
+   │  ├─ product-multi-roi-v2.css
+   │  ├─ product-operator-roi-manual-v1.js
+   │  ├─ product-operator-roi-v1.css
+   │  ├─ product-operator-roi-v1.js
+   │  ├─ product-operator-summary-v5.js
+   │  ├─ product-start-v1.html
+   │  ├─ product-start-v1.js
+   │  ├─ reference-review-overlay-v1.js
+   │  ├─ team-amf-anmf-ui-v1.js
+   │  ├─ team-multi-roi-v1.js
+   │  ├─ team-multi-roi-v4.js
+   │  ├─ thread-type-v2.css
+   │  └─ thread-type-v3.js
+   ├─ roi_reference_api_v1.py
+   ├─ roi_reference_review_v1.py
+   ├─ static/
+   │  └─ styles.css
+   ├─ storage.py
+   ├─ surface7b_patch_head_cpu_v1.py
+   ├─ surface7b_residual32_cpu_v1.py
+   ├─ team_amf_anmf_api_v1.py
+   ├─ team_amf_anmf_api_v11.py
+   ├─ team_amf_anmf_api_v12.py
+   ├─ team_amf_anmf_api_v14.py
+   ├─ team_amf_anmf_api_v15.py
+   ├─ team_amf_anmf_api_v2.py
+   ├─ team_amf_anmf_contract_v1.py
+   ├─ team_amf_anmf_contract_v2.py
+   ├─ team_amf_anmf_contract_v3.py
+   ├─ team_amf_anmf_contract_v4.py
+   ├─ team_amf_anmf_engine_v1.py
+   ├─ team_amf_anmf_engine_v11.py
+   ├─ team_amf_anmf_engine_v12.py
+   ├─ team_amf_anmf_engine_v14.py
+   ├─ team_amf_anmf_engine_v15.py
+   ├─ team_amf_anmf_engine_v2.py
+   ├─ team_amf_anmf_held_source_v1.py
+   ├─ team_amf_anmf_report_v1.py
+   ├─ team_amf_anmf_runner_v1.py
+   ├─ team_amf_anmf_runner_v11.py
+   ├─ team_amf_anmf_runner_v12.py
+   ├─ team_amf_anmf_runner_v14.py
+   ├─ team_amf_anmf_runner_v15.py
+   ├─ team_amf_anmf_runner_v2.py
+   ├─ team_amf_anmf_session_v1.py
+   ├─ team_amf_anmf_session_v2.py
+   ├─ team_amf_anmf_session_v3.py
+   ├─ team_component_type_feature_v1.py
+   ├─ team_detected_component_presentation_v1.py
+   ├─ team_numeric_type_head_v1.py
+   ├─ thread_context25_type_engine_v1.py
+   ├─ thread_context25_type_engine_v2.py
+   ├─ thread_context25_type_query1_guard_v1.py
+   ├─ thread_context25_type_query1_guard_v3.py
+   ├─ thread_context25_type_query_verifier_v1.py
+   ├─ thread_context25_type_v1.py
+   ├─ thread_type_api_v3.py
+   ├─ thread_type_journal_v1.py
+   └─ windows_nvml_snapshot_v1.py
+```
+
+</details>
 
 **Cấu hình tác nhân hỗ trợ chỉ có trong không gian phát triển**; hiện không nằm trong checkout Git này.
 
