@@ -1,0 +1,44 @@
+# Giới thiệu dịch vụ và hướng dẫn sử dụng
+
+[한국어](overview.ko.md) · [Trang chính](../../README.md) · [Nút và hoạt động bên trong](architecture.vi.md) · [Kết quả đo](performance.vi.md)
+
+## Dịch vụ làm gì?
+
+Đây là dịch vụ chạy cục bộ để người vận hành chọn vùng kiểm tra trên ảnh linh kiện M&C, xem kết quả của mô hình và lập báo cáo. Hệ thống kết nối cấu hình dựa trên DINOv3-7B của chúng tôi và mô hình AMF/ANMF của thành viên trong nhóm trong cùng một quy trình. Mô hình thị giác cung cấp kết luận, vị trí và loại lỗi được hỗ trợ. Tác nhân Codex của sản phẩm dùng các kết quả thực tế cùng căn cứ để soạn nguyên nhân có thể xảy ra, biện pháp và nội dung Hàn/Việt. Mã chương trình kiểm tra nội dung, lưu phiên bản và tạo PDF.
+
+## Tải xuống và chạy
+
+**Sau khi kiểm chứng, một ZIP cài đặt cuối cùng sẽ được đăng tại [Releases](https://github.com/unknownamed/mnc-inspection-release/releases) của kho này. Hiện vẫn đang kiểm chứng khởi động gói đầy đủ.** Không đăng ZIP chỉ kết nối máy chủ cũ dưới tên gói cài hoàn chỉnh.
+
+Gói đang được chuẩn bị để gồm mã chạy và giao diện, cài phụ thuộc cố định, trọng số đã huấn luyện, cấu hình kết nối, ảnh mẫu công khai được phép và hướng dẫn Hàn/Việt. Mô hình nền lớn dùng `facebook/dinov3-vit7b16-pretrain-lvd1689m`, revision cố định `b80367753773648a6793235ab9c65cdbb029506f`, tải về hoặc kiểm tra và dùng lại bộ nhớ đệm cùng phiên bản. Không kèm tài khoản, mật khẩu hoặc token.
+
+Quy trình là thiết lập môi trường, mô hình và kết nối, rồi dùng `Start.cmd` mở giao diện cục bộ. Môi trường hỗ trợ và lệnh cụ thể sẽ theo README ở gốc ZIP đã kiểm chứng. Xem [trạng thái cài đặt](installation-status.md) để biết tiến độ và lỗi đã biết.
+
+## Quy trình sử dụng thực tế
+
+1. **Chọn sản phẩm, mặt chụp và phiên bản chuẩn.** Chọn bộ ROI đã lưu hoặc chuẩn bị chuẩn mới.
+2. **Đăng ảnh.** Chọn ảnh được hỗ trợ và xem hướng dẫn chụp. `Surface-demo.png` và `Thread-demo.png` là ví dụ công khai kèm trong gói.
+3. **Chỉnh nhiều ROI.** Đặt số và tên cho từng vùng. Điều chỉnh bằng chuột, cảm ứng hoặc số X/Y/rộng/cao; kiểm tra ảnh phóng to. ROI lấy từ chuẩn cũ vẫn cần được kiểm tra cho ảnh hiện tại.
+4. **Xác nhận rõ ràng.** Phân biệt áp dụng cho ảnh hiện tại với lưu thành chuẩn mới. Chỉ lưu ROI chưa có nghĩa đã xác nhận để kiểm tra.
+5. **Chạy kiểm tra.** Dùng ảnh và ROI đã xác nhận với mô hình hiện hành. Khi đang xử lý, xem trạng thái của yêu cầu gốc; không gửi lại kiểm tra hay tạo nội dung chỉ vì tra cứu chậm.
+6. **Xem kết quả và căn cứ.** Đối chiếu ảnh gốc, vùng phóng to, loại lỗi được hỗ trợ và lý do. Không sao chép kết luận toàn ảnh thành kết luận độc lập cho mọi ROI. Phần chưa xử lý hoặc ngoài phạm vi không được hiểu là bình thường.
+7. **Tạo và sửa nội dung nguyên nhân/biện pháp.** Rà soát nội dung Hàn/Việt do Codex soạn. Nguyên nhân là khả năng giải thích, chưa phải sự thật được kiểm tra vật lý. Có thể sửa ý kiến của người kiểm tra và lưu thành phiên bản mới.
+8. **Mở lại bản lưu và xuất PDF.** Chọn đúng phiên bản, ngôn ngữ rồi bấm ‘Xuất PDF’. Nội dung đang sửa nhưng chưa lưu không tự đi vào PDF của bản lưu. Kiểm tra ảnh, ROI, kết quả, ngôn ngữ và phiên bản trong tệp tải xuống.
+
+Đổi ROI làm mất hiệu lực liên kết của kết quả/nội dung hiện tại và cần xác nhận, kiểm tra lại. Lịch sử kiểm tra và báo cáo cũ vẫn được giữ.
+
+## GIF giao diện cục bộ
+
+![Các màn hình kiểm chứng Surface thực tế](../media/local-surface-flow.gif)
+
+Ghi liên tục thao tác trình duyệt thực tế, không thêm tiêu đề hoặc phụ đề: chọn hai ROI, đổi ngôn ngữ và đọc kết quả đã lưu. Kiểm tra gốc đã hoàn tất trước đó với 9 lượt trích đặc trưng; bản ghi này không chạy suy luận lại.
+
+![Giao diện Thread đã lưu thực tế](../media/local-thread-report.gif)
+
+Một ảnh giao diện đã lưu của trường hợp Thread riêng; không phải bản ghi thao tác liên tục hay cùng trường hợp Surface. [Nguồn và phạm vi](media-provenance.md).
+
+## Phạm vi kiểm chứng và kết nối
+
+30 ca chức năng cục bộ bắt buộc đã đạt bằng chứng thực tế tích lũy: thiết lập/chạy/dừng/mở lại; ảnh/ROI; kiểm tra thực; sửa/lịch sử; tải PDF KO/VI trực tiếp và rà soát mọi trang; lỗi/hủy/yêu cầu liên tiếp. Điều này không có nghĩa mô hình đã đạt mục tiêu hiệu năng trên mọi ảnh. Hồ sơ ổn định gốc được giữ làm tham chiếu; hướng dẫn tiếng Việt này trình bày phạm vi tương ứng.
+
+**Truy cập trực tuyến: sẽ bổ sung liên kết triển khai sau.** Hướng dẫn hiện tại dành cho chạy cục bộ. Công việc này không triển khai HTTPS cố định hoặc kết nối bên ngoài; H01–H03 vẫn chưa được kiểm chứng.

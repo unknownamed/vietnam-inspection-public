@@ -1,0 +1,14 @@
+.state/
+.venv/
+runtime/
+qa-output/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.safetensors
+*.joblib
+*.zip
+.env
+*credential*
+*secret*
