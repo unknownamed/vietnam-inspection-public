@@ -4,9 +4,9 @@
 
 ## 제출 패키지 / Gói nộp
 
-기존 모델과 기능, 설치 런처, 한국어·베트남어 안내, 원본 영상·GIF·화면 자료를 릴리즈 한 개로 제공합니다. 사용자 요청에 따라 추가 테스트와 모델 기동 반복은 하지 않습니다. 고정 HTTPS는 배포하지 않았으며 링크 자리만 남깁니다.
+기존 모델과 기능, 설치 런처, 한국어·베트남어 안내, 원본 영상·GIF·화면 자료를 릴리즈 한 개로 제공합니다. 사용자 요청에 따라 추가 테스트와 모델 기동 반복은 하지 않습니다. 사용자가 제공한 배포 링크 [https://mnc-inspection-demo.pages.dev/](https://mnc-inspection-demo.pages.dev/)를 안내합니다. 이번 변경에서는 새 배포나 추가 실행 테스트를 하지 않습니다.
 
-Cung cấp một bản phát hành gồm mô hình/chức năng hiện có, trình cài/chạy, hướng dẫn Hàn–Việt và video/GIF/ảnh giao diện gốc. Theo yêu cầu người dùng, không chạy thêm kiểm thử hoặc khởi động lại mô hình. Chưa triển khai HTTPS cố định; chỉ để chỗ bổ sung liên kết.
+Cung cấp một bản phát hành gồm mô hình/chức năng hiện có, trình cài/chạy, hướng dẫn Hàn–Việt và video/GIF/ảnh giao diện gốc. Theo yêu cầu người dùng, không chạy thêm kiểm thử hoặc khởi động lại mô hình. Đã thêm liên kết triển khai do người dùng cung cấp: [https://mnc-inspection-demo.pages.dev/](https://mnc-inspection-demo.pages.dev/). Thay đổi này không triển khai mới hoặc kiểm thử thực thi thêm.
 
 | 항목 / Hạng mục | 확인 범위 / Phạm vi đã xác nhận |
 |---|---|
@@ -18,7 +18,7 @@ Cung cấp một bản phát hành gồm mô hình/chức năng hiện có, trì
 | 지원 환경 / Môi trường hỗ trợ | 지정 Windows PC와 등록된 연구실 서버 연결용입니다. 임의의 다른 PC·서버에서 무설정 즉시 실행된다는 보장은 없습니다. / Dành cho PC Windows chỉ định và máy chủ phòng thí nghiệm đã đăng ký; không bảo đảm chạy ngay không cấu hình trên PC/máy chủ bất kỳ. |
 | 최초 설정 / Thiết lập ban đầu | Python 3.12, 지정 GPU, 패키지 밖의 서버 연결 설정·SSH 인증·Codex 로그인이 필요합니다. 비밀번호·토큰은 동봉하지 않습니다. / Cần Python 3.12, GPU chỉ định, cấu hình kết nối và xác thực SSH/đăng nhập Codex ở ngoài gói. Không kèm mật khẩu/token. |
 | 촬영 자료 / Tư liệu ghi hình | 기존 실제 프론트의 저장 결과 재열람 장면입니다. 새 ZIP 전체 기동·검사 시간 측정 자료는 아닙니다. / Là thao tác mở lại kết quả đã lưu trên giao diện thực tế; không phải bằng chứng khởi động toàn bộ ZIP mới hoặc đo thời gian kiểm tra mới. |
-| HTTPS | 추후 배포 링크 추가 예정. 이번 작업에서는 배포하지 않음. / Sẽ bổ sung liên kết sau; không triển khai trong công việc này. |
+| HTTPS | [배포·시연 페이지 / Trang triển khai và trình diễn](https://mnc-inspection-demo.pages.dev/). 사용자 제공 주소 등록; 이번 변경의 새 배포·검사 연결 테스트 없음. / Địa chỉ do người dùng cung cấp; không triển khai mới hoặc thử kết nối kiểm tra trong lần thay đổi này. |
 
 ## 문안 생성의 알려진 경계 / Giới hạn đã biết khi tạo nội dung
 

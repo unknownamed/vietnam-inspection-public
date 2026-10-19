@@ -126,7 +126,7 @@ Sản phẩm có một tác nhân nội dung về mặt logic. Tác nhân phụ/
 
 Tài liệu mô tả vai trò/kết nối dựa trên mã gói và hồ sơ trước. Sơ đồ không chứng minh toàn bộ ZIP mới khởi động hoặc mọi chức năng đã đạt. Đã cài môi trường vào thư mục mới nhưng khởi động mô hình mới bị dừng theo bảo vệ I/O máy chủ. Không kiểm thử thêm; dùng lại kiểm chứng/số đo trước. Giới hạn tạo nội dung và môi trường hỗ trợ được ghi tại [phạm vi cài đặt/vận hành](installation-status.md).
 
-**Liên kết HTTPS cố định: bổ sung sau. Không triển khai trong công việc tài liệu này.**
+**Trang triển khai và trình diễn: [mnc-inspection-demo.pages.dev](https://mnc-inspection-demo.pages.dev/)**
 
 ## Phụ lục A · Bố trí ZIP cài đặt sau khi dọn
 

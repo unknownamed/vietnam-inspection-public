@@ -43,6 +43,8 @@ Một ảnh giao diện đã lưu của trường hợp Thread riêng; không ph
 
 30 ca chức năng cục bộ bắt buộc đã đạt bằng chứng thực tế tích lũy: thiết lập/chạy/dừng/mở lại; ảnh/ROI; kiểm tra thực; sửa/lịch sử; tải PDF KO/VI trực tiếp và rà soát mọi trang; lỗi/hủy/yêu cầu liên tiếp. Điều này không có nghĩa mô hình đã đạt mục tiêu hiệu năng trên mọi ảnh. Hồ sơ ổn định gốc được giữ làm tham chiếu; hướng dẫn tiếng Việt này trình bày phạm vi tương ứng.
 
-**Truy cập trực tuyến: sẽ bổ sung liên kết triển khai sau.** Hướng dẫn hiện tại dành cho chạy cục bộ. Công việc này không triển khai HTTPS cố định hoặc kết nối bên ngoài; H01–H03 vẫn chưa được kiểm chứng.
+**Trang triển khai và trình diễn: [mnc-inspection-demo.pages.dev](https://mnc-inspection-demo.pages.dev/)**
+
+Đây là địa chỉ triển khai do người dùng cung cấp. Lần thêm liên kết này không triển khai mới, khởi động mô hình hoặc thử kết nối kiểm tra/báo cáo.
 
 30 hạng mục tích lũy thuộc bản phát hành trước; không phải toàn bộ chức năng ZIP cài mới đã được kiểm chứng.

@@ -6,6 +6,10 @@
 
 Dịch vụ cục bộ để xác nhận ảnh và vùng kiểm tra, rồi lưu kết quả kiểm tra thực tế thành báo cáo và PDF bằng tiếng Hàn hoặc tiếng Việt.
 
+**배포·시연 페이지: [mnc-inspection-demo.pages.dev](https://mnc-inspection-demo.pages.dev/)**
+
+**Trang triển khai và trình diễn: [mnc-inspection-demo.pages.dev](https://mnc-inspection-demo.pages.dev/)**
+
 ## 핵심은 하나의 검사 흐름을 연결하는 하네스 / Harness kết nối một quy trình kiểm tra
 
 **하네스가 프론트의 조작을 받아 모델 실행과 결과·보고서·이력을 같은 검사 건으로 연결합니다.** 모델은 검사 추론을, 프론트는 입력과 결과 표시를 담당합니다. 제품 하네스는 하나입니다. 제출 ZIP에서 미사용 소스 사본을 제거했고, 하네스 모듈은 `mnc_harness/`를 기준으로 설명합니다.
@@ -100,6 +104,6 @@ Thread 유형은 **정답 ROI 제공 조건에서** 26/27, macro F1 **0.961039**
 
 Phân loại Thread đạt 26/27, macro F1 **0.961039 khi đã cung cấp ROI chuẩn**; không phải hiệu năng từ bước tự phát hiện. Dữ liệu và phạm vi của các cấu hình trong bảng khác nhau, không dùng để xếp hạng cùng điều kiện. Phương pháp, số mẫu, chỉ số định vị và giới hạn được trình bày trong hướng dẫn hiệu năng từng ngôn ngữ.
 
-**온라인 접속: 추후 배포 링크 추가 예정. 고정 HTTPS는 지금 배포하지 않습니다.**
+**배포·시연 페이지: [mnc-inspection-demo.pages.dev](https://mnc-inspection-demo.pages.dev/)**
 
-**Truy cập trực tuyến: sẽ bổ sung liên kết sau. Hiện không triển khai HTTPS cố định.**
+**Trang triển khai và trình diễn: [mnc-inspection-demo.pages.dev](https://mnc-inspection-demo.pages.dev/)**
