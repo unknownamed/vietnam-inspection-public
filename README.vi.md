@@ -5,6 +5,12 @@
 - **[Tải ZIP nộp · 2,64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
 - **[Tải ZIP trình bày · 1,25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
 
+### Tải PDF báo cáo gốc
+
+**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+
+Các PDF R1 hai trang này giữ nguyên byte đã kiểm tra, tương ứng bản ghi DEMO cuối. Phân biệt ví dụ DEMO đã chuẩn bị với kiểm tra mô hình thực. [Chi tiết báo cáo](REPORTS.md)
+
 Đăng nhập tài khoản GitHub có quyền truy cập kho riêng tư. Các liên kết tải nguyên bản ZIP cố định.
 
 [한국어](README.ko.md) · [English](README.en.md) · [Chọn ngôn ngữ](README.md)

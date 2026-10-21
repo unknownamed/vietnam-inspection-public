@@ -1698,3 +1698,5 @@ PNG 시간은 녹화 원본 PTS이며 장면 의미를 임의로 추정하지 �
 | `docs/data/series.json` | 독립 TRAIN 두 실행의 각200단계 손실·노출·원장/체크포인트 SHA; 개인정보 없음 |
 | `requirements-charts.txt` | 선택적 정적 차트 재생성의 도구 버전; 모델 실행환경 아님 |
 | `tools/render_charts.py` | 보존 집계 JSON만 읽어 성능·TRAIN 손실 PNG/SVG 생성; 모델 호출 없음 |
+
+[REPORTS.md](REPORTS.md) — 최종 시연 R1 원본 PDF 3언어의 직접 다운로드·차수·페이지·출처·무결성 안내

@@ -5,6 +5,12 @@
 - **[Download submission ZIP · 2.64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
 - **[Download presentation ZIP · 1.25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
 
+### Download original report PDFs
+
+**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+
+These are the unchanged, previously verified two-page R1 PDFs corresponding to the final demo recordings. Prepared DEMO examples are distinguished from real model inspections. [Report details](REPORTS.md)
+
 Sign in with a GitHub account authorized for this private repository. These links download the original frozen ZIPs.
 
 [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Language selector](README.md)

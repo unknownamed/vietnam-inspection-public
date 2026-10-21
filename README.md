@@ -5,6 +5,12 @@
 - **[제출용 ZIP · Submission ZIP · ZIP nộp (2.64 MB)](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
 - **[발표자료 ZIP · Presentation ZIP · ZIP trình bày (1.25 GB)](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
 
+### 보고서 원본 · Original reports · Báo cáo gốc
+
+**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+
+최종 시연 R1 원본 · Original final-demo R1 PDFs · PDF R1 gốc của DEMO cuối. 각 2페이지 / 2 pages each / mỗi tệp 2 trang. [설명 · Details · Chi tiết](REPORTS.md)
+
 비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인하세요. / Sign in with an authorized GitHub account. / Đăng nhập tài khoản GitHub có quyền truy cập.
 
 ![M&C inspection demo](media/overview.gif)

@@ -1698,3 +1698,5 @@ Thời gian PNG là PTS bản ghi gốc; không đoán nội dung cảnh. Giữ 
 | `docs/data/series.json` | Đủ 200 điểm loss/lượt phơi lộ mỗi lần TRAIN riêng cùng SHA sổ/checkpoint; không có dữ liệu cá nhân |
 | `requirements-charts.txt` | Phiên bản công cụ vẽ lại biểu đồ; không phải môi trường mô hình |
 | `tools/render_charts.py` | Tạo PNG/SVG chỉ số và loss TRAIN từ JSON tổng hợp; không gọi mô hình |
+
+[REPORTS.md](REPORTS.md) — Tải trực tiếp, phiên bản, trang, phạm vi và toàn vẹn PDF R1 DEMO cuối ba ngôn ngữ

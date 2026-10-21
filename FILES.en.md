@@ -1698,3 +1698,5 @@ PNG time is original recording PTS; scene meaning is not guessed. All 1,319 sour
 | `docs/data/series.json` | All 200 loss/exposure points per independent TRAIN run plus ledger/checkpoint SHA; no personal data |
 | `requirements-charts.txt` | Pinned optional static-chart tools; not a model runtime |
 | `tools/render_charts.py` | Renders metric and TRAIN-loss PNG/SVG from preserved aggregate JSON; no model calls |
+
+[REPORTS.md](REPORTS.md) — Direct downloads, revisions, pages, scope and integrity of three-language final-demo R1 original PDFs

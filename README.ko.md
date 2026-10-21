@@ -5,6 +5,12 @@
 - **[제출용 ZIP 다운로드 · 2.64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
 - **[발표자료 ZIP 다운로드 · 1.25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
 
+### 보고서 PDF 원본 바로 다운로드
+
+**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+
+최종 시연 촬영에 대응하는 R1 저장본이며 각 2페이지입니다. 이미 검수한 원본을 그대로 제공합니다. 시연 예시와 실제 모델 검사를 구분합니다. [보고서 설명](REPORTS.md)
+
 비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인한 상태에서 누르세요. 원본 ZIP 그대로 다운로드합니다.
 
 [English](README.en.md) · [Tiếng Việt](README.vi.md) · [언어 선택](README.md)
