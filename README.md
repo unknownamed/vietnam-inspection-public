@@ -1,5 +1,12 @@
 # M&C inspection showcase · final009
 
+## 바로 다운로드 · Download · Tải xuống
+
+- **[제출용 ZIP · Submission ZIP · ZIP nộp (2.64 MB)](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
+- **[발표자료 ZIP · Presentation ZIP · ZIP trình bày (1.25 GB)](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+
+비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인하세요. / Sign in with an authorized GitHub account. / Đăng nhập tài khoản GitHub có quyền truy cập.
+
 ![M&C inspection demo](media/overview.gif)
 
 **[한국어 안내](README.ko.md) · [English guide](README.en.md) · [Hướng dẫn tiếng Việt](README.vi.md)**

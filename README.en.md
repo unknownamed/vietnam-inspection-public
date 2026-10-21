@@ -1,5 +1,12 @@
 # M&C inspection harness · final009
 
+## Direct downloads
+
+- **[Download submission ZIP · 2.64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
+- **[Download presentation ZIP · 1.25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+
+Sign in with a GitHub account authorized for this private repository. These links download the original frozen ZIPs.
+
 [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Language selector](README.md)
 
 ![M&C inspection demo](media/overview.gif)

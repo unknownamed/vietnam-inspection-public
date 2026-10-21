@@ -137,23 +137,23 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 8101,
-      "sha256": "331c6a35d1608cf915fd2a0b3df17d7e7dd2c66ea91e7c7632a9fc5b2ccfac35"
+      "bytes": 8560,
+      "sha256": "61a649fc6bcbd8f162edc92ab63fd12773c2c1a174cef80265341f6047aa49f2"
     },
     {
       "path": "README.ko.md",
-      "bytes": 8540,
-      "sha256": "6db3ec6f45349f9360cb5a65c1a607d3044f90a64a9a1d9cb1b7b9d42c6347a9"
+      "bytes": 9040,
+      "sha256": "de085e188532bd40cd7178409c5bca09582995774fe5aa6f1130187a05e6a77f"
     },
     {
       "path": "README.md",
-      "bytes": 4659,
-      "sha256": "bf55e63a97ffb72848c3e168fef3796e204eea6ceafbf37a6ca09ba2a152f3d4"
+      "bytes": 5271,
+      "sha256": "f326fdf75d4761f33b050557f93c6cf3afb2bff810a40caccec1167549649739"
     },
     {
       "path": "README.vi.md",
-      "bytes": 9106,
-      "sha256": "9cb4f4b9f17d2a3d9a24181ded88d6c92ad8f35889840c7a3fba2ed1def89c30"
+      "bytes": 9575,
+      "sha256": "5e94ef63dcd9e6d69264c1d1c88004ec34d0d83e0462a1fde0749d0e2e8027d8"
     },
     {
       "path": "requirements-charts.txt",

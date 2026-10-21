@@ -1,5 +1,12 @@
 # Hệ thống kiểm tra M&C · final009
 
+## Tải xuống trực tiếp
+
+- **[Tải ZIP nộp · 2,64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
+- **[Tải ZIP trình bày · 1,25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+
+Đăng nhập tài khoản GitHub có quyền truy cập kho riêng tư. Các liên kết tải nguyên bản ZIP cố định.
+
 [한국어](README.ko.md) · [English](README.en.md) · [Chọn ngôn ngữ](README.md)
 
 ![M&C inspection demo](media/overview.gif)

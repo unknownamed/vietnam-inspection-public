@@ -1,5 +1,12 @@
 # M&C 검사 하네스 · final009
 
+## 바로 다운로드
+
+- **[제출용 ZIP 다운로드 · 2.64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
+- **[발표자료 ZIP 다운로드 · 1.25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+
+비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인한 상태에서 누르세요. 원본 ZIP 그대로 다운로드합니다.
+
 [English](README.en.md) · [Tiếng Việt](README.vi.md) · [언어 선택](README.md)
 
 ![M&C inspection demo](media/overview.gif)
