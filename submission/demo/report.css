@@ -1,0 +1,67 @@
+/* Presentation only. Saved-report/PDF renderer and all operation bindings are unchanged. */
+@media screen {
+  .mnc-report-page { background:#f7f7f6; color:#242424; font-family:Inter,"Segoe UI","Malgun Gothic",Arial,sans-serif; line-height:1.65; }
+  .mnc-report-page main { max-width:1320px; margin:28px auto 64px; padding:32px; background:#fff; border:1px solid #e7e7e4; border-radius:16px; }
+  .mnc-report-page .app-header { border-bottom:1px solid #e7e7e4; border-top:0; background:white; }
+  .mnc-report-page h1 { font-size:clamp(25px,3vw,36px); font-weight:650; letter-spacing:-.035em; line-height:1.3; margin:0 0 12px; }
+  .mnc-report-page h2 { font-size:23px; line-height:1.4; letter-spacing:-.025em; margin:0 0 20px; }
+  .mnc-report-page h3,.mnc-report-page h4 { line-height:1.5; letter-spacing:-.015em; }
+  .mnc-report-page p,.mnc-report-page label,.mnc-report-page li,.mnc-report-page td { overflow-wrap:anywhere; }
+  .mnc-report-page button,.mnc-report-page input,.mnc-report-page select,.mnc-report-page textarea { font:inherit; color:inherit; border:1px solid #d9dad6; border-radius:8px; padding:10px 14px; min-height:46px; max-width:100%; background:#fff; margin:0; }
+  .mnc-report-page label { font-size:14px; color:#61615c; }
+  .mnc-report-page label input,.mnc-report-page label select,.mnc-report-page label textarea { margin-top:7px; color:#242424; }
+  .mnc-report-page textarea { display:block; width:100%; resize:vertical; min-height:128px; line-height:1.75; }
+  .mnc-report-page button { cursor:pointer; font-weight:600; transition:background .16s,border-color .16s,transform .16s; }
+  .mnc-report-page button:not(:disabled):hover { border-color:#a8aaa3; background:#f5f5f2; }
+  .mnc-report-page button:not(:disabled):active { transform:translateY(1px); }
+  .mnc-report-page button:disabled { opacity:.45; cursor:default; }
+  .mnc-report-page :focus-visible { outline:3px solid #edaa88; outline-offset:3px; }
+  .mnc-report-page a { color:#ad4018; text-underline-offset:4px; }
+  .mnc-report-page #save,.mnc-report-page #pdf,.mnc-report-page .mnc-report-primary { background:#e35929; border:1px solid #e35929; color:white; border-radius:8px; padding:11px 18px; font-weight:600; text-decoration:none; min-height:46px; }
+  .mnc-report-page #save:not(:disabled):hover,.mnc-report-page #pdf:hover { background:#c94c20; border-color:#c94c20; }
+  .mnc-report-page #profileReport { display:flex; flex-wrap:wrap; align-items:end; gap:12px; }
+  .mnc-report-page #profileReport>h1 { flex-basis:100%; margin:0; }
+  .mnc-report-page #profileReport>label { display:flex; flex-direction:column; gap:0; }
+  .mnc-report-page #profileReport>label:has(#author) { margin-left:auto; flex:1 1 160px; max-width:280px; }
+  .mnc-report-page #profileReport>label:has(#versions) { max-width:145px; }
+  .mnc-report-page #originalSummary { flex-basis:100%; border:1px solid #f0dacd; border-left:3px solid #e35929; background:#fffaf6; padding:18px 20px; border-radius:8px; margin:16px 0 8px; }
+  .mnc-report-page #originalSummary:empty,.mnc-report-page #message:empty { display:none; }
+  .mnc-report-page #message { flex-basis:100%; margin:0; padding:12px 16px; border-radius:8px; background:#f4f5f2; color:#53564e; font-size:14px; font-weight:400; }
+  .mnc-report-page #content,.mnc-report-page #editor { box-sizing:border-box; flex:1 1 calc(50% - 12px); min-width:0; align-self:stretch; max-width:100%; margin-top:18px; }
+  .mnc-report-page #content { order:1; border:1px solid #e8e8e3; border-left:3px solid #e35929; border-radius:10px; background:#fcfcfa; padding:24px; }
+  .mnc-report-page #content:empty,.mnc-report-page #editor:empty { display:none; }
+  .mnc-report-page #editor { order:2; }
+  .mnc-report-page #editor fieldset { min-width:0; margin:0 0 20px; padding:22px; border:1px solid #e7e7e2; border-radius:10px; }
+  .mnc-report-page #editor legend { padding:0 8px; color:#242424; font-size:15px; font-weight:650; }
+  .mnc-report-page #editor label { display:block; margin-bottom:18px; }
+  .mnc-report-page #editor label:last-child { margin-bottom:0; }
+  .mnc-report-page #nativePreview { order:3; flex-basis:100%; width:100%; min-height:650px; margin-top:16px; border:1px solid #e7e7e2!important; border-radius:10px; background:white; }
+  .mnc-report-caption { flex-basis:100%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 18px; padding:14px 0 0; margin:0; border-top:1px solid #ededeb; font-size:13px; color:#73746c; }
+  .mnc-report-caption strong { color:#43463e; font-size:13px; font-weight:600; }
+  .mnc-report-page .er-layout { gap:24px; }
+  .mnc-report-page .er-layout>form,.mnc-report-page .er-layout>section { padding:24px; border:1px solid #e7e7e2; border-radius:12px; }
+  .mnc-report-page .er-tools { gap:12px; }
+  .mnc-report-page .er-readable dl { gap:10px 24px; }
+  .mnc-report-page .er-readable dd { margin:0; }
+  .mnc-report-page .er-photo { border:1px solid #e7e7e2; border-radius:10px; overflow:hidden; }
+  #reportPanel.mnc-report-panel { border:1px solid #e4e5df; border-radius:14px; background:#fff; padding:28px; margin-top:28px; }
+  .mnc-report-panel #reportScope { color:#686b62; font-size:13px; padding-bottom:16px; border-bottom:1px solid #ededeb; }
+  .mnc-report-panel #reportNotes>section { margin-top:20px; padding:20px; border:1px solid #e7e7e2; border-radius:10px; background:#fcfcfa; }
+  .mnc-report-panel #reportNotes label { margin:0 0 16px; }
+  .mnc-report-panel #reportRows td { padding:18px 14px; border-bottom:1px solid #ecece7; vertical-align:top; }
+  .mnc-report-panel #reportOverview { border:1px solid #e7e7e2; border-radius:10px; background:#fafaf8; overflow:hidden; }
+  #operatorSummaryV1.mnc-result-summary,#operatorReportSummaryV1.mnc-result-summary { padding:22px 24px; margin:20px 0; border:1px solid #eadbcd; border-left:3px solid #e35929; border-radius:10px; background:#fffaf6; }
+  .mnc-result-summary h2 { font-size:21px; letter-spacing:-.02em; }
+  .mnc-result-summary h3 { font-size:17px; margin:20px 0 8px; }
+  .mnc-result-summary p,.mnc-result-summary li { line-height:1.75; overflow-wrap:anywhere; }
+  @media(max-width:850px) {
+    .mnc-report-page main { margin:16px 12px 36px; padding:22px 18px; }
+    .mnc-report-page #content,.mnc-report-page #editor { flex-basis:100%; }
+    .mnc-report-page #profileReport>label:has(#author) { margin-left:0; }
+    .mnc-report-page #editor fieldset { padding:18px; }
+    .mnc-report-page #nativePreview { min-height:560px; }
+    #reportPanel.mnc-report-panel { padding:20px 16px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .mnc-report-page *, .mnc-report-panel * { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+}
+@media print { .mnc-report-caption { display:none!important; } }

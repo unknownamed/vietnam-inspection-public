@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "mode": "attach_existing_local_ui_only",
+  "entry_url": "http://127.0.0.1:8912/product-start",
+  "presentation_build": "008",
+  "expected_assets": [
+    {
+      "name": "logo.png",
+      "bytes": 3911,
+      "sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf"
+    },
+    {
+      "name": "operator.js",
+      "bytes": 7849,
+      "sha256": "79d216cea42f695e7fd31a68d2c5fdca0afdf6c6ff045670cb594d9c93d744a1"
+    },
+    {
+      "name": "operator.css",
+      "bytes": 21570,
+      "sha256": "82f3cf45ae58fa0acefaac379eeb9a4e41f63b6ebd301ce53e2e3146624f9285"
+    },
+    {
+      "name": "report.css",
+      "bytes": 6769,
+      "sha256": "94593526ae9170b31019397f75a920009e60eb90064f63af6320cdb249ed4785"
+    },
+    {
+      "name": "report.js",
+      "bytes": 56228,
+      "sha256": "d3a01f71bd99d2b4d86a70c0a32062a4835e999e9333736bc982c1635920390a"
+    }
+  ]
+}

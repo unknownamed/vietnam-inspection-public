@@ -1,0 +1,2476 @@
+{
+  "schema_version": 1,
+  "role": "UNSEALED_V3_SOURCE",
+  "files": [
+    {
+      "path": "demo/demo-pdf-v2.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "a2f76b31fad66505e2f25e105341450f664df34dc0d7dca9aed62ff0ef57fe78",
+      "staged_sha256": "a2f76b31fad66505e2f25e105341450f664df34dc0d7dca9aed62ff0ef57fe78",
+      "bytes": 15032,
+      "changes": {}
+    },
+    {
+      "path": "demo/demo-sample.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "87e76487057a1b899049878d7e77cc16db09b5ec9f018d4dfa2ee9ed087400c7",
+      "staged_sha256": "87e76487057a1b899049878d7e77cc16db09b5ec9f018d4dfa2ee9ed087400c7",
+      "bytes": 831193,
+      "changes": {}
+    },
+    {
+      "path": "demo/demo.css",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "ec09fb47fd8ea4e159fba50b31aa58519f7d5dacebc721d9eb95ecd52a991ae7",
+      "staged_sha256": "ec09fb47fd8ea4e159fba50b31aa58519f7d5dacebc721d9eb95ecd52a991ae7",
+      "bytes": 14746,
+      "changes": {}
+    },
+    {
+      "path": "demo/demo.html",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "a3571503908b2eb36dc77a0c3df116f2fdbc0432617cfa19f83a8b05845bd29b",
+      "staged_sha256": "df4236d5d9c1fec7f29cb5e7629eda295c8bd2b2b1e41f22646157e0a33b0680",
+      "bytes": 9313,
+      "changes": {
+        "file_entry_live_link": "fixed existing local host; packaged copy only"
+      }
+    },
+    {
+      "path": "demo/demo.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "fa33255fa721cb7817ef4ddd0671a37552c6f635f3e458eba825cda26036fc2c",
+      "staged_sha256": "fa33255fa721cb7817ef4ddd0671a37552c6f635f3e458eba825cda26036fc2c",
+      "bytes": 39580,
+      "changes": {}
+    },
+    {
+      "path": "demo/logo.png",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf",
+      "staged_sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf",
+      "bytes": 3911,
+      "changes": {}
+    },
+    {
+      "path": "demo/operator.css",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "82f3cf45ae58fa0acefaac379eeb9a4e41f63b6ebd301ce53e2e3146624f9285",
+      "staged_sha256": "82f3cf45ae58fa0acefaac379eeb9a4e41f63b6ebd301ce53e2e3146624f9285",
+      "bytes": 21570,
+      "changes": {}
+    },
+    {
+      "path": "demo/operator.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "79d216cea42f695e7fd31a68d2c5fdca0afdf6c6ff045670cb594d9c93d744a1",
+      "staged_sha256": "79d216cea42f695e7fd31a68d2c5fdca0afdf6c6ff045670cb594d9c93d744a1",
+      "bytes": 7849,
+      "changes": {}
+    },
+    {
+      "path": "demo/report.css",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "94593526ae9170b31019397f75a920009e60eb90064f63af6320cdb249ed4785",
+      "staged_sha256": "94593526ae9170b31019397f75a920009e60eb90064f63af6320cdb249ed4785",
+      "bytes": 6769,
+      "changes": {}
+    },
+    {
+      "path": "demo/report.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "d3a01f71bd99d2b4d86a70c0a32062a4835e999e9333736bc982c1635920390a",
+      "staged_sha256": "d3a01f71bd99d2b4d86a70c0a32062a4835e999e9333736bc982c1635920390a",
+      "bytes": 56228,
+      "changes": {}
+    },
+    {
+      "path": "demo/roi-fine-controls.css",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "612e6cd07bb74aa3f80ffb4268de971238b630f854930da764d84dc849f54cbb",
+      "staged_sha256": "612e6cd07bb74aa3f80ffb4268de971238b630f854930da764d84dc849f54cbb",
+      "bytes": 3489,
+      "changes": {}
+    },
+    {
+      "path": "demo/roi-fine-controls.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "f73aa4773ec70628307e64c9f5eb723da383cc09246c063ec4a74eaf9e50d62e",
+      "staged_sha256": "f73aa4773ec70628307e64c9f5eb723da383cc09246c063ec4a74eaf9e50d62e",
+      "bytes": 15699,
+      "changes": {}
+    },
+    {
+      "path": "demo/roi-pointer-v2.css",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "0ee7b27a48a3055f64b41cf4676ed10ec25ab17eda5c0e8f413854be56671b22",
+      "staged_sha256": "0ee7b27a48a3055f64b41cf4676ed10ec25ab17eda5c0e8f413854be56671b22",
+      "bytes": 2588,
+      "changes": {}
+    },
+    {
+      "path": "demo/roi-pointer-v2.js",
+      "role": "FINAL009_DEMO_AND_FRONTEND_SOURCE",
+      "upstream_sha256": "274b204fb1a105c1c43e57b92af6cc65fe5383e9cd405fa1407eebaacc22719f",
+      "staged_sha256": "274b204fb1a105c1c43e57b92af6cc65fe5383e9cd405fa1407eebaacc22719f",
+      "bytes": 7514,
+      "changes": {}
+    },
+    {
+      "path": "demo/BUILD-UPSTREAM-MANIFEST.json",
+      "role": "IMMUTABLE_UPSTREAM_BUILD009_PINS_NOT_PACKAGED_HTML_PIN",
+      "upstream_sha256": "fb99a71e5d88cc52bf97e29bad3d742ae733ad9d79a632e3881759c2a08377fe",
+      "staged_sha256": "fb99a71e5d88cc52bf97e29bad3d742ae733ad9d79a632e3881759c2a08377fe",
+      "bytes": 1961,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/Team_multi_roi_submission_v10.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "a244b899045b00c656ec66ae30e7e56b3e36c474f68856fd5c587f6c831d6625",
+      "staged_sha256": "1116617bb76177dda04d45ed235d2a61247c00d9833c3d9a72ebfef2141bae2f",
+      "bytes": 11877,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source-templates/mnc_harness/Team_multi_roi_submission_v8.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "2604900e432e2fe0fcbe8f84a0af3ab5cf2ce2ff0dd0cf462f494ab42311ae48",
+      "staged_sha256": "c973a433639ca9da282ce2a47fce4482b3576fb2e9c78f7f22b3048db9548bf2",
+      "bytes": 11686,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source-templates/mnc_harness/Team_multi_roi_submission_v9.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "18db118691508c13a02cd189cb47d6cd79eb25a29040904c60f02c713ac6364d",
+      "staged_sha256": "2de00fdfd4129026dc580b11c6b4b2a2fa0cf46f5d294c4e61b5451115bc9ac4",
+      "bytes": 11875,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_delegate_v10.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "55ef3ab93ff7e37ddbc45a9fcf60d7ac86a5b123b6ae75355df789bac1cf4a1f",
+      "staged_sha256": "55ef3ab93ff7e37ddbc45a9fcf60d7ac86a5b123b6ae75355df789bac1cf4a1f",
+      "bytes": 25273,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_delegate_v8.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b1349b9ee93b21889e993e3cc5509099ea9e4cb52c26ac6881750993d61775e3",
+      "staged_sha256": "b1349b9ee93b21889e993e3cc5509099ea9e4cb52c26ac6881750993d61775e3",
+      "bytes": 25174,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_delegate_v9.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e6e73edddc6d1b02a76de16dafc3ad8156ae282b18ed66625d1edeafe92239b0",
+      "staged_sha256": "e6e73edddc6d1b02a76de16dafc3ad8156ae282b18ed66625d1edeafe92239b0",
+      "bytes": 25270,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_factory_v18.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "74a94e42199dd1c4002403cbca43ef11e3b7cf68e9b7ad0fcfa2758193e68c48",
+      "staged_sha256": "74a94e42199dd1c4002403cbca43ef11e3b7cf68e9b7ad0fcfa2758193e68c48",
+      "bytes": 9028,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_factory_v19.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f448846f8482b3c701dae45133c36ed64136dbd8f50e787930f14d46a8d5e180",
+      "staged_sha256": "f448846f8482b3c701dae45133c36ed64136dbd8f50e787930f14d46a8d5e180",
+      "bytes": 9028,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_factory_v20.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "889b1fe45502eb8386fdaf5640fe56ebc9af8663c9eab4ae037c39dbee29fc11",
+      "staged_sha256": "889b1fe45502eb8386fdaf5640fe56ebc9af8663c9eab4ae037c39dbee29fc11",
+      "bytes": 9030,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v31.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "54a0574c8458f804063cf11f55a4db9c92ec971b59ac785467dc9ad62e125700",
+      "staged_sha256": "54a0574c8458f804063cf11f55a4db9c92ec971b59ac785467dc9ad62e125700",
+      "bytes": 18374,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v32.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b6419373cdced5014a0ac7a2dcd00b4f1a8d48eb7ffd32a4726ad38ddd889370",
+      "staged_sha256": "b6419373cdced5014a0ac7a2dcd00b4f1a8d48eb7ffd32a4726ad38ddd889370",
+      "bytes": 20994,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v33.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e4e191103713185b20eddff592e9c7a262cb1c659432af7e154c6cc220604ed7",
+      "staged_sha256": "e4e191103713185b20eddff592e9c7a262cb1c659432af7e154c6cc220604ed7",
+      "bytes": 25838,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_photo_registration_api_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9ee782e74ccf1cc984489b2e5a37266cc899b1107887a4f22b48b5df4e295871",
+      "staged_sha256": "9ee782e74ccf1cc984489b2e5a37266cc899b1107887a4f22b48b5df4e295871",
+      "bytes": 6303,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_photo_registration_api_v4.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "86a9a2b839fa83a64afa520de69caf1cc36439c693d58b0e5e13e906cf928326",
+      "staged_sha256": "86a9a2b839fa83a64afa520de69caf1cc36439c693d58b0e5e13e906cf928326",
+      "bytes": 6303,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_photo_registration_api_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "97a72abb02cf666c14e79dca51f8a7b9e8b9f28c4788536c9db179936f89c213",
+      "staged_sha256": "97a72abb02cf666c14e79dca51f8a7b9e8b9f28c4788536c9db179936f89c213",
+      "bytes": 6303,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/__init__.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "77372cdb1edaaf7e62ef46d5878ae7679b3c2362545fb6309cb6abc71c9ce520",
+      "staged_sha256": "77372cdb1edaaf7e62ef46d5878ae7679b3c2362545fb6309cb6abc71c9ce520",
+      "bytes": 100,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/adapters/__init__.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "376e35761aea5a0b755d92ea959abb06afa609341ecafccf0d2e7325a122306c",
+      "staged_sha256": "376e35761aea5a0b755d92ea959abb06afa609341ecafccf0d2e7325a122306c",
+      "bytes": 81,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/adapters/casting_head512_cal128_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "953ecd8e6a9e408dc897160571fcc00603a10f0f4864d922b40bcd535069f517",
+      "staged_sha256": "953ecd8e6a9e408dc897160571fcc00603a10f0f4864d922b40bcd535069f517",
+      "bytes": 14356,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/adapters/dino_normal_query_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "17e0c14de723a5f80efe9114d9c1860745c75ec83a4a51898a7472cb08cc5ff0",
+      "staged_sha256": "17e0c14de723a5f80efe9114d9c1860745c75ec83a4a51898a7472cb08cc5ff0",
+      "bytes": 6752,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/branding_static/mnc-electronics-logo.png",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf",
+      "staged_sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf",
+      "bytes": 3911,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/casting_A512_mean_query1_verifier_v1.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "59be26a657aacd6c13dfe314cd2fdbe3a976256bbae1575ba05c4b18b4040944",
+      "staged_sha256": "37908878fad471e11a6980650e4b77483891b2a22bc2bbd4d920b162f1600889",
+      "bytes": 14833,
+      "changes": {
+        "execution_identity": 2
+      }
+    },
+    {
+      "path": "source/mnc_harness/casting_head512_cal128_profile_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "fe1dea63ae108ece0f9a4b7d1da4f38b784b9833cc3589f3594fb51dc2315cea",
+      "staged_sha256": "fe1dea63ae108ece0f9a4b7d1da4f38b784b9833cc3589f3594fb51dc2315cea",
+      "bytes": 4576,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/casting_head512_image_api_v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "5246b6e590b29c9c0b4e8f76615308d671f9d96e23df4da921c8527fed626a9a",
+      "staged_sha256": "5246b6e590b29c9c0b4e8f76615308d671f9d96e23df4da921c8527fed626a9a",
+      "bytes": 22563,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/casting_head512_image_engine_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9fe454ad0e222b511150a7f4f8e3c4d17ff5b53514cd07077fcca03ca6aae107",
+      "staged_sha256": "9fe454ad0e222b511150a7f4f8e3c4d17ff5b53514cd07077fcca03ca6aae107",
+      "bytes": 12104,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/catalog.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "0aeab7fefe283bfc97b5fb1a2442567e2877ea8390c853b47385f16b606f1422",
+      "staged_sha256": "0aeab7fefe283bfc97b5fb1a2442567e2877ea8390c853b47385f16b606f1422",
+      "bytes": 2858,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/company_branding_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d0f08c156a65dd507ab4bc9c6a15539c95f67fad004789989dacddef524f5a27",
+      "staged_sha256": "d0f08c156a65dd507ab4bc9c6a15539c95f67fad004789989dacddef524f5a27",
+      "bytes": 3314,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/company_branding_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "16526ceb7f9badc0c313151838b5d947f7229b50ee7af034b06062babc66a17f",
+      "staged_sha256": "16526ceb7f9badc0c313151838b5d947f7229b50ee7af034b06062babc66a17f",
+      "bytes": 5487,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/company_branding_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d53728a60de3952f578b3cda1f17fd6831c4e9b4b3b754f69af995c63f4a0d8f",
+      "staged_sha256": "d53728a60de3952f578b3cda1f17fd6831c4e9b4b3b754f69af995c63f4a0d8f",
+      "bytes": 4569,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/contracts.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b968a1eb1a70f84986d210fc3b36bf4a1a14abb8de2853c0fdd835ff5f414e5b",
+      "staged_sha256": "b968a1eb1a70f84986d210fc3b36bf4a1a14abb8de2853c0fdd835ff5f414e5b",
+      "bytes": 6518,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/dfine_operator_contract.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "81bf59d4bd7b48709ebccc1bcb4d17ff2adec46ab41f5d85e54a607ca45cfe59",
+      "staged_sha256": "81bf59d4bd7b48709ebccc1bcb4d17ff2adec46ab41f5d85e54a607ca45cfe59",
+      "bytes": 6531,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/dino_normal_product_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c9ca750911388005fe77ecb398fdc955f9db081f38a2711774a5078b984428a7",
+      "staged_sha256": "c9ca750911388005fe77ecb398fdc955f9db081f38a2711774a5078b984428a7",
+      "bytes": 13518,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/knowledge.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3623e681fbcc32fc70de11fb00bd8cd9a96afc75a5fa118469c9f58d2ac4d362",
+      "staged_sha256": "3623e681fbcc32fc70de11fb00bd8cd9a96afc75a5fa118469c9f58d2ac4d362",
+      "bytes": 12184,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/manual_roi.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "2d12d372fcd71b9c17314bc0959889b9eb4c833739e50905375c059a7864ec05",
+      "staged_sha256": "2d12d372fcd71b9c17314bc0959889b9eb4c833739e50905375c059a7864ec05",
+      "bytes": 20240,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/manual_roi_api.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6b42bc832f4510345262ca475ab41079ba2bc84a3b05bcd3f8b4082c7928cbe6",
+      "staged_sha256": "6b42bc832f4510345262ca475ab41079ba2bc84a3b05bcd3f8b4082c7928cbe6",
+      "bytes": 7903,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/manual_roi_static/index.html",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "31d397f9f263501e342f160d59c47c9fd84b1e2c24c01bc6f7e3e4ff5c5079f4",
+      "staged_sha256": "31d397f9f263501e342f160d59c47c9fd84b1e2c24c01bc6f7e3e4ff5c5079f4",
+      "bytes": 5454,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/manual_roi_static/manual-roi.css",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d1e44bef029647a6f925169343d872d354173532039600065bf472e1149302e6",
+      "staged_sha256": "d1e44bef029647a6f925169343d872d354173532039600065bf472e1149302e6",
+      "bytes": 4218,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/manual_roi_static/manual-roi.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cc45ecab36553cf5e852d93d8bf4325ad2a6fd504a5c3fdf326a1c10a49b6a40",
+      "staged_sha256": "cc45ecab36553cf5e852d93d8bf4325ad2a6fd504a5c3fdf326a1c10a49b6a40",
+      "bytes": 19653,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/model_port.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "29c7c117c61d9e9fd9f0e2640f51bbbf85e675be25aff75d014a87938391e0a0",
+      "staged_sha256": "29c7c117c61d9e9fd9f0e2640f51bbbf85e675be25aff75d014a87938391e0a0",
+      "bytes": 4329,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_api.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8cf2866b9d7a99a0ad86384b66bcfee4e817fd87fc271c08494e07baa33b3441",
+      "staged_sha256": "8cf2866b9d7a99a0ad86384b66bcfee4e817fd87fc271c08494e07baa33b3441",
+      "bytes": 10157,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_r01_observation_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8897b0eef8c41814bd41a6e7ea6bd954f7a90f9f447245f8f2fc2fbfd615680b",
+      "staged_sha256": "8897b0eef8c41814bd41a6e7ea6bd954f7a90f9f447245f8f2fc2fbfd615680b",
+      "bytes": 10617,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_r01_r02_report_api_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "97b0e5418d8d60d5679d83c7e7a701488fbd8d490082fbae195e56b6c5bb51a7",
+      "staged_sha256": "97b0e5418d8d60d5679d83c7e7a701488fbd8d490082fbae195e56b6c5bb51a7",
+      "bytes": 30704,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_r01_report_api_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9bdbd2c9da26ca3c02c748fecf56fef34149e9481d1f78857b49dcbad2c08d7c",
+      "staged_sha256": "9bdbd2c9da26ca3c02c748fecf56fef34149e9481d1f78857b49dcbad2c08d7c",
+      "bytes": 20610,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_r02_observation_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "55a63bee3ae86cf4b9677416464df84f11c250db4907a5e61102eab4c7c25377",
+      "staged_sha256": "55a63bee3ae86cf4b9677416464df84f11c250db4907a5e61102eab4c7c25377",
+      "bytes": 9828,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_store.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "76b4f93783253811e76442db960acf85fc0cabbe1e92ec2c1a9b23cdf4fdff1c",
+      "staged_sha256": "76b4f93783253811e76442db960acf85fc0cabbe1e92ec2c1a9b23cdf4fdff1c",
+      "bytes": 18121,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/process_runner.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "320e9d40174fde5062920100ad7a49206dc35ad654323da05d08a379f8d55fe6",
+      "staged_sha256": "320e9d40174fde5062920100ad7a49206dc35ad654323da05d08a379f8d55fe6",
+      "bytes": 25348,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_capture_advisory_api_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "000b7ecb235fab6d87d8ac9f8d1235997996635784ccbd72a51b6fa95cb9df46",
+      "staged_sha256": "000b7ecb235fab6d87d8ac9f8d1235997996635784ccbd72a51b6fa95cb9df46",
+      "bytes": 10156,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_capture_advisory_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e9ce74403b1e769ee0c7e0a45bec85157fba9e069eacc0a51558bca987501a60",
+      "staged_sha256": "e9ce74403b1e769ee0c7e0a45bec85157fba9e069eacc0a51558bca987501a60",
+      "bytes": 3161,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_multi_roi_api_team_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "87e980466f26a9cd0a118a1c20774dc21d7fc2dc781ceca71a9ef1076cc1415d",
+      "staged_sha256": "87e980466f26a9cd0a118a1c20774dc21d7fc2dc781ceca71a9ef1076cc1415d",
+      "bytes": 13159,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_multi_roi_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f2ccb2873aa9437687fe870b81087c5c597bb1e4cc1de2e0e8efbd0eab1d8780",
+      "staged_sha256": "f2ccb2873aa9437687fe870b81087c5c597bb1e4cc1de2e0e8efbd0eab1d8780",
+      "bytes": 14763,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_operator_summary_api_v7.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "ace04502046975b1885cacb1157c89bc382467767f22b6d0e5c95908e5418cd2",
+      "staged_sha256": "ace04502046975b1885cacb1157c89bc382467767f22b6d0e5c95908e5418cd2",
+      "bytes": 9251,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_operator_summary_api_v8.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "681398c26033a9228b3235812f948bdb7f2f2a6d6db0811e5a567133eb5535d4",
+      "staged_sha256": "681398c26033a9228b3235812f948bdb7f2f2a6d6db0811e5a567133eb5535d4",
+      "bytes": 9272,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_operator_summary_api_v9.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "5263eecfc6058935988603b570aef06f883cd14a145d1e2bbb96733400453bf7",
+      "staged_sha256": "5263eecfc6058935988603b570aef06f883cd14a145d1e2bbb96733400453bf7",
+      "bytes": 9272,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_operator_summary_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f9a0c1a09905c34d256d0d0ef86a12b1854f0bf3465fbdd0857c81701e3bf607",
+      "staged_sha256": "f9a0c1a09905c34d256d0d0ef86a12b1854f0bf3465fbdd0857c81701e3bf607",
+      "bytes": 7520,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_submission_drain_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "96e3b3add8c29c5beee7559ffd09ef4017367766215406180105c7708c902edc",
+      "staged_sha256": "96e3b3add8c29c5beee7559ffd09ef4017367766215406180105c7708c902edc",
+      "bytes": 4698,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/reports.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7668ffa0766593d4015002ff4440e63f105f59669b32c0f2024220e11c76cf5b",
+      "staged_sha256": "7668ffa0766593d4015002ff4440e63f105f59669b32c0f2024220e11c76cf5b",
+      "bytes": 11161,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_alignment_proposal_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "263f672eaee21731e9d7c23aa1344f10d55d94f6b0fa269b703a63458b48ccd7",
+      "staged_sha256": "263f672eaee21731e9d7c23aa1344f10d55d94f6b0fa269b703a63458b48ccd7",
+      "bytes": 3786,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_provider.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "213b0c77a11a96a8e4e0f35112b2f058b69f53a8e366098443319a7ca6ce270e",
+      "staged_sha256": "213b0c77a11a96a8e4e0f35112b2f058b69f53a8e366098443319a7ca6ce270e",
+      "bytes": 24676,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-named-ROI-operator-v6.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a17a4633e232b5d9289b05403a3fbbc8fd387313762fa957790d517378afb42e",
+      "staged_sha256": "a17a4633e232b5d9289b05403a3fbbc8fd387313762fa957790d517378afb42e",
+      "bytes": 8913,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-named-ROI-operator-v8.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "be2adc60618cecf2c5f3c98f706f71a88d20bc47a4bbb2d587d16b70bfcfaa75",
+      "staged_sha256": "be2adc60618cecf2c5f3c98f706f71a88d20bc47a4bbb2d587d16b70bfcfaa75",
+      "bytes": 10402,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-named-ROI-operator-v9.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6387a4ce3228bb72ccca072e174fd1875647360fc727f4212df5c61fc97e2a92",
+      "staged_sha256": "6387a4ce3228bb72ccca072e174fd1875647360fc727f4212df5c61fc97e2a92",
+      "bytes": 10317,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-operator-summary-report-v3.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "5f345fc86872de8249f0dfe12789ad3a8925384da85fac0ca147e364fca587a6",
+      "staged_sha256": "5f345fc86872de8249f0dfe12789ad3a8925384da85fac0ca147e364fca587a6",
+      "bytes": 5477,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-operator-summary-report-v4.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "4c848a5deabe4a9daef78f87268cc16c64effcf55491f5ad6a9410e38cf172cb",
+      "staged_sha256": "4c848a5deabe4a9daef78f87268cc16c64effcf55491f5ad6a9410e38cf172cb",
+      "bytes": 7075,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-photo-registration-v4.html",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "98eb9301a4aebafe037291f93dc07364d34bbd265ca1bd406f6989bd98ce889b",
+      "staged_sha256": "98eb9301a4aebafe037291f93dc07364d34bbd265ca1bd406f6989bd98ce889b",
+      "bytes": 7888,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-photo-registration-v4.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cee092513f93998aa7a27996842c06e1f373fb615da8d092d2550c90698bba55",
+      "staged_sha256": "cee092513f93998aa7a27996842c06e1f373fb615da8d092d2550c90698bba55",
+      "bytes": 29987,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-product-navigation-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "aad4a8f05a256ce7f3fd89d615f5a3c0670e8918d612bb9c4421a5de24e5e198",
+      "staged_sha256": "aad4a8f05a256ce7f3fd89d615f5a3c0670e8918d612bb9c4421a5de24e5e198",
+      "bytes": 6117,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/editable_report_v3.css",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f533c090bf6169bf1e85950e03a055ef2964b0ac6e8b0a283ec588972872e975",
+      "staged_sha256": "f533c090bf6169bf1e85950e03a055ef2964b0ac6e8b0a283ec588972872e975",
+      "bytes": 4537,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/editable_report_v3.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "29bfd5a92e91d965e832f47cd5ec12653300bd81796ac9d975fed8e9c678ac3d",
+      "staged_sha256": "29bfd5a92e91d965e832f47cd5ec12653300bd81796ac9d975fed8e9c678ac3d",
+      "bytes": 9299,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/operator-r01-r02-report-v2.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7833e588211a80d194e259ffe37e821b0afabfe7279dbf0e59d6b734193c4e13",
+      "staged_sha256": "7833e588211a80d194e259ffe37e821b0afabfe7279dbf0e59d6b734193c4e13",
+      "bytes": 31957,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/operator-r01-report-v3.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cd69f9ad74c2d60a43f4c063786476fe0369fc43b78008241d52abbcbb01927f",
+      "staged_sha256": "cd69f9ad74c2d60a43f4c063786476fe0369fc43b78008241d52abbcbb01927f",
+      "bytes": 21671,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-capture-advisory-binding-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3054e85891db3823704634fa5c6e0dc944f02c1d6f2ae7b42ee03288c4c978be",
+      "staged_sha256": "3054e85891db3823704634fa5c6e0dc944f02c1d6f2ae7b42ee03288c4c978be",
+      "bytes": 8565,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-capture-advisory-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "43533c45b34ecc8d5b44a5d75eb218d9849b8e4f244973b6191e77d158c1cb4b",
+      "staged_sha256": "43533c45b34ecc8d5b44a5d75eb218d9849b8e4f244973b6191e77d158c1cb4b",
+      "bytes": 4885,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-multi-roi-v2.css",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7eb2e5f5a65a9fd4d5827f1cc754cc5f900eca33455cf54ea7f4ca1847c7da6d",
+      "staged_sha256": "7eb2e5f5a65a9fd4d5827f1cc754cc5f900eca33455cf54ea7f4ca1847c7da6d",
+      "bytes": 3977,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-operator-roi-manual-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "551ec5c34870d28983b142cc4afebd128c4f8c8b45538d369f3277945f0d1e84",
+      "staged_sha256": "551ec5c34870d28983b142cc4afebd128c4f8c8b45538d369f3277945f0d1e84",
+      "bytes": 1676,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-operator-roi-v1.css",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9e47142ee1f30fdd5c184b247aeb6114bcc1dc86fb20bcc12e7998b8e30f67bb",
+      "staged_sha256": "9e47142ee1f30fdd5c184b247aeb6114bcc1dc86fb20bcc12e7998b8e30f67bb",
+      "bytes": 2180,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-operator-roi-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "23d4b6e22b40b8504da6cd366c249fc5f83786ceaf9dd26c221d1ee9242bb823",
+      "staged_sha256": "23d4b6e22b40b8504da6cd366c249fc5f83786ceaf9dd26c221d1ee9242bb823",
+      "bytes": 6147,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-operator-summary-v4.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6912ff941c7343ed3705547e6bc1ac9b1d9db217537f60519d130e80e3e672ba",
+      "staged_sha256": "6912ff941c7343ed3705547e6bc1ac9b1d9db217537f60519d130e80e3e672ba",
+      "bytes": 7544,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-operator-summary-v5.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3a60cd028d1b920ba017f2c66ee35f2fe7cd3a3d4ad2cd47dfbef62986422fe2",
+      "staged_sha256": "3a60cd028d1b920ba017f2c66ee35f2fe7cd3a3d4ad2cd47dfbef62986422fe2",
+      "bytes": 10312,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/reference-review-overlay-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "43c2f6f7505e8cc98552e19a9a132238657e52110ba237ec9141edc6f403ba68",
+      "staged_sha256": "43c2f6f7505e8cc98552e19a9a132238657e52110ba237ec9141edc6f403ba68",
+      "bytes": 16364,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/team-amf-anmf-ui-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "647f2bfd1c5f2b266e2281350df7481e48b03a0568a12e9c5a08f1d1ebdf5b6d",
+      "staged_sha256": "647f2bfd1c5f2b266e2281350df7481e48b03a0568a12e9c5a08f1d1ebdf5b6d",
+      "bytes": 10842,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/team-multi-roi-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "087101617c8caa40e6db45962a9975f2b8b9d3d2ec745614935c86581c52ae56",
+      "staged_sha256": "087101617c8caa40e6db45962a9975f2b8b9d3d2ec745614935c86581c52ae56",
+      "bytes": 18186,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_reference_api_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1d5ad11825a32f918a8a4d3735dd9920530506bdf96fedcca35a24870e04f6f8",
+      "staged_sha256": "1d5ad11825a32f918a8a4d3735dd9920530506bdf96fedcca35a24870e04f6f8",
+      "bytes": 8015,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_reference_review_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a430f1951fb2c52e0e50da64079af1bda03424a31b8f84eb7c96c70da1e1d8f2",
+      "staged_sha256": "a430f1951fb2c52e0e50da64079af1bda03424a31b8f84eb7c96c70da1e1d8f2",
+      "bytes": 19944,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/static/styles.css",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "13a6cead7b5d64b97f2550fe4dbfefad0846f26ab1a12f36a58be8e60f9cd6cf",
+      "staged_sha256": "13a6cead7b5d64b97f2550fe4dbfefad0846f26ab1a12f36a58be8e60f9cd6cf",
+      "bytes": 28958,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/storage.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e7c7ee790618c70f57eb31ab99bbf04505f7e196a730fb9c4a7a68f86fc29a7f",
+      "staged_sha256": "e7c7ee790618c70f57eb31ab99bbf04505f7e196a730fb9c4a7a68f86fc29a7f",
+      "bytes": 13283,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_api_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "132e789e6f427db2c2237b4c1b415fefe43c71a7d3a5e55e35e34c267b8d6dd0",
+      "staged_sha256": "132e789e6f427db2c2237b4c1b415fefe43c71a7d3a5e55e35e34c267b8d6dd0",
+      "bytes": 11423,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_api_v11.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "4af7ec9dc812650cfcab45592e5da178e355561c5cf2f63e0341e255401310cb",
+      "staged_sha256": "4af7ec9dc812650cfcab45592e5da178e355561c5cf2f63e0341e255401310cb",
+      "bytes": 15453,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_api_v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "09ad64f4b0358e29d1e7ef7dcb59c0ac4f592d9529dd1f0ea492effeeac91de9",
+      "staged_sha256": "09ad64f4b0358e29d1e7ef7dcb59c0ac4f592d9529dd1f0ea492effeeac91de9",
+      "bytes": 15453,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_api_v14.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8e0950cc9de466d11837b797c04caaa4202dd329e8486505763574f52a8bd95c",
+      "staged_sha256": "8e0950cc9de466d11837b797c04caaa4202dd329e8486505763574f52a8bd95c",
+      "bytes": 15453,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_api_v15.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c97aad5f44f42d37ded3d260a962615c061c2d405154536ae2e94fe8d6d05c91",
+      "staged_sha256": "c97aad5f44f42d37ded3d260a962615c061c2d405154536ae2e94fe8d6d05c91",
+      "bytes": 15781,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_api_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a633ab595fd94797b2c643430d52a7647de13a6b7ec5d8654b3caba87612d612",
+      "staged_sha256": "a633ab595fd94797b2c643430d52a7647de13a6b7ec5d8654b3caba87612d612",
+      "bytes": 14103,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_contract_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8b9038795d508cb71cf1b222b3e7ce49d9c835524ccccd2fd688162416b10e94",
+      "staged_sha256": "8b9038795d508cb71cf1b222b3e7ce49d9c835524ccccd2fd688162416b10e94",
+      "bytes": 7524,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_contract_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c4736b9b4072f1e5b20418018aaaddd0aafc2322528c42d9dbe18c8fe0127e61",
+      "staged_sha256": "c4736b9b4072f1e5b20418018aaaddd0aafc2322528c42d9dbe18c8fe0127e61",
+      "bytes": 9857,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_contract_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "599894ffe6e824bf4bf6dd0c46a4dad146a28351ba5908c4752237e7f8ff5b74",
+      "staged_sha256": "599894ffe6e824bf4bf6dd0c46a4dad146a28351ba5908c4752237e7f8ff5b74",
+      "bytes": 10349,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_contract_v4.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3cb5f5da10b3fe26226c063b67151f154fbb3de5d9e209a7a8da7e22a9f033af",
+      "staged_sha256": "3cb5f5da10b3fe26226c063b67151f154fbb3de5d9e209a7a8da7e22a9f033af",
+      "bytes": 20453,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_engine_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "aaf4da3d0974c366c52924f823350726a4a540f7c9f8f1bc31889512b93bee72",
+      "staged_sha256": "aaf4da3d0974c366c52924f823350726a4a540f7c9f8f1bc31889512b93bee72",
+      "bytes": 6975,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_engine_v11.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f3dbbc1d04a2483df0f3ffcf7d56312f708c7419c7fbaba117cfb333c1ecfb92",
+      "staged_sha256": "f3dbbc1d04a2483df0f3ffcf7d56312f708c7419c7fbaba117cfb333c1ecfb92",
+      "bytes": 8982,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_engine_v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b731a801f2e5a4559fd7adf7fe5d85472b475debb0745980ffc5b432cb9dc1ef",
+      "staged_sha256": "b731a801f2e5a4559fd7adf7fe5d85472b475debb0745980ffc5b432cb9dc1ef",
+      "bytes": 8982,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_engine_v14.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "4407cabe209e9eceed1e5eac04440f43a8d65dfa6970962f712ea7a39bffcf97",
+      "staged_sha256": "4407cabe209e9eceed1e5eac04440f43a8d65dfa6970962f712ea7a39bffcf97",
+      "bytes": 8982,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_engine_v15.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "67145b0a1a656333824fa4a88c24f0189a93ff29a8403400dac111ffa8bccbf4",
+      "staged_sha256": "67145b0a1a656333824fa4a88c24f0189a93ff29a8403400dac111ffa8bccbf4",
+      "bytes": 11465,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_engine_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e649f9ffbf3a106194aa43811a72e78979310af4ae90eb83e8d89f11de8c10c4",
+      "staged_sha256": "e649f9ffbf3a106194aa43811a72e78979310af4ae90eb83e8d89f11de8c10c4",
+      "bytes": 7313,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_held_source_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "5ae2a7efa2620914284f4058f9807a91f47b1157dc6825d3111fb8d355724785",
+      "staged_sha256": "5ae2a7efa2620914284f4058f9807a91f47b1157dc6825d3111fb8d355724785",
+      "bytes": 14019,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_report_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8cb850bb654fdcd80d8ff20ace7bcc1b420f381d474a033855d7aeab1f2225ab",
+      "staged_sha256": "8cb850bb654fdcd80d8ff20ace7bcc1b420f381d474a033855d7aeab1f2225ab",
+      "bytes": 30995,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_runner_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f6d8c78d49dedbff4d6e9e5e6cdd0dc1ebfb3e848aa20a884ca9ee58023b84ce",
+      "staged_sha256": "f6d8c78d49dedbff4d6e9e5e6cdd0dc1ebfb3e848aa20a884ca9ee58023b84ce",
+      "bytes": 7897,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_runner_v11.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cd8c842c1e47001b547374a43613dacc30b02be0129e13241228143050234732",
+      "staged_sha256": "cd8c842c1e47001b547374a43613dacc30b02be0129e13241228143050234732",
+      "bytes": 30954,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_runner_v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9ae46f4aad3b971ab8b5221ce3191aec4a0f4bafb19e4a35f7ec5edbe18b8c40",
+      "staged_sha256": "9ae46f4aad3b971ab8b5221ce3191aec4a0f4bafb19e4a35f7ec5edbe18b8c40",
+      "bytes": 32541,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_runner_v14.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "42c4867076ba1354c7dae38995f35ea99acb0c917332fe9cfee207f1cd026638",
+      "staged_sha256": "42c4867076ba1354c7dae38995f35ea99acb0c917332fe9cfee207f1cd026638",
+      "bytes": 35633,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_runner_v15.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8c769b647bec5b6e5d6d70b970fac5c0b55079fa795927b8efb15b3134199620",
+      "staged_sha256": "8c769b647bec5b6e5d6d70b970fac5c0b55079fa795927b8efb15b3134199620",
+      "bytes": 35939,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_runner_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6d61acac3b7f6dbce06acd147f6861cab5c982bbfe88fd953156670b5c8c1451",
+      "staged_sha256": "6d61acac3b7f6dbce06acd147f6861cab5c982bbfe88fd953156670b5c8c1451",
+      "bytes": 8046,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_session_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a81eae11148cb8135841a756afbada0564a52e0f482047b756f8b8d8cd639a0e",
+      "staged_sha256": "a81eae11148cb8135841a756afbada0564a52e0f482047b756f8b8d8cd639a0e",
+      "bytes": 8971,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_session_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7aab5d9eae830617c5e6514bad0ed428314009fa24c3d3a94b31fd014f56e6af",
+      "staged_sha256": "7aab5d9eae830617c5e6514bad0ed428314009fa24c3d3a94b31fd014f56e6af",
+      "bytes": 8339,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_amf_anmf_session_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "dbe7bf6c78d313222e0200cf9d0b6abd805624986b9548bdceb27c706a1574d6",
+      "staged_sha256": "dbe7bf6c78d313222e0200cf9d0b6abd805624986b9548bdceb27c706a1574d6",
+      "bytes": 8698,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_component_type_feature_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c90001b6a852181bc4cef78a2135d1d6b16d0b8b24051aee5a79dec73c2c9e59",
+      "staged_sha256": "c90001b6a852181bc4cef78a2135d1d6b16d0b8b24051aee5a79dec73c2c9e59",
+      "bytes": 19292,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_detected_component_presentation_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "db4dc3388b9095306b98c63658c0c79d048ce7bf0789c001ffa49ebbb760658d",
+      "staged_sha256": "db4dc3388b9095306b98c63658c0c79d048ce7bf0789c001ffa49ebbb760658d",
+      "bytes": 17211,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/team_numeric_type_head_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "83e752bda904802beba381de7df4de46e690727cd114f6f3338e1f620caf6bb6",
+      "staged_sha256": "83e752bda904802beba381de7df4de46e690727cd114f6f3338e1f620caf6bb6",
+      "bytes": 8057,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/thread_context25_type_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d7640ed288300e67369cfdf0acca307766203ceb556e13f4428a7813a2e8f9fd",
+      "staged_sha256": "d7640ed288300e67369cfdf0acca307766203ceb556e13f4428a7813a2e8f9fd",
+      "bytes": 16078,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/windows_nvml_snapshot_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1427df383ef2a424a91dff4e00ab2a78708b6b2d07fed18c181011b4a7ba47e4",
+      "staged_sha256": "1427df383ef2a424a91dff4e00ab2a78708b6b2d07fed18c181011b4a7ba47e4",
+      "bytes": 12681,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v28/run-owned-Team-named-ROI-local-session-v28.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b1587cd5d8d54888947cfdb9e909d51bcf3cbd655202805dabbde9921d7232d0",
+      "staged_sha256": "b1587cd5d8d54888947cfdb9e909d51bcf3cbd655202805dabbde9921d7232d0",
+      "bytes": 12229,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v31/run-owned-Team-named-ROI-local-session-v31.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f8877bda63c3546977660d783a5ec21af59780899a29795e662608bd5e0ffb74",
+      "staged_sha256": "f8877bda63c3546977660d783a5ec21af59780899a29795e662608bd5e0ffb74",
+      "bytes": 12229,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v32/run-owned-Team-named-ROI-local-session-v32.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c634160230c48ce5c8e100354a8d281a9f981fae93b1e90e80cc3c6f30a439aa",
+      "staged_sha256": "c634160230c48ce5c8e100354a8d281a9f981fae93b1e90e80cc3c6f30a439aa",
+      "bytes": 12230,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v33/run-owned-Team-named-ROI-local-session-v33.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b8b6681c638f6c7b1031555b03ef8fe12b4a20b436d197dbfee5d464ae6304b4",
+      "staged_sha256": "b8b6681c638f6c7b1031555b03ef8fe12b4a20b436d197dbfee5d464ae6304b4",
+      "bytes": 12232,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-warm-multi-roi-session-v1/ownership_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e2acbd825d7b3db60903f8d8c71b9272755365bda07f74b3a8a01ddf9d0ae8e7",
+      "staged_sha256": "e2acbd825d7b3db60903f8d8c71b9272755365bda07f74b3a8a01ddf9d0ae8e7",
+      "bytes": 6973,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-product-session-v7/ownership_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e2acbd825d7b3db60903f8d8c71b9272755365bda07f74b3a8a01ddf9d0ae8e7",
+      "staged_sha256": "e2acbd825d7b3db60903f8d8c71b9272755365bda07f74b3a8a01ddf9d0ae8e7",
+      "bytes": 6973,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-team-AMF-ANMF-session-v11/run-owned-team-session-v11.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3b33b2c096dc8ed882c3b53e96aafa030ce71039ab70c5f49ce137a9db2d9993",
+      "staged_sha256": "3b33b2c096dc8ed882c3b53e96aafa030ce71039ab70c5f49ce137a9db2d9993",
+      "bytes": 15301,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-team-AMF-ANMF-session-v12/run-owned-team-session-v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "077f200e5b4ac55fe5675dded0e3a4f8e96bbcb8e44171f728c897d6f1ae6d1a",
+      "staged_sha256": "077f200e5b4ac55fe5675dded0e3a4f8e96bbcb8e44171f728c897d6f1ae6d1a",
+      "bytes": 15301,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-team-AMF-ANMF-session-v14/run-owned-team-session-v14.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "847099ff3e6f71e1bc3a5d97bcf7eec68b17c73a6e2f72cefd5aabccd0b0fc02",
+      "staged_sha256": "847099ff3e6f71e1bc3a5d97bcf7eec68b17c73a6e2f72cefd5aabccd0b0fc02",
+      "bytes": 17430,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-team-AMF-ANMF-session-v15/run-owned-team-session-v15.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "12e140a0a7b2c4cdab2fd87b94e9b3480ec6a538065ea97760ab1ece9b60caee",
+      "staged_sha256": "12e140a0a7b2c4cdab2fd87b94e9b3480ec6a538065ea97760ab1ece9b60caee",
+      "bytes": 17782,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-team-AMF-ANMF-session-v2/run-owned-team-session-v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6526e5bed32cac9558113797e9c501df95002684aeb4e1dd7fe700687e052d72",
+      "staged_sha256": "6526e5bed32cac9558113797e9c501df95002684aeb4e1dd7fe700687e052d72",
+      "bytes": 12359,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/prepare_team14_nvml_registration_v2.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "f7df5cc72f37aeab1bc9d82ccb2d952f032372332bc41f900112114e9cee8b43",
+      "staged_sha256": "abf852602fd64f5b219e94628beb4a8c7d2050420fcf5744863f66a7c794db05",
+      "bytes": 7340,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v28.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "e199c32da19b792399318dbb5cddb5a2d3565b355cd9f13963afebd634115281",
+      "staged_sha256": "a136d3f9581f128f7979e49fde28161e23740fed1f64bd620d5dc71a774e21a0",
+      "bytes": 4753,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v31.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "a0f37660fe6897a20e41dc3268246f40e81c3ab6697661e26915ebbdbe3780b3",
+      "staged_sha256": "2efbf1670d39d772031c81e9af17dbdd4db8234c66bc143f2a478f8a72e66e8a",
+      "bytes": 4753,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v32.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "79e8ae66f71f42f6fe3c673a8c93f9fca1b05965b9f24995e77844cb8c724a4b",
+      "staged_sha256": "2f5676039d3227e9ea1869a8f57e1d875f22ef18878f3c0c076ab1db89c8efd4",
+      "bytes": 4753,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v33.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "b6f768a68f192873eff0daba69064701852121432ee70e9048c7a80ed0e8dd03",
+      "staged_sha256": "9458ce2e6e0b28ca4c44dfc52c031a6733f0d79b55ea8483ece237e3e20ca795",
+      "bytes": 4755,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/tools/run-team-amf-anmf-product-v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "ac48793a6f95fb08f7c51174d00352e06f8c120ef489e15e4e115db3252e761b",
+      "staged_sha256": "ac48793a6f95fb08f7c51174d00352e06f8c120ef489e15e4e115db3252e761b",
+      "bytes": 3652,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/run-team-amf-anmf-product-v11.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3dfa7d6b0cb01c4690b71ea226e0bdae9b9847ff20943b62f8ef00de0fbd2618",
+      "staged_sha256": "3dfa7d6b0cb01c4690b71ea226e0bdae9b9847ff20943b62f8ef00de0fbd2618",
+      "bytes": 3976,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/run-team-amf-anmf-product-v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "44669fa7a51955ba23a22a27ed10242fd6012ea8c773f4caeaf85943d7f60495",
+      "staged_sha256": "44669fa7a51955ba23a22a27ed10242fd6012ea8c773f4caeaf85943d7f60495",
+      "bytes": 4022,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/run-team-amf-anmf-product-v14.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9ed950b16a3c283c4a2549eae65fff3d021aa35cca6a926895e36520f9e0d142",
+      "staged_sha256": "9ed950b16a3c283c4a2549eae65fff3d021aa35cca6a926895e36520f9e0d142",
+      "bytes": 4064,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/run-team-amf-anmf-product-v15.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "051ad681ae0cd21e3d20f2a23d15eeb1c820b4e5b89055a6474d9a5bc70830c2",
+      "staged_sha256": "051ad681ae0cd21e3d20f2a23d15eeb1c820b4e5b89055a6474d9a5bc70830c2",
+      "bytes": 4277,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/run-team-amf-anmf-product-v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "444b4fdca67a8dcf35a9566fc64a4bd96062f015715f25905a1dae08ef272d72",
+      "staged_sha256": "444b4fdca67a8dcf35a9566fc64a4bd96062f015715f25905a1dae08ef272d72",
+      "bytes": 3804,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/team-amf-anmf-query-worker-v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d3662543122513e13f19f78f1d54743991f02442cee56e9285a69bf8759cb5f2",
+      "staged_sha256": "d3662543122513e13f19f78f1d54743991f02442cee56e9285a69bf8759cb5f2",
+      "bytes": 6800,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/team-amf-anmf-query-worker-v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "acf10e1475e386ca47bc2b264c922ec68e957cf3b1c320dbd4e0083eb254f9f9",
+      "staged_sha256": "acf10e1475e386ca47bc2b264c922ec68e957cf3b1c320dbd4e0083eb254f9f9",
+      "bytes": 7693,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/team-amf-anmf-warm-worker-v7.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cb7f5470667d8faa5fe7625ba73b147f44b8a174f637ac8edcc2aba7d51d2dc0",
+      "staged_sha256": "cb7f5470667d8faa5fe7625ba73b147f44b8a174f637ac8edcc2aba7d51d2dc0",
+      "bytes": 18887,
+      "changes": {}
+    },
+    {
+      "path": "source/tools/team-amf-anmf-warm-worker-v8.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f23bc3dc5226249f6b64bc3fc7ffbe12b94ab5a79d207b3bd505199cfa85b157",
+      "staged_sha256": "f23bc3dc5226249f6b64bc3fc7ffbe12b94ab5a79d207b3bd505199cfa85b157",
+      "bytes": 21407,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/Team_multi_roi_submission_v11.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "f192404120bdf8ec6817752f1ac57ae6923591d48c60996faaf785b83363e9cb",
+      "staged_sha256": "9b7640c40d0d8a4bad6246ee186b9dace44fe9c18a42257f0726714d4c003dd9",
+      "bytes": 11877,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_delegate_v11.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7c74354f3411ecc81f7fec8d52b200a88bfce6c970925d5f5f73ceaca142ea7e",
+      "staged_sha256": "7c74354f3411ecc81f7fec8d52b200a88bfce6c970925d5f5f73ceaca142ea7e",
+      "bytes": 25273,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_factory_v21.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8dedd2f56165185cc64dc3074a5ac72db372543a412cce9a3137aeaeb05e4d7e",
+      "staged_sha256": "8dedd2f56165185cc64dc3074a5ac72db372543a412cce9a3137aeaeb05e4d7e",
+      "bytes": 9030,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v34.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "031b6edb19b487d90243a56c413144317fcb3d060f0b82c948a02ed3b18b2fec",
+      "staged_sha256": "031b6edb19b487d90243a56c413144317fcb3d060f0b82c948a02ed3b18b2fec",
+      "bytes": 25838,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-operator-summary-report-v5.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "edabf040ee54850d1518ec9cd259c5bfb07f1ed1bffef42c55061bf0682b5cd6",
+      "staged_sha256": "edabf040ee54850d1518ec9cd259c5bfb07f1ed1bffef42c55061bf0682b5cd6",
+      "bytes": 8363,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v34/run-owned-Team-named-ROI-local-session-v34.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a3a4af8318d87e8f28dc856cea3045a7cc06624a7f8c3dae15e6d6bf3451abb9",
+      "staged_sha256": "a3a4af8318d87e8f28dc856cea3045a7cc06624a7f8c3dae15e6d6bf3451abb9",
+      "bytes": 12232,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v34.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "9f06ee263caf0564187deb94d194dd7797a6fd07eaec174da0e870b8eeb8ba59",
+      "staged_sha256": "f3f661d6d151318734f93450ebc5bae2b3bcc243b55bb7014f62334cd259f57c",
+      "bytes": 4755,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v35.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "20523fb431d1f2b0092278a478cf9654e57186e10f2865f65ee47f8d11b88f39",
+      "staged_sha256": "20523fb431d1f2b0092278a478cf9654e57186e10f2865f65ee47f8d11b88f39",
+      "bytes": 30643,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v35/run-owned-Team-named-ROI-local-session-v35.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a7b2346d490a8e753cb8c24a2aebd1adbb84b3e5dfed198ef67d51cbb095d1ca",
+      "staged_sha256": "a7b2346d490a8e753cb8c24a2aebd1adbb84b3e5dfed198ef67d51cbb095d1ca",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v35.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "a70fcc4d8b998e059134cbd4fac9c6ad644516e50ad312eb9b0482d095c9b107",
+      "staged_sha256": "631ffb911a655eec4ed7716f70f8c97c19dbd3f3556457477d5c4a341e0eb344",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/operator_saved_report_pdf_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "34f010f27baf91ad1ac6153bb924861f5df46b74333cac65e4248f8c47774ac9",
+      "staged_sha256": "34f010f27baf91ad1ac6153bb924861f5df46b74333cac65e4248f8c47774ac9",
+      "bytes": 17294,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_concise_display_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "66b91aa03f0be717ff4e24f2026bc217e28d125277e67c4cff589324621f3288",
+      "staged_sha256": "66b91aa03f0be717ff4e24f2026bc217e28d125277e67c4cff589324621f3288",
+      "bytes": 5095,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/operator-saved-report-pdf-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "56e7f2961d0c2f60e831a72a8efbe243627f3075a538d3b7d0a6a3d8f4e29335",
+      "staged_sha256": "56e7f2961d0c2f60e831a72a8efbe243627f3075a538d3b7d0a6a3d8f4e29335",
+      "bytes": 4078,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v36.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "fa83fe03ca7a00ef0e475fb4bb0808bb2b9ad182a9ab1ef8f4e30e6395b94e62",
+      "staged_sha256": "fa83fe03ca7a00ef0e475fb4bb0808bb2b9ad182a9ab1ef8f4e30e6395b94e62",
+      "bytes": 30643,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v36/run-owned-Team-named-ROI-local-session-v36.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cc8d4dfd9e52def03be1af5aaaaf0208f88afdd57165f113409a9bd3176f52d7",
+      "staged_sha256": "cc8d4dfd9e52def03be1af5aaaaf0208f88afdd57165f113409a9bd3176f52d7",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v36.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "2180f4175803f923afa55903e741103067cce096e6485c2ecc2544050b7a2dd0",
+      "staged_sha256": "4258be2b1edd77ac273b124873c8c0dee06406c8d0f010535b45c3f0aed3527c",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/operator_saved_report_pdf_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "8610cdb4548b086b55bb4cea6caa75c1baa80e9092f77256109d1cb7153fd5d3",
+      "staged_sha256": "8610cdb4548b086b55bb4cea6caa75c1baa80e9092f77256109d1cb7153fd5d3",
+      "bytes": 18149,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v37.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e2d15b7a3b3183127f0c061a9eebfc9feedaa5abc1f3f2d3f13d1f2080f5cd0f",
+      "staged_sha256": "e2d15b7a3b3183127f0c061a9eebfc9feedaa5abc1f3f2d3f13d1f2080f5cd0f",
+      "bytes": 33409,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v37/run-owned-Team-named-ROI-local-session-v37.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "14c61e02abf2e48706acbc89e84ba512a8ef5a075a1ab7e4405a244a7e97bfde",
+      "staged_sha256": "14c61e02abf2e48706acbc89e84ba512a8ef5a075a1ab7e4405a244a7e97bfde",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v37.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "f171fe07022544980a35c6f92c1c3b363710c5839f36cba0e1d23f160e3813ee",
+      "staged_sha256": "8fb320fde34d4400392db2f6557b96037e12ec8934f03cef7cbe23e9f50c312a",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v38.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "33239c5fd91826f576951ae63b77bff8774dd47367722c5c6747684facdcc1c2",
+      "staged_sha256": "33239c5fd91826f576951ae63b77bff8774dd47367722c5c6747684facdcc1c2",
+      "bytes": 36889,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v38/run-owned-Team-named-ROI-local-session-v38.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "9d5235cc5c93e36b0951a6ff4318b71fd72bda198bc5440543fc7783f4dc5359",
+      "staged_sha256": "9d5235cc5c93e36b0951a6ff4318b71fd72bda198bc5440543fc7783f4dc5359",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v38.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "54ec59105b5bd4f41c1ed54f6ec5b9500f84ad36290ba6592d1e17e7bf86b11d",
+      "staged_sha256": "c4dc3ff8c8df3618f84b1bd87317aa7337e656d7ebb74aaded9fb243758e5ea7",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/original_saved_report_downloads_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "12fe347fa49b7dc0524f98e0e9954368c3962f5ed43cb35b977d104d02901c4a",
+      "staged_sha256": "12fe347fa49b7dc0524f98e0e9954368c3962f5ed43cb35b977d104d02901c4a",
+      "bytes": 29176,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/original-saved-report-downloads-v2.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "ef36dda0825073e1e8ac36ad09bcb2e91878cb63b399d4bdf4f32a7b3c14ec52",
+      "staged_sha256": "ef36dda0825073e1e8ac36ad09bcb2e91878cb63b399d4bdf4f32a7b3c14ec52",
+      "bytes": 4548,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/editable_report_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e72412fc74f788fa710d695b94c840d208c24836fe37df1dffa6a517aff8f8d9",
+      "staged_sha256": "e72412fc74f788fa710d695b94c840d208c24836fe37df1dffa6a517aff8f8d9",
+      "bytes": 29253,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/original_saved_report_downloads_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "71b9f3fbcc2689cdce783b1be9be0161d3f6ee9d9a18915193e9d46655167b5b",
+      "staged_sha256": "71b9f3fbcc2689cdce783b1be9be0161d3f6ee9d9a18915193e9d46655167b5b",
+      "bytes": 29410,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/original-saved-report-downloads-v3.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7979657a432b2f84633291923d6142f7505ab5e42293188ab3a70bc8198cd52f",
+      "staged_sha256": "7979657a432b2f84633291923d6142f7505ab5e42293188ab3a70bc8198cd52f",
+      "bytes": 4592,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v39.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "70fd9a91d4aa2ccba63914fcae37ffc78b11fadb18e129aab0d3f758c956dec9",
+      "staged_sha256": "70fd9a91d4aa2ccba63914fcae37ffc78b11fadb18e129aab0d3f758c956dec9",
+      "bytes": 36417,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v39.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "115736362031fbfafbdcb7816d22bf141d60934137f39843217d6c7377101e33",
+      "staged_sha256": "672f82b0a5a1e689bc281c3d104bbec9d03269e44688f1f2f8e436f762ba1998",
+      "bytes": 4755,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v39/run-owned-Team-named-ROI-local-session-v39.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1d8822f977f4e843bd529f96f8566092f43e269957abbfbf1b30a0ea1712b73b",
+      "staged_sha256": "1d8822f977f4e843bd529f96f8566092f43e269957abbfbf1b30a0ea1712b73b",
+      "bytes": 12232,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_delegate_v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "572804392adc4ae080aca24943e5137beb6f21aef662adf97dc5b96e687eb24e",
+      "staged_sha256": "572804392adc4ae080aca24943e5137beb6f21aef662adf97dc5b96e687eb24e",
+      "bytes": 26026,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_factory_v22.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7a2073eca8f4dc071b15fa36ac9458850ac74cc155d613612eb032c103b096ba",
+      "staged_sha256": "7a2073eca8f4dc071b15fa36ac9458850ac74cc155d613612eb032c103b096ba",
+      "bytes": 9156,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v40.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "942202b66f663b5f8c0db5c304e77a66ce6a77ccee3706c821a90aaeaf0db672",
+      "staged_sha256": "942202b66f663b5f8c0db5c304e77a66ce6a77ccee3706c821a90aaeaf0db672",
+      "bytes": 42125,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v40.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "f60bda41fecce1f12efd0eb8b657dab9de32a4d2f9d861a0677f857a01da81ae",
+      "staged_sha256": "f8054a6b70021755c2055f171b2921d335ffde8b8783e8ebfbddfdfdac34a71d",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v40/run-owned-Team-named-ROI-local-session-v40.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3dc5a93bde189321982e1e52864232b65a933ef15dc6e80620f9beaf224f6713",
+      "staged_sha256": "3dc5a93bde189321982e1e52864232b65a933ef15dc6e80620f9beaf224f6713",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_photo_registration_api_v6.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d30b06edc42d87eedfa7444cd0acceef9e97c057bf40d2d5c374f4b67dd5713e",
+      "staged_sha256": "d30b06edc42d87eedfa7444cd0acceef9e97c057bf40d2d5c374f4b67dd5713e",
+      "bytes": 6303,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-photo-registration-v5.html",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "0c6b3ba66085ad881f5019a5361b4fc3d3d15915b48efbaea0c72a18120110b6",
+      "staged_sha256": "0c6b3ba66085ad881f5019a5361b4fc3d3d15915b48efbaea0c72a18120110b6",
+      "bytes": 8182,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/Team-photo-registration-v5.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "aca2650425e3aa30fccba7386a56bf53ff1205c6cabddc40ac40bbafaf27743a",
+      "staged_sha256": "aca2650425e3aa30fccba7386a56bf53ff1205c6cabddc40ac40bbafaf27743a",
+      "bytes": 32216,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/operator_roi_reuse_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "23baf89f45cc4b13b2782936575af466e698a3776ea15f0469863c4206ce2b62",
+      "staged_sha256": "23baf89f45cc4b13b2782936575af466e698a3776ea15f0469863c4206ce2b62",
+      "bytes": 19093,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/team-multi-roi-v3.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e2cc016fc76a9365136dd422b1b4684ec6cef0d9012a2b02dec50e921e3b84a2",
+      "staged_sha256": "e2cc016fc76a9365136dd422b1b4684ec6cef0d9012a2b02dec50e921e3b84a2",
+      "bytes": 32728,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/frozen_operator_assets_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "921ae061be017b62efc86ad6d92f2fe058b4f9ea072366eda50f3ac33748b021",
+      "staged_sha256": "921ae061be017b62efc86ad6d92f2fe058b4f9ea072366eda50f3ac33748b021",
+      "bytes": 4136,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/original_saved_report_downloads_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "eb8973f8d80e8a0541c0cff9dbc1d5f67753d29a0c2f8ef1385a339c8104e377",
+      "staged_sha256": "eb8973f8d80e8a0541c0cff9dbc1d5f67753d29a0c2f8ef1385a339c8104e377",
+      "bytes": 29923,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/original-saved-report-downloads-v4.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "624dc70681a313bc4ffefecb439e4deb22a9431309487f6821b5e4f860592c17",
+      "staged_sha256": "624dc70681a313bc4ffefecb439e4deb22a9431309487f6821b5e4f860592c17",
+      "bytes": 4674,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v41.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "08cc98ad482bd378ec2e7ce8c578718c1d2994b83ec3ce8330101959e1b72ffc",
+      "staged_sha256": "08cc98ad482bd378ec2e7ce8c578718c1d2994b83ec3ce8330101959e1b72ffc",
+      "bytes": 42843,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v41.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "38915f00febf91892a6737597bbcc02d43338ec7521ed750f971a8597cdab065",
+      "staged_sha256": "7ca9eabfc8f499599f787753f3f35f182c15243013b1304ffc13e1ad689eff3b",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v41/run-owned-Team-named-ROI-local-session-v41.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c18c36833ac682523b201b8aba4b88012a6d2932431e54b55d7c97ea287c619f",
+      "staged_sha256": "c18c36833ac682523b201b8aba4b88012a6d2932431e54b55d7c97ea287c619f",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_start_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "bcc9e8b4473c3aab93fc9dedeaae5afb88b3750310c15b088194b2431dd73ad2",
+      "staged_sha256": "bcc9e8b4473c3aab93fc9dedeaae5afb88b3750310c15b088194b2431dd73ad2",
+      "bytes": 3016,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-start-v1.html",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "67d7ba1a231e568a1121766ba9c0b1f39fe339b59f4c7f713545a0120ad0e1f1",
+      "staged_sha256": "67d7ba1a231e568a1121766ba9c0b1f39fe339b59f4c7f713545a0120ad0e1f1",
+      "bytes": 2636,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-start-v1.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7c11b354169f5f64bbc6e307c6f60d10dc34ed35e2bfa5c5093eadbc2dd14dee",
+      "staged_sha256": "7c11b354169f5f64bbc6e307c6f60d10dc34ed35e2bfa5c5093eadbc2dd14dee",
+      "bytes": 3791,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/original_saved_report_downloads_v6.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1c7fa0c3c6f6f25458bbf9d1267939231856ae564c829be0cc51c83e80378227",
+      "staged_sha256": "1c7fa0c3c6f6f25458bbf9d1267939231856ae564c829be0cc51c83e80378227",
+      "bytes": 29937,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v42.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "ab19d18e071b78c8bf3ec8a400f65e52c93d9a7743540e0ffc1f0a474b773b44",
+      "staged_sha256": "ab19d18e071b78c8bf3ec8a400f65e52c93d9a7743540e0ffc1f0a474b773b44",
+      "bytes": 42882,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v42.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "b74814cc6d0bb81138baf3763f44dedcc0e509edf1482f5d3a7d1791ee26d70d",
+      "staged_sha256": "da5da6784ff9cdb7a740d01c42db548542dba2b0b5297ea17e3650104fb8643b",
+      "bytes": 4817,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v42/run-owned-Team-named-ROI-local-session-v42.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "dd0a66c730fdc5a82713eaee6f228aebd08f7dafb18d4314306f7a8839141aa2",
+      "staged_sha256": "dd0a66c730fdc5a82713eaee6f228aebd08f7dafb18d4314306f7a8839141aa2",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v43/run-owned-Team-named-ROI-local-session-v43.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "cafd4b918068fd9961a712e21763a59fb47c9290027f177d0989ae1668f47961",
+      "staged_sha256": "cafd4b918068fd9961a712e21763a59fb47c9290027f177d0989ae1668f47961",
+      "bytes": 12405,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_report_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c92a9f8ee366a027008816de7dc5d07ef9024822264355a5d285bbaddd774aba",
+      "staged_sha256": "c92a9f8ee366a027008816de7dc5d07ef9024822264355a5d285bbaddd774aba",
+      "bytes": 20833,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_report_store_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6a111f37e5488ab97336d2b70c8c25f7634eb068fbaa728e297c58052db01293",
+      "staged_sha256": "6a111f37e5488ab97336d2b70c8c25f7634eb068fbaa728e297c58052db01293",
+      "bytes": 9096,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_transport_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a1727eab1ab0bf900997fc779ca22acaf4cfa46189533b57530074ac454e12d5",
+      "staged_sha256": "a1727eab1ab0bf900997fc779ca22acaf4cfa46189533b57530074ac454e12d5",
+      "bytes": 23735,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_worker_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "545bb0fccbfc542d0c0b26eb6235abb6bc524c5633e8943a3ef6c36c4f146f0c",
+      "staged_sha256": "545bb0fccbfc542d0c0b26eb6235abb6bc524c5633e8943a3ef6c36c4f146f0c",
+      "bytes": 20214,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/product_codex_report_api_v3.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "2e5f459f286563e4c21cf9e84b907624e3f5dcc0541c342a5cdb8da454352d02",
+      "staged_sha256": "ff8e3e84927ebf3d0e5fb7537059686d13eb05ebf88aa1936922dd274cce6b6b",
+      "bytes": 23894,
+      "changes": {
+        "host_path": 2
+      }
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-codex-report-v3.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b823f54d93957eb8e08cf0872979ec05159a29af8fd28281f178d8f2ebf857da",
+      "staged_sha256": "b823f54d93957eb8e08cf0872979ec05159a29af8fd28281f178d8f2ebf857da",
+      "bytes": 14565,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/team-multi-roi-v4.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1d846ef46d87d1d6b7cc6ae3c6dc3908d6aa6d06a4e4f45a2a6f87a195dd9f34",
+      "staged_sha256": "1d846ef46d87d1d6b7cc6ae3c6dc3908d6aa6d06a4e4f45a2a6f87a195dd9f34",
+      "bytes": 33816,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v44.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "5e88b76eb3c97924f5b057c32707c1d04c65063e03dcdebe159af7daa51105e7",
+      "staged_sha256": "5e88b76eb3c97924f5b057c32707c1d04c65063e03dcdebe159af7daa51105e7",
+      "bytes": 47713,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v44.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "be2879c42b3bd5bbe4cb267e387c7aaafe19aaa1e943b54c215ff2e3f68799e8",
+      "staged_sha256": "a01e66cb03fb39399c4bc5bf2fd89020b030be4a221837641e8e510cea880d1c",
+      "bytes": 5341,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v44/run-owned-Team-named-ROI-local-session-v44.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "0b31d254235b56558e75916829bc3e3406b2053ccbddf81d3b1a3f59f3a7392f",
+      "staged_sha256": "0b31d254235b56558e75916829bc3e3406b2053ccbddf81d3b1a3f59f3a7392f",
+      "bytes": 12183,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_transport_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "34418c3c4b8f971b62b692916800bf11620a488692f005b76e5993eebdfa3083",
+      "staged_sha256": "34418c3c4b8f971b62b692916800bf11620a488692f005b76e5993eebdfa3083",
+      "bytes": 25618,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_worker_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c856ee7845ef3e7703d4f20232080c98d4f4137a059d4cf0e574426118b06504",
+      "staged_sha256": "c856ee7845ef3e7703d4f20232080c98d4f4137a059d4cf0e574426118b06504",
+      "bytes": 20214,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/product_codex_report_api_v4.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "e551efcabf70bb82d6623913ab611fc3c928804d9cf57bd6dd2789d71c1ae967",
+      "staged_sha256": "01598a9189592da5f55e1cda02c3b3618749f4c62dd906ea19804a7dd26fd92d",
+      "bytes": 23894,
+      "changes": {
+        "host_path": 2
+      }
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v45.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "2e81fec2194390c2b6ea0dba6650cb59146d4d44e6530aa687c20ce54a704731",
+      "staged_sha256": "2e81fec2194390c2b6ea0dba6650cb59146d4d44e6530aa687c20ce54a704731",
+      "bytes": 47713,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v45.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "68d4160f542c58daf75ee65814dc69fe44f8a997a2322dba9d640e00a5ceca34",
+      "staged_sha256": "34e75db9ad5627c2a10bd7adb4d26e2715c98f6b0214b0c7d206612115e9a5f7",
+      "bytes": 5341,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v45/run-owned-Team-named-ROI-local-session-v45.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a619e09c2d32cc3f6570272f12cb6b63bf1737cbd6c176f7867bcd3697a8ed6c",
+      "staged_sha256": "a619e09c2d32cc3f6570272f12cb6b63bf1737cbd6c176f7867bcd3697a8ed6c",
+      "bytes": 12183,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v46.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1c475d2d00187201c31e38504b62515bf7d681edf02e4c459e7b8ce6ce774107",
+      "staged_sha256": "1c475d2d00187201c31e38504b62515bf7d681edf02e4c459e7b8ce6ce774107",
+      "bytes": 46904,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v46.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "2216dc652de9fe1519265d93a3d4e2d4d8683c1fbd1ad81fc6007c4fc00bbb51",
+      "staged_sha256": "cf19baa88b6178cb49ba4c1f9d924eb55939fe0651b462e156aa24ff056cffd8",
+      "bytes": 5341,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v46/run-owned-Team-named-ROI-local-session-v46.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "2def83c0b6617cab06700026365e8bc5cb1446e0487d20d0aeb1b30e048956b8",
+      "staged_sha256": "2def83c0b6617cab06700026365e8bc5cb1446e0487d20d0aeb1b30e048956b8",
+      "bytes": 12183,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_report_v4.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "31e229f6a3255913bf63ba93d01e2936f020e975c4db147bda07bff1907144b7",
+      "staged_sha256": "31e229f6a3255913bf63ba93d01e2936f020e975c4db147bda07bff1907144b7",
+      "bytes": 25832,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_report_store_v4.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e654175cdca19406d37bf396438e8da8f3e81860c5d9c49859fe84e12243f699",
+      "staged_sha256": "e654175cdca19406d37bf396438e8da8f3e81860c5d9c49859fe84e12243f699",
+      "bytes": 9406,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_requests_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a136d501fe1146e229286c83004a5d75c6c5e0f1a4bfbd4b0121286ca08f0376",
+      "staged_sha256": "a136d501fe1146e229286c83004a5d75c6c5e0f1a4bfbd4b0121286ca08f0376",
+      "bytes": 15022,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/product_codex_report_api_v6.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "8db0a7efa44b6df3389109cf1f85d144144e1138b162fac9f7cca21453528d51",
+      "staged_sha256": "7076377161e62b3e9fb7279506751a45765c18acb9bdfbe87fd3c744626f4af1",
+      "bytes": 25317,
+      "changes": {
+        "host_path": 2
+      }
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-codex-report-v4.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c9f0b02543bd1ae6006aab90bf182a5aa01abea0333b3ef194b72c9f81a20f96",
+      "staged_sha256": "c9f0b02543bd1ae6006aab90bf182a5aa01abea0333b3ef194b72c9f81a20f96",
+      "bytes": 16880,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_operator_factory_v58.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "138488b0d6259ba1744069d7ffd88ffad5f00ae32a0b0cb9fecf67ecd4293ec4",
+      "staged_sha256": "138488b0d6259ba1744069d7ffd88ffad5f00ae32a0b0cb9fecf67ecd4293ec4",
+      "bytes": 64750,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/tools/run-Team-named-ROI-operator-v58.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "d241579ad445dec97cd098c987dc2a8ffd62febb082cdab3c72dd26a27b5ac6a",
+      "staged_sha256": "b8e6ec64ce3b7427cb3e6477ee8b646aaac5f40f6e2d6d86ca13835f7a9d6f5a",
+      "bytes": 5701,
+      "changes": {
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/profiles/reviewed-Team-named-ROI-local-session-v58/run-owned-Team-named-ROI-local-session-v58.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "7fa36f71a238c0998a2361b59feabb91e8b047a837f901dd1a042ff1c9045580",
+      "staged_sha256": "7fa36f71a238c0998a2361b59feabb91e8b047a837f901dd1a042ff1c9045580",
+      "bytes": 12183,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_report_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "c6004fb48218c8ab186301eccf4ba80b2f25b7a872ebe6c2c344629aa8fa0679",
+      "staged_sha256": "c6004fb48218c8ab186301eccf4ba80b2f25b7a872ebe6c2c344629aa8fa0679",
+      "bytes": 26244,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_store_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "2308f20225c05d764306aaed41468f23bf6e21ac0235942420f827e3391247a3",
+      "staged_sha256": "2308f20225c05d764306aaed41468f23bf6e21ac0235942420f827e3391247a3",
+      "bytes": 9406,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_transport_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a93327da0172e6451e4545be25545af2224537d193955a80303a3bb287bd7728",
+      "staged_sha256": "a93327da0172e6451e4545be25545af2224537d193955a80303a3bb287bd7728",
+      "bytes": 28925,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_worker_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6a98e1cc2d54e8fa03a1dba671a30da38c89242bb07642073f084983a26a8e8c",
+      "staged_sha256": "6a98e1cc2d54e8fa03a1dba671a30da38c89242bb07642073f084983a26a8e8c",
+      "bytes": 20734,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_report_api_v7.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6044865381e0a85f3c453c88d78975b93ec9c807f6c1864e80ffabaa4be3bc16",
+      "staged_sha256": "6044865381e0a85f3c453c88d78975b93ec9c807f6c1864e80ffabaa4be3bc16",
+      "bytes": 25357,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_requests_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "730fb3f8cddf63022ae65d443cf2bb8d2c212b923ec5cf60e6890ab2832fafe8",
+      "staged_sha256": "730fb3f8cddf63022ae65d443cf2bb8d2c212b923ec5cf60e6890ab2832fafe8",
+      "bytes": 15022,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_original_profile_report_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "be89ad019ad09716ab6b5846f580e1b7a203db5c512d589a109e470e85512538",
+      "staged_sha256": "be89ad019ad09716ab6b5846f580e1b7a203db5c512d589a109e470e85512538",
+      "bytes": 34878,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_original_profile_handoff_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f39d488b79e2d3d4542fce10386237b890be30ee6ed64eb0a4e222b3b3a3a84e",
+      "staged_sha256": "f39d488b79e2d3d4542fce10386237b890be30ee6ed64eb0a4e222b3b3a3a84e",
+      "bytes": 10236,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_original_profile_index_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "ced1777a030693c211de1260e2834b385ddf729fad850f117d0498264587bfd0",
+      "staged_sha256": "ced1777a030693c211de1260e2834b385ddf729fad850f117d0498264587bfd0",
+      "bytes": 13928,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_original_profile_binder_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1c16940190d88e8677fc2d1730be0b509845a3d98e1ac7de928a72d73601c126",
+      "staged_sha256": "1c16940190d88e8677fc2d1730be0b509845a3d98e1ac7de928a72d73601c126",
+      "bytes": 35262,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_codex_profile_api_v12.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "59632a2beac14205427cf56ce0d6771382dc2a467fbd1c214c88ec352900ca6d",
+      "staged_sha256": "59632a2beac14205427cf56ce0d6771382dc2a467fbd1c214c88ec352900ca6d",
+      "bytes": 36958,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/roi_inspection_static/product-codex-profile-v7.js",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "6e6b83e0b59b00ab56fd87a026b545381f4965b4977a0f45ca93d5eeebc4ba5d",
+      "staged_sha256": "6e6b83e0b59b00ab56fd87a026b545381f4965b4977a0f45ca93d5eeebc4ba5d",
+      "bytes": 15515,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/Surface_resident_contract_v1.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "5a1dd8f9e900e8c6aca236898a121236b97ea2036f9d78815b9591baf1c6168f",
+      "staged_sha256": "2c37c26a9c893f7f909bc6b1fd21356d35151409beb4bd556f4353ea1060f080",
+      "bytes": 4262,
+      "changes": {
+        "execution_identity": 1
+      }
+    },
+    {
+      "path": "source/mnc_harness/Surface_resident_engine_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "33ba43efcdcd21afc96e9238152dc2e52c80ad5461c0757ffd0d264ba61bddc0",
+      "staged_sha256": "33ba43efcdcd21afc96e9238152dc2e52c80ad5461c0757ffd0d264ba61bddc0",
+      "bytes": 8234,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Surface_resident_parent_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "f87fb5532ff187695d3917b5c3bf6251a81fe76f86244dac7b4a57adbc6ff1d5",
+      "staged_sha256": "f87fb5532ff187695d3917b5c3bf6251a81fe76f86244dac7b4a57adbc6ff1d5",
+      "bytes": 30703,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Surface_resident_parent_v5.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a46c4e96c2c3e87efefbabaefd8151925bd2ae95dae6ce7ec99c173b4874a002",
+      "staged_sha256": "a46c4e96c2c3e87efefbabaefd8151925bd2ae95dae6ce7ec99c173b4874a002",
+      "bytes": 31889,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Surface_resident_verifier_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3fbba3be38b632046275cc273583204c5e85daa738ec19323916989ac1a46907",
+      "staged_sha256": "3fbba3be38b632046275cc273583204c5e85daa738ec19323916989ac1a46907",
+      "bytes": 11117,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/dino7b_surface_location_api_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "e4b6b421bcefcaddd16631c655193d27b54d55b918e6f15ed85d60b643e8aeb9",
+      "staged_sha256": "e4b6b421bcefcaddd16631c655193d27b54d55b918e6f15ed85d60b643e8aeb9",
+      "bytes": 14167,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/dino7b_surface_location_contract_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "d1b213e737cbd782a8e8ef9b43f986700bba435e62a28e7cf77b55d96298b655",
+      "staged_sha256": "d1b213e737cbd782a8e8ef9b43f986700bba435e62a28e7cf77b55d96298b655",
+      "bytes": 4906,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/dino7b_surface_location_engine_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "082fa093f46ba102ef5a8b6bc94404bfa4256b29ffddd72e7ca3a97e45296642",
+      "staged_sha256": "082fa093f46ba102ef5a8b6bc94404bfa4256b29ffddd72e7ca3a97e45296642",
+      "bytes": 11457,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/dino_surface_geometry_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "25129b1d3b69a694c7838b62c572ddd7749094d0ea833e330ed37a0f7a7e9334",
+      "staged_sha256": "25129b1d3b69a694c7838b62c572ddd7749094d0ea833e330ed37a0f7a7e9334",
+      "bytes": 4717,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_multi_roi_api_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "2963415bc1eddb835b7eb998194d25faa255153ddaf253a2549d9698a86c93d6",
+      "staged_sha256": "2963415bc1eddb835b7eb998194d25faa255153ddaf253a2549d9698a86c93d6",
+      "bytes": 13184,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/thread_context25_type_engine_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "a76f5e62425e8986f15ef058bced2fc51cb958b1067931caa455833d2d0b3b39",
+      "staged_sha256": "a76f5e62425e8986f15ef058bced2fc51cb958b1067931caa455833d2d0b3b39",
+      "bytes": 13185,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/thread_context25_type_engine_v2.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "615563994bf26199872caea0b9ab8bd4a7ac5152ecb829f3f47404accf7aebbc",
+      "staged_sha256": "615563994bf26199872caea0b9ab8bd4a7ac5152ecb829f3f47404accf7aebbc",
+      "bytes": 2176,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/thread_context25_type_engine_v4.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "1d6ce4ab0b2623576ba53d624bc7cc535d014b7157919910d9e6a8c1df429e19",
+      "staged_sha256": "1d6ce4ab0b2623576ba53d624bc7cc535d014b7157919910d9e6a8c1df429e19",
+      "bytes": 2991,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/mnc_harness/thread_context25_type_query_verifier_v1.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "c4194ab25289673ab87d4df11e868efbebdabe77d43a3c9361044c630ad92bb4",
+      "staged_sha256": "4477e4d82e6b619e49697746fc7db5077a38ec6883d1b12799cb757040463ae1",
+      "bytes": 14136,
+      "changes": {
+        "execution_identity": 2
+      }
+    },
+    {
+      "path": "source-templates/mnc_harness/thread_context25_type_query_verifier_v3.py",
+      "role": "ARCHIVAL_TEMPLATE",
+      "upstream_sha256": "b5b9b464a399e65602dd7891b6c63929d118dc060f1ebee5b008a2e1d3fffb5c",
+      "staged_sha256": "d1102855fac997917f6ca8cfdd0e2c96afebea015388fdd1fc89f1de96974eda",
+      "bytes": 14022,
+      "changes": {
+        "execution_identity": 2
+      }
+    },
+    {
+      "path": "source/mnc_harness/thread_type_api_v3.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "b5f08dea67b6492b13bcfa67053ae2079660f6b32c209543cf10bd04e30a0554",
+      "staged_sha256": "b5f08dea67b6492b13bcfa67053ae2079660f6b32c209543cf10bd04e30a0554",
+      "bytes": 17015,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/thread_type_journal_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "73a43aacc6a967670ef01029221201ead7376bbbb49a6f9cad5e11aaf508308c",
+      "staged_sha256": "73a43aacc6a967670ef01029221201ead7376bbbb49a6f9cad5e11aaf508308c",
+      "bytes": 6783,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_profile_document_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "78f9522fbc5dc084a121ea8b419ff32389383ab8473c2fb6394b6612a61e54d6",
+      "staged_sha256": "78f9522fbc5dc084a121ea8b419ff32389383ab8473c2fb6394b6612a61e54d6",
+      "bytes": 8007,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/product_profile_read_phase_v1.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "2f82cb21d5a4e3db19c10b527158d77807ee216612f6a50ff9d1f671a4057858",
+      "staged_sha256": "2f82cb21d5a4e3db19c10b527158d77807ee216612f6a50ff9d1f671a4057858",
+      "bytes": 8369,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_delegate_v13.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "809c9333ec079ccad5236e29765608a0323014deeae00cd4477f74274800c423",
+      "staged_sha256": "809c9333ec079ccad5236e29765608a0323014deeae00cd4477f74274800c423",
+      "bytes": 2358,
+      "changes": {}
+    },
+    {
+      "path": "source/mnc_harness/Team_named_ROI_local_factory_v23.py",
+      "role": "ORIGINAL_SOURCE_AUDIT_ONLY",
+      "upstream_sha256": "3751a0e333c0c3f711049bd4a702d8dbe390abfc49eba3674f9f7e243be9c0fe",
+      "staged_sha256": "3751a0e333c0c3f711049bd4a702d8dbe390abfc49eba3674f9f7e243be9c0fe",
+      "bytes": 9156,
+      "changes": {}
+    },
+    {
+      "path": "samples/Public-connectivity-demo-AMF-800x680.png",
+      "role": "APPROVED_PUBLIC_FIXTURE_LICENSE_ATTRIBUTION",
+      "upstream_sha256": "98b7c4165b2f88c67611b762d1ba03f92a4ddf1bb818d98ca560641f86e39d0e",
+      "staged_sha256": "98b7c4165b2f88c67611b762d1ba03f92a4ddf1bb818d98ca560641f86e39d0e",
+      "bytes": 619071,
+      "changes": {}
+    },
+    {
+      "path": "samples/LICENSE-CC-BY-SA-4.0.txt",
+      "role": "APPROVED_PUBLIC_FIXTURE_LICENSE_ATTRIBUTION",
+      "upstream_sha256": "99fc664748ff8fa3aff26814f888f3ea564ea8b158f3d2d80c65e0558b47772e",
+      "staged_sha256": "99fc664748ff8fa3aff26814f888f3ea564ea8b158f3d2d80c65e0558b47772e",
+      "bytes": 20564,
+      "changes": {}
+    },
+    {
+      "path": "samples/SOURCE.md",
+      "role": "APPROVED_PUBLIC_FIXTURE_LICENSE_ATTRIBUTION",
+      "upstream_sha256": "7e6fb5f47023d6c91bc39f289df778d31f1995bbe0fee2a6958186bdb6fb249f",
+      "staged_sha256": "7e6fb5f47023d6c91bc39f289df778d31f1995bbe0fee2a6958186bdb6fb249f",
+      "bytes": 1292,
+      "changes": {}
+    },
+    {
+      "path": "source/ui-original/demo.html",
+      "role": "UNCHANGED_ORIGINAL_DEMO_HTML_AUDIT",
+      "upstream_sha256": "a3571503908b2eb36dc77a0c3df116f2fdbc0432617cfa19f83a8b05845bd29b",
+      "staged_sha256": "a3571503908b2eb36dc77a0c3df116f2fdbc0432617cfa19f83a8b05845bd29b",
+      "bytes": 9292,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/ui-host/serve_ui_v5.py",
+      "role": "HOST_SOURCE_TEMPLATE",
+      "upstream_sha256": "e4d25d3d45aca403f17a00267b1fbc531460486a41fa3a6966e6d10ba746d98b",
+      "staged_sha256": "4502f541229594c2583481fe0c95bc5269f43b12b9897c6f3675b686ad8c61a9",
+      "bytes": 20120,
+      "changes": {
+        "execution_identity": 1
+      }
+    },
+    {
+      "path": "source-templates/ui-host/run_owned_ui_v5.py",
+      "role": "HOST_SOURCE_TEMPLATE",
+      "upstream_sha256": "fb7a053d88c1787784f6d7cdee331c0a85dc7ac5045cef389c1b620165275924",
+      "staged_sha256": "3fdc861b6c63350fb9b1a7447dc2eeeb3b875fb9675885e6630279e10d358dcf",
+      "bytes": 3181,
+      "changes": {
+        "host_path": 1
+      }
+    },
+    {
+      "path": "source/ui-host/english_named_pdf.py",
+      "role": "ORIGINAL_UI_HOST_SOURCE_AUDIT",
+      "upstream_sha256": "b558a4b04549a6080df57e1df51b208b9626cec5661b45e093aec8b59ae0bb8b",
+      "staged_sha256": "b558a4b04549a6080df57e1df51b208b9626cec5661b45e093aec8b59ae0bb8b",
+      "bytes": 18376,
+      "changes": {}
+    },
+    {
+      "path": "source-templates/ui-host/english_host_identity.py",
+      "role": "HOST_SOURCE_TEMPLATE",
+      "upstream_sha256": "ac1a1329a29993ab0462a98bfa007a49f72210b79583e7cd2d28de3daf3eb5a2",
+      "staged_sha256": "80d94fb2c7f839cf5b45c06e06b79d519a07c91cf620de8cdf401a77f51b7cc9",
+      "bytes": 4418,
+      "changes": {
+        "execution_identity": 1,
+        "private_metadata_reference": 1
+      }
+    },
+    {
+      "path": "source/ui-host/english_report.py",
+      "role": "ORIGINAL_UI_HOST_SOURCE_AUDIT",
+      "upstream_sha256": "acf4112c7fa8f33df4a93172bb327a588a965405716426b57d6c033c843bd9c8",
+      "staged_sha256": "acf4112c7fa8f33df4a93172bb327a588a965405716426b57d6c033c843bd9c8",
+      "bytes": 9058,
+      "changes": {}
+    },
+    {
+      "path": "source/ui-host/english-download.js",
+      "role": "ORIGINAL_UI_HOST_SOURCE_AUDIT",
+      "upstream_sha256": "0116569acbff01bebeb5433908b137aaa6407e6468ee8463474af8f97ac274fe",
+      "staged_sha256": "0116569acbff01bebeb5433908b137aaa6407e6468ee8463474af8f97ac274fe",
+      "bytes": 2916,
+      "changes": {}
+    },
+    {
+      "path": "source/ui-host/report-i18n.js",
+      "role": "ORIGINAL_UI_HOST_SOURCE_AUDIT",
+      "upstream_sha256": "05711b7e7c8d938f3ac4221b65010fcae60ea54f816e5d0893dd4245c22f4ffd",
+      "staged_sha256": "05711b7e7c8d938f3ac4221b65010fcae60ea54f816e5d0893dd4245c22f4ffd",
+      "bytes": 2329,
+      "changes": {}
+    },
+    {
+      "path": "source/ui-host/roi-fine-hook-v1.js",
+      "role": "ORIGINAL_UI_HOST_SOURCE_AUDIT",
+      "upstream_sha256": "3dcbdeee6de0ffe592785f979276159d3a5ac6462b707cb0e44c04767b8fa2df",
+      "staged_sha256": "3dcbdeee6de0ffe592785f979276159d3a5ac6462b707cb0e44c04767b8fa2df",
+      "bytes": 2989,
+      "changes": {}
+    },
+    {
+      "path": "source/ui-host/DESIGN.md",
+      "role": "ORIGINAL_UI_HOST_SOURCE_AUDIT",
+      "upstream_sha256": "9db811a2866acdd451db5e9b3f52f26239b0a515a05cdc8c3404fed97d2a1da9",
+      "staged_sha256": "9db811a2866acdd451db5e9b3f52f26239b0a515a05cdc8c3404fed97d2a1da9",
+      "bytes": 3301,
+      "changes": {}
+    },
+    {
+      "path": "HARNESS-SOURCE-ROLES.md",
+      "role": "SOURCE_COMPATIBILITY_EXPLANATION",
+      "upstream_sha256": "186bf6c4640244f4e6f50dff43653efb074b9d64788408d4eedeaf38e8893ce5",
+      "staged_sha256": "186bf6c4640244f4e6f50dff43653efb074b9d64788408d4eedeaf38e8893ce5",
+      "bytes": 4670,
+      "changes": {}
+    },
+    {
+      "path": "SOURCE-SCAN-DECISIONS.md",
+      "role": "SOURCE_COMPATIBILITY_EXPLANATION",
+      "upstream_sha256": "c4c36de7f16a6d74d2631b92a790f4a8e8fb6d49e48118531c8ec5ccd7c2cdf7",
+      "staged_sha256": "c4c36de7f16a6d74d2631b92a790f4a8e8fb6d49e48118531c8ec5ccd7c2cdf7",
+      "bytes": 3312,
+      "changes": {}
+    },
+    {
+      "path": "Start.ps1",
+      "role": "V3_OFFLINE_DEMO_ENTRY_OR_LOCAL_GUIDE",
+      "upstream_sha256": "701fda4575c3718e062d306b51a2d8f5575cd3767f4d284d403bbe2165035651",
+      "staged_sha256": "701fda4575c3718e062d306b51a2d8f5575cd3767f4d284d403bbe2165035651",
+      "bytes": 4540,
+      "changes": {}
+    },
+    {
+      "path": "README.md",
+      "role": "V3_OFFLINE_DEMO_ENTRY_OR_LOCAL_GUIDE",
+      "upstream_sha256": "2e5be9e71108554fea00d2be9e2a3e45ff93e12ec3d29d1da81cc2baef650118",
+      "staged_sha256": "2e5be9e71108554fea00d2be9e2a3e45ff93e12ec3d29d1da81cc2baef650118",
+      "bytes": 786,
+      "changes": {}
+    },
+    {
+      "path": "README.ko.md",
+      "role": "V3_OFFLINE_DEMO_ENTRY_OR_LOCAL_GUIDE",
+      "upstream_sha256": "d2310d27f257f0bc6f4ef8be45b294de15d2a97bd531113c0e3d26886a9dd931",
+      "staged_sha256": "d2310d27f257f0bc6f4ef8be45b294de15d2a97bd531113c0e3d26886a9dd931",
+      "bytes": 5377,
+      "changes": {}
+    },
+    {
+      "path": "README.en.md",
+      "role": "V3_OFFLINE_DEMO_ENTRY_OR_LOCAL_GUIDE",
+      "upstream_sha256": "fde2f34fd67b18e260e826ad69c338d087ce4da622a91d29d2cdc190b44d8012",
+      "staged_sha256": "fde2f34fd67b18e260e826ad69c338d087ce4da622a91d29d2cdc190b44d8012",
+      "bytes": 4754,
+      "changes": {}
+    },
+    {
+      "path": "README.vi.md",
+      "role": "V3_OFFLINE_DEMO_ENTRY_OR_LOCAL_GUIDE",
+      "upstream_sha256": "7c15d032f0716d345f7319233fc26e0ddea98d0ce01aa51ba5406e94e30a4fd0",
+      "staged_sha256": "7c15d032f0716d345f7319233fc26e0ddea98d0ce01aa51ba5406e94e30a4fd0",
+      "bytes": 5076,
+      "changes": {}
+    },
+    {
+      "path": "Start.cmd",
+      "role": "DEFAULT_FILE_DEMO_ENTRY",
+      "upstream_sha256": "f87785a77c6408631d3665f4874f5387f72b71ee75c471903370a1048d2f2b17",
+      "staged_sha256": "f87785a77c6408631d3665f4874f5387f72b71ee75c471903370a1048d2f2b17",
+      "bytes": 91,
+      "changes": {}
+    },
+    {
+      "path": "Start-Live.ps1",
+      "role": "ORIGINAL008_ATTACH_SETTINGS_NAME_ADAPTATION",
+      "upstream_sha256": "9b6e05ab9ba3d6db5ffb1b0c7a299db9b1ba4ea468cbeacf641594d7a49f03f9",
+      "staged_sha256": "03d6914e5e56ecb0b6d645266a7bb849a2593421283401463389ef8f9096f124",
+      "bytes": 5191,
+      "changes": {
+        "only_default_settings_filename_changed": true
+      }
+    },
+    {
+      "path": "Start-Live.cmd",
+      "role": "ORIGINAL008_ATTACH_CMD_NAME_ADAPTATION",
+      "upstream_sha256": "f87785a77c6408631d3665f4874f5387f72b71ee75c471903370a1048d2f2b17",
+      "staged_sha256": "c223d74dad126e4a1c47f893645d8c05081bfd8d8918a642f149428d24ef3f2e",
+      "bytes": 96,
+      "changes": {}
+    },
+    {
+      "path": "settings-live008.json",
+      "role": "UNCHANGED_ORIGINAL008_PUBLIC_ATTACH_PINS",
+      "upstream_sha256": "e271853d131ea5861fcbd31ce12f7afa421f1d29f6099e575f06c9af8cc3d915",
+      "staged_sha256": "e271853d131ea5861fcbd31ce12f7afa421f1d29f6099e575f06c9af8cc3d915",
+      "bytes": 908,
+      "changes": {}
+    },
+    {
+      "path": "settings.json",
+      "role": "PACKAGE_DEMO_PINSET_INCLUDES_ADAPTED_HTML",
+      "upstream_sha256": "edf65c76e8db4f565db1c42f91c9007a8e5ef8729f3700d012894104ba411f58",
+      "staged_sha256": "edf65c76e8db4f565db1c42f91c9007a8e5ef8729f3700d012894104ba411f58",
+      "bytes": 2302,
+      "changes": {}
+    },
+    {
+      "path": "PACKAGE-SCOPE.json",
+      "role": "ACCURATE_DEFAULT_VS_LIVE_BOUNDARY",
+      "upstream_sha256": "ef2bb46669ba265469294adc90800e2463a3aa56d1b4e91a64f52a69d6dbf2ce",
+      "staged_sha256": "ef2bb46669ba265469294adc90800e2463a3aa56d1b4e91a64f52a69d6dbf2ce",
+      "bytes": 804,
+      "changes": {}
+    }
+  ],
+  "scope": {
+    "role": "LOCAL_DEMO009_DEFAULT_EXISTING008_LIVE_OPTION_NO_NEW_SERVER",
+    "default_entry": "Start.cmd -> local file DEMO009",
+    "optional_entry": "Start-Live.cmd -> existing008 warm attachment",
+    "package_file_check_is_not_browser_or_PDF_PASS": true,
+    "existing8912_active008_unchanged": true,
+    "original009_assets_unchanged": true,
+    "new_servers_or_ports": 0,
+    "new_model_loads": 0,
+    "Thread_saved_reports_reuse": "Main observed item1/R1 KO/VI GET200 and PDF structure read; existing result only",
+    "Thread_new_resident_inspection": "NOT_VERIFIED",
+    "Thread_CU_PDF_viewer": "NOT_VERIFIED",
+    "GUI_recording_download_viewer": "PENDING_MAIN_ACTUAL_ACCEPTANCE",
+    "ZIP_created_by_this_task": false,
+    "private_media_included": false,
+    "archived_host_templates_not_coldstart_installers": true
+  }
+}

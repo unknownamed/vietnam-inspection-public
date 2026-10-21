@@ -1,0 +1,35 @@
+/* Additive native-pixel controls; original image/overlay transforms remain unchanged. */
+@media screen {
+  .mnc-fine { padding:18px 20px; margin:18px 0; border:1px solid #e6e3de; border-radius:12px; background:#fff; color:#242321; }
+  .mnc-fine-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .mnc-fine-heading h3 { margin:0; font-size:15px; line-height:1.5; font-weight:650; }
+  .mnc-fine-unit { padding:3px 8px; border:1px solid #e7dfd9; border-radius:5px; font-size:11px; font-weight:600; color:#975234; white-space:nowrap; }
+  .mnc-fine .mnc-fine-modes { display:flex; gap:4px; padding:4px; background:#f5f4f1; border-radius:8px; margin-bottom:14px; }
+  .mnc-fine button { font:inherit; min-height:44px; min-width:44px; margin:0; border:1px solid #dedbd5; border-radius:7px; background:#fff; color:#3d3b37; cursor:pointer; line-height:1.4; transition:background .12s,border-color .12s,transform .12s; }
+  .mnc-fine .mnc-fine-mode { flex:1; padding:8px 14px; border-color:transparent; background:transparent; font-size:13px; }
+  .mnc-fine .mnc-fine-mode[aria-pressed="true"] { background:white; border-color:#e6e0d7; color:#ad441e; box-shadow:0 1px 2px #24232108; }
+  .mnc-fine button:not(:disabled):hover { background:#fff3eb; border-color:#e7a582; }
+  .mnc-fine button:not(:disabled):active { background:#ffe7d8; transform:translateY(1px); }
+  .mnc-fine button:disabled { opacity:.35; cursor:default; }
+  .mnc-fine button:focus-visible { outline:3px solid #edaa88; outline-offset:2px; }
+  .mnc-fine-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+  .mnc-fine-field { display:grid; grid-template-columns:44px minmax(25px,1fr) 44px; align-items:center; gap:4px; min-width:0; }
+  .mnc-fine-field-name { grid-column:1/-1; color:#767068; font-size:11px; font-weight:600; }
+  .mnc-fine-value { min-width:0; text-align:center; color:#3d3b37; font:600 12px/1.5 ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .mnc-fine .mnc-fine-step { padding:5px; font-size:19px; font-weight:400; }
+  .mnc-fine-movement { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,44px); justify-content:center; gap:5px; padding:6px 0 4px; }
+  .mnc-fine-movement button[data-direction="up"] { grid-column:2; grid-row:1; }
+  .mnc-fine-movement button[data-direction="left"] { grid-column:1; grid-row:2; }
+  .mnc-fine-movement button[data-direction="down"] { grid-column:2; grid-row:2; }
+  .mnc-fine-movement button[data-direction="right"] { grid-column:3; grid-row:2; }
+  .mnc-fine-edges { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .mnc-fine-edge { display:grid; grid-template-columns:minmax(0,1fr) 44px 44px; align-items:center; gap:5px; }
+  .mnc-fine-edge>span { min-width:0; overflow-wrap:anywhere; font-size:12px; color:#615c55; }
+  .mnc-fine-help,.mnc-fine-status { margin:12px 0 0; color:#797269; font-size:12px; line-height:1.65; overflow-wrap:anywhere; }
+  .mnc-fine-status { color:#9c4a26; min-height:20px; }
+  .mnc-fine [hidden] { display:none!important; }
+  @media(max-width:1050px) { .mnc-fine-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:550px) { .mnc-fine { padding:15px 12px; }.mnc-fine-edges { grid-template-columns:1fr; } }
+  @media(prefers-reduced-motion:reduce) { .mnc-fine button { transition:none; } }
+}
+@media print { .mnc-fine { display:none!important; } }
