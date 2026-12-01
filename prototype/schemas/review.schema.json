@@ -1,0 +1,10 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object",
+ "required":["inspection_id","review_id","reviewer_id","reviewed_at","final_type","review_state","image_sha256","run_fingerprint","changes","locale_sha256"],
+ "properties":{
+  "inspection_id":{"type":"string"},"review_id":{"type":"string"},"reviewer_id":{"type":"string"},"reviewed_at":{"type":"string","format":"date-time"},
+  "final_type":{"enum":["normal","scratch","dent","burr","spot","other","unknown"]},"review_state":{"enum":["draft","needs_review","reviewed","retake_requested"]},
+  "image_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"run_fingerprint":{"type":"string"},"locale_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+  "changes":{"type":"array","items":{"type":"object","required":["field","before","after","reason"],"properties":{"field":{"type":"string"},"before":{},"after":{},"reason":{"type":"string"}}}}
+ }
+}

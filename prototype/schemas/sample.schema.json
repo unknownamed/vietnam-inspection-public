@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema", "$id":"urn:inspection:sample:1.0.0", "type":"object", "additionalProperties":false,
+ "required":["schema_version","sample_id","source_dataset","source_url","license","image_path","mask_path","image_sha256","mask_sha256","original_width","original_height","official_split","split","is_anomaly","defect_type","label_provenance","group_id","group_provenance","product_family","view_id","process_id"],
+ "properties":{
+  "schema_version":{"const":"1.0.0"},"sample_id":{"type":"string","minLength":1},"source_dataset":{"type":"string"},"source_url":{"type":"string","format":"uri"},"license":{"type":"string"},
+  "image_path":{"type":"string"},"mask_path":{"type":["string","null"]},"image_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"mask_sha256":{"type":["string","null"],"pattern":"^[a-f0-9]{64}$"},
+  "original_width":{"type":"integer","minimum":1},"original_height":{"type":"integer","minimum":1},"official_split":{"enum":["train","test","unassigned"]},"split":{"enum":["reference","calibration","validation","test","quarantine"]},
+  "is_anomaly":{"type":["boolean","null"]},"defect_type":{"enum":["normal","scratch","dent","burr","spot","other","unknown"]},"label_provenance":{"enum":["provider_mask","provider_label","human_review","unknown"]},
+  "group_id":{"type":"string","minLength":1},"group_provenance":{"type":"string"},"product_family":{"type":"string"},"view_id":{"type":"string"},"process_id":{"type":["string","null"]}
+ }
+}

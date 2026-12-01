@@ -7,9 +7,9 @@
 
 [한국어 시연 영상](docs/demo/inspection-ko.mp4) · [Tiếng Việt](docs/demo/inspection-vi.mp4) · [English](docs/demo/inspection-en.mp4) · [시연에서 저장한 검사 보고서 PDF](docs/demo/report-ko.pdf)
 
-[![시연에서 저장한 금속 부품 사진과 세 곳의 검토 부위. 누르면 한국어 시연 영상으로 이동합니다.](docs/demo/inspection-regions.png)](docs/demo/inspection-ko.mp4)
+<a href="docs/demo/region-editor.png"><img src="docs/demo/region-editor.png" width="720" alt="공개 샘플 사진에서 검사 영역 세 곳을 표시하고 선택한 부위의 위치를 조정하는 화면"></a>
 
-*실제 시연 보고서의 사진. 번호를 따라가면 검수자가 어느 부위를 보고 의견을 남겼는지 찾을 수 있습니다.*
+시연의 **부위 검토** 단계입니다. 오른쪽 목록의 번호는 사진에 표시한 위치와 대응합니다. [저장한 보고서의 같은 부위 보기](docs/demo/inspection-regions.png)
 
 ## 현장에서 가져온 질문
 
@@ -37,13 +37,24 @@
 
 MSDD에서 추가 학습에 따른 평균 정밀도 차이는 **0.15%p**였고, GasLids의 F1은 표시 정밀도에서 같았습니다. 비교에는 두 공개 데이터셋의 고유 사진 5,779장을 사용했습니다. 이 결과의 적용 범위는 공개 데이터의 분류 과제이며, 공장 사진의 불량 위치 검출 성능은 별도 검증이 필요합니다.
 
+## 구현과 검증
+
+| 구성 | 확인할 수 있는 내용 |
+| --- | --- |
+| [초기 검사 앱](prototype/app.py) · [전처리와 점수 계산](prototype/core.py) | 사진의 비율을 유지해 입력 크기를 맞추고, 검사 점수 지도를 원래 사진 좌표로 되돌립니다. |
+| [검사 영역 계산](geometry/mnc_harness/dino_surface_geometry_v1.py) | 겹치는 타일에서 검출된 부분을 원본 좌표로 합치고 연결된 영역을 찾습니다. |
+| [검수 절차 도식](docs/demo/inspection-flow.svg) | 품목 선택, 사진 등록, 검수, 보고서 저장 순서를 한국어·베트남어로 볼 수 있습니다. |
+| 저장된 보고서 | 같은 시연 결과를 [한국어](docs/demo/report-ko.pdf), [영어](docs/demo/report-en.pdf), [베트남어](docs/demo/report-vi.pdf) PDF로 비교할 수 있습니다. |
+
+[테스트 실행 방법과 공개 범위](docs/implementation.md)
+
 ## 대회와 팀
 
 과학기술정보통신부와 정보통신기획평가원이 주최하고 국립창원대학교 SW중심대학사업단이 주관한 프로그램입니다. 국립창원대와 FPT대 학생 24명이 6개 연합팀을 꾸려 하노이에서 나흘간 제조 현장 과제를 개발했습니다. 우리 팀은 부품 외관 검사와 다국어 보고서 시연을 발표해 <strong>FPT코리아상(최우수상·3등)</strong>을 받았습니다.
 
 [국립창원대 현장 기사](https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1436335) · [국립창원대 시상식 기사](https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1437157)
 
-| [<img src="https://github.com/unknownamed.png?size=96" width="64" alt=""><br>황대겸](https://github.com/unknownamed) | [<img src="https://github.com/jaylee1017.png?size=96" width="64" alt=""><br>jaylee1017](https://github.com/jaylee1017) | [<img src="https://github.com/xhieupeo.png?size=96" width="64" alt=""><br>Tô Xuân Hiếu](https://github.com/xhieupeo) | [<img src="https://github.com/jac6767.png?size=96" width="64" alt=""><br>nqcuong](https://github.com/jac6767) |
+| [<img src="https://github.com/unknownamed.png?size=192" width="64" alt=""><br>황대겸](https://github.com/unknownamed) | [<img src="https://github.com/jaylee1017.png?size=192" width="64" alt=""><br>jaylee1017](https://github.com/jaylee1017) | [<img src="https://github.com/xhieupeo.png?size=192" width="64" alt=""><br>Tô Xuân Hiếu](https://github.com/xhieupeo) | [<img src="https://github.com/jac6767.png?size=192" width="64" alt=""><br>nqcuong](https://github.com/jac6767) |
 | :---: | :---: | :---: | :---: |
 
 [시연 사진 출처와 가공 내역](docs/demo/sample-source.md) · [샘플 이미지 이용 조건](docs/demo/sample-license.txt)

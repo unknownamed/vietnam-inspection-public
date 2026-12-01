@@ -1,0 +1,21 @@
+TRANSLATOR
+Input: canonical concept codes, inspection task, glossary and language.
+Return JSON key -> text. Use only essential inspection wording. Keep uncertainty and recovery instructions.
+Never translate immutable identifiers, part numbers, lot numbers, source quotes or model status codes.
+
+LANGUAGE REVIEWER ko en vi
+Review target language naturalness, concise grammar and missing meaning against semantic concept rules.
+For each problem return key, blocker/minor, current text, corrected text, reason.
+A back translation is supporting evidence; it is not proof of correctness.
+Do not make final approval claims about an unverified foreign factory term.
+
+DOMAIN REVIEWER
+Check inspector task order, defect taxonomy, suspected/confirmed and pass/no-detection distinctions.
+Check that save report does not imply shipment release or customer transmission.
+Vietnamese factory domain approval requires a competent local human review record.
+
+RELEASE REVIEWER
+Run locale_harness.py. Compare exact content hash against independent approvals for all three languages.
+Block release for missing meaning, changed severity, reversed action, altered placeholders or stale approval.
+Store role identity, prompt/model/version if AI, review time, input hash, findings and final disposition.
+Passing structure is not semantic approval. Keep DRAFT for unresolved factory terminology.

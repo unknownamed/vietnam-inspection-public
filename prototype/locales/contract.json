@@ -1,0 +1,18 @@
+{
+  "version":"1.0.0",
+  "language_codes":["ko","en","vi"],
+  "max_label_characters":40,
+  "max_message_characters":90,
+  "message_keys":["review_warning","save_error","empty_results","saved_id"],
+  "semantic_rules": {
+    "suspected":"Requires inspection; never claim final defect classification",
+    "no_anomaly_detected":"Model did not detect anomaly; must not mean guaranteed conformity",
+    "normal":"Inspector selected normal or verified reference, not inferred physical pass/fail",
+    "cause_candidate":"Hypothesis supported by applicable source, not confirmed root cause",
+    "not_determined":"Unknown cause remains explicit",
+    "confirm":"Human confirmation recorded, not automatic release approval",
+    "save_report":"Persists report; does not send it to customers or release a lot"
+  },
+  "critical_keys":["normal","suspected","no_anomaly_detected","cause_candidate","review_warning","confirm","save_report"],
+  "policy":"Inspection text only. Remove greetings, sales language, long explanations, model configuration and decorative sentences. Keep essential uncertainty and error recovery. Translation content remains draft until language and domain reviews for its exact hash are approved."
+}
