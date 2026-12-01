@@ -34,6 +34,6 @@ python -m unittest discover -s tests
 
 하네스의 내부 장비 식별자·접속 경로가 포함된 개발 기록과 운영 구성, 모델 파일이 든 설치 ZIP은 비공개 원본에 보관합니다. 아래 발표 자료는 공개 샘플을 사용한 대회 시연입니다.
 
-[제출 코드·발표 녹화 원본 다운로드](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009) · [검수 절차 도식](demo/inspection-flow.svg) · [사진 이용 조건](demo/sample-source.md)
+[제출 코드·발표 녹화 원본 다운로드](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009) · [하네스 연결 도구](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/mnc-local-integrated-candidate24-ui58-guide26) · [검수 화면 녹화](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/mnc-local-submission-v1) · [검수 절차 도식](demo/inspection-flow.svg) · [사진 이용 조건](demo/sample-source.md)
 
 원본 폴더의 문서와 링크는 제출 당시 버전입니다. 현재 사용할 수 있는 시연과 보고서는 [프로젝트 첫 화면](../README.md)에서 선택하세요.
