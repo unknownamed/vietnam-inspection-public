@@ -2,16 +2,16 @@
 
 ## Direct downloads
 
-- **[Download submission ZIP · 2.64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
-- **[Download presentation ZIP · 1.25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+- **[Download submission ZIP · 2.64 MB](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-submission-final009.zip)**
+- **[Download presentation ZIP · 1.25 GB](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-presentation-final009.zip)**
 
 ### Download original report PDFs
 
-**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+**[한국어 PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-vi.pdf)**
 
 These are the unchanged, previously verified two-page R1 PDFs corresponding to the final demo recordings. Prepared DEMO examples are distinguished from real model inspections. [Report details](REPORTS.md)
 
-Sign in with a GitHub account authorized for this private repository. These links download the original frozen ZIPs.
+Download the original ZIP files from the public release.
 
 [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Language selector](README.md)
 
@@ -23,7 +23,7 @@ Independent **DEMO009** connects public-photo selection, ROI editing/confirmatio
 
 ## Download and start
 
-The [final009 Release](https://github.com/unknownamed/mnc-inspection-showcase/releases/tag/final009) provides `mnc-submission-final009.zip` (2,635,724 bytes) and `mnc-presentation-final009.zip` (1,252,955,012 bytes). Only the release asset names are English; the frozen ZIP bytes are unchanged. Check the Release asset list for publication status.
+The [final009 Release](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009) provides `mnc-submission-final009.zip` (2,635,724 bytes) and `mnc-presentation-final009.zip` (1,252,955,012 bytes). Only the release asset names are English; the frozen ZIP bytes are unchanged. Check the Release asset list for publication status.
 
 1. Extract the submission ZIP into a new folder.
 2. On Windows run `Start.cmd`, or use `./Start.ps1 -CheckOnly` in PowerShell to check the 14 DEMO asset pins and relative dependencies. Default start opens local `demo/demo.html`.

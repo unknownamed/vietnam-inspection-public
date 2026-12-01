@@ -59,9 +59,9 @@ Harness quản lý lỗi đầu vào, thay đổi ROI, lỗi xác minh nội dun
 
 [실제 하네스 파일·역할](docs/guide/architecture.ko.md#harness-internals) · [Tệp và vai trò thực tế](docs/guide/architecture.vi.md#harness-internals) · 설치 ZIP 배치는 상세 문서 부록 / Bố trí ZIP ở phụ lục tài liệu chi tiết.
 
-**[로컬 제출 릴리즈 다운로드](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** · 실행 ZIP 한 개, 한국어·베트남어 안내, 원본 영상·GIF를 제공합니다. 설치 런처와 학습 자산을 포함하며 큰 기본 모델은 고정 모델명·버전으로 준비합니다.
+[한국어·베트남어 검수 시연 영상과 GIF](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/mnc-local-submission-v1) · 아래 설치 설명은 대회 당시 내부 설치 패키지를 기준으로 작성했습니다.
 
-**[Tải bản phát hành cục bộ để nộp](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)** · Một ZIP chạy, hướng dẫn Hàn–Việt và video/GIF gốc. Kèm trình cài/chạy và tài sản đã huấn luyện; chuẩn bị mô hình nền lớn theo tên/phiên bản cố định.
+[Video và GIF kiểm tra bằng tiếng Hàn và tiếng Việt](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/mnc-local-submission-v1) · Hướng dẫn cài đặt bên dưới mô tả gói nội bộ dùng khi bàn giao dự án.
 
 새 폴더 설치는 완료했습니다. 새 모델 기동은 서버 자원 보호 조건으로 중단됐으며, 사용자 요청에 따라 추가 테스트 없이 게시합니다. 최초 서버·모델·로그인 설정이 필요합니다. **[설치 범위와 알려진 제한](docs/guide/installation-status.md)**.
 

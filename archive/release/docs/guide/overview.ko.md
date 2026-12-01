@@ -8,7 +8,7 @@ M&C 부품 사진에서 작업자가 검사할 부위를 정하고, 기존 검�
 
 ## 다운로드와 실행
 
-**[제출 릴리즈](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1)에서 ZIP 한 개를 다운로드합니다.** 실행 소스·프론트, 고정 의존성 설치, 학습 head·팀원 모델 자산, 설정 예시, 허가된 공개 샘플과 한국어·베트남어 안내를 포함합니다.
+[한국어·베트남어 검수 시연 영상과 GIF](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/mnc-local-submission-v1) · 아래 설치 설명은 대회 당시 내부 설치 패키지를 기준으로 작성했습니다.
 
 큰 기본 모델은 `facebook/dinov3-vit7b16-pretrain-lvd1689m`, revision `b80367753773648a6793235ab9c65cdbb029506f`를 받아 쓰거나 같은 버전의 준비된 서버 캐시를 사용합니다. 약 25 GiB 본체와 계정·비밀번호·토큰은 동봉하지 않습니다.
 

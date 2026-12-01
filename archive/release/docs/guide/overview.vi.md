@@ -8,7 +8,7 @@
 
 ## Tải xuống và chạy
 
-**Tải một ZIP từ [bản phát hành để nộp](https://github.com/unknownamed/mnc-inspection-release/releases/tag/mnc-local-submission-v1).** Kèm mã chạy/giao diện, cài phụ thuộc cố định, head đã huấn luyện và tài sản mô hình của nhóm, cấu hình mẫu, ảnh công khai được phép và hướng dẫn Hàn–Việt.
+[Video và GIF kiểm tra bằng tiếng Hàn và tiếng Việt](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/mnc-local-submission-v1) · Hướng dẫn cài đặt bên dưới mô tả gói nội bộ dùng khi bàn giao dự án.
 
 Mô hình nền lớn dùng `facebook/dinov3-vit7b16-pretrain-lvd1689m`, revision `b80367753773648a6793235ab9c65cdbb029506f`; tải về hoặc dùng cache máy chủ đã chuẩn bị cùng phiên bản. Không kèm phần nền khoảng 25 GiB, tài khoản, mật khẩu hoặc token.
 

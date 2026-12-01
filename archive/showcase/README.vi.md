@@ -2,16 +2,16 @@
 
 ## Tải xuống trực tiếp
 
-- **[Tải ZIP nộp · 2,64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
-- **[Tải ZIP trình bày · 1,25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+- **[Tải ZIP nộp · 2,64 MB](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-submission-final009.zip)**
+- **[Tải ZIP trình bày · 1,25 GB](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-presentation-final009.zip)**
 
 ### Tải PDF báo cáo gốc
 
-**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+**[한국어 PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-vi.pdf)**
 
 Các PDF R1 hai trang này giữ nguyên byte đã kiểm tra, tương ứng bản ghi DEMO cuối. Phân biệt ví dụ DEMO đã chuẩn bị với kiểm tra mô hình thực. [Chi tiết báo cáo](REPORTS.md)
 
-Đăng nhập tài khoản GitHub có quyền truy cập kho riêng tư. Các liên kết tải nguyên bản ZIP cố định.
+Có thể tải các tệp ZIP gốc từ bản phát hành công khai.
 
 [한국어](README.ko.md) · [English](README.en.md) · [Chọn ngôn ngữ](README.md)
 
@@ -23,7 +23,7 @@ Các PDF R1 hai trang này giữ nguyên byte đã kiểm tra, tương ứng b�
 
 ## Tải và bắt đầu
 
-[Release final009](https://github.com/unknownamed/mnc-inspection-showcase/releases/tag/final009) cung cấp `mnc-submission-final009.zip` (2.635.724 byte) và `mnc-presentation-final009.zip` (1.252.955.012 byte). Chỉ tên tài sản phát hành đổi sang tiếng Anh; byte ZIP cố định giữ nguyên. Kiểm tra danh sách tài sản Release để biết trạng thái đăng.
+[Release final009](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009) cung cấp `mnc-submission-final009.zip` (2.635.724 byte) và `mnc-presentation-final009.zip` (1.252.955.012 byte). Chỉ tên tài sản phát hành đổi sang tiếng Anh; byte ZIP cố định giữ nguyên. Kiểm tra danh sách tài sản Release để biết trạng thái đăng.
 
 1. Giải nén ZIP nộp vào thư mục mới.
 2. Trên Windows chạy `Start.cmd`, hoặc dùng `./Start.ps1 -CheckOnly` trong PowerShell để kiểm tra mã băm 14 tài sản DEMO và phụ thuộc tương đối. Khởi động mặc định mở tệp cục bộ `demo/demo.html`.

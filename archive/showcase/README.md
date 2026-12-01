@@ -2,16 +2,16 @@
 
 ## 바로 다운로드 · Download · Tải xuống
 
-- **[제출용 ZIP · Submission ZIP · ZIP nộp (2.64 MB)](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
-- **[발표자료 ZIP · Presentation ZIP · ZIP trình bày (1.25 GB)](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+- **[제출용 ZIP · Submission ZIP · ZIP nộp (2.64 MB)](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-submission-final009.zip)**
+- **[발표자료 ZIP · Presentation ZIP · ZIP trình bày (1.25 GB)](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-presentation-final009.zip)**
 
 ### 보고서 원본 · Original reports · Báo cáo gốc
 
-**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+**[한국어 PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-vi.pdf)**
 
 최종 시연 R1 원본 · Original final-demo R1 PDFs · PDF R1 gốc của DEMO cuối. 각 2페이지 / 2 pages each / mỗi tệp 2 trang. [설명 · Details · Chi tiết](REPORTS.md)
 
-비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인하세요. / Sign in with an authorized GitHub account. / Đăng nhập tài khoản GitHub có quyền truy cập.
+
 
 ![M&C inspection demo](media/overview.gif)
 
@@ -23,7 +23,7 @@ Public photo → ROI editing/confirmation → example results → editable repor
 
 Ảnh công khai → sửa/xác nhận ROI → kết quả ví dụ → báo cáo/PDF có thể sửa. GIF tổng quan xem trước toàn bản ghi tiếng Anh ở độ phân giải thấp 5 fps, giữ toàn thời gian. DEMO009 độc lập, không khẳng định suy luận mô hình mới hay chứng nhận nhà máy.
 
-[KO MP4](media/ko/demo.mp4) · [VI MP4](media/vi/demo.mp4) · [EN MP4](media/en/demo.mp4) · [Release final009](https://github.com/unknownamed/mnc-inspection-showcase/releases/tag/final009)
+[KO MP4](media/ko/demo.mp4) · [VI MP4](media/vi/demo.mp4) · [EN MP4](media/en/demo.mp4) · [Release final009](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009)
 
 | 자료 / Material / Tài liệu | 내용 / Contents / Nội dung |
 |---|---|

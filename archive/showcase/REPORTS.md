@@ -8,9 +8,9 @@ Tiếng Việt: Các PDF R1 tiếng Hàn, Anh và Việt gốc đã lưu, xuất
 
 | Language / 언어 / Ngôn ngữ | Original PDF download | Revision | Pages | Bytes |
 |---|---|---|---:|---:|
-| ko | [MNC-demo-R1-ko.pdf](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf) | R1 | 2 | 305,945 |
-| en | [MNC-demo-R1-en.pdf](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf) | R1 | 2 | 369,272 |
-| vi | [MNC-demo-R1-vi.pdf](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf) | R1 | 2 | 359,659 |
+| ko | [MNC-demo-R1-ko.pdf](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-ko.pdf) | R1 | 2 | 305,945 |
+| en | [MNC-demo-R1-en.pdf](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-en.pdf) | R1 | 2 | 369,272 |
+| vi | [MNC-demo-R1-vi.pdf](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-vi.pdf) | R1 | 2 | 359,659 |
 
 ## SHA-256
 
@@ -21,5 +21,3 @@ d913e2663f7c77d9372a57a70f741ec1037168be4b09614060d2df351e4501fc  MNC-demo-R1-en
 ```
 
 원래 제출·발표 ZIP은 변경하지 않았습니다. / Original submission and presentation ZIPs are unchanged. / Giữ nguyên ZIP nộp và ZIP trình bày gốc.
-
-비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인해야 다운로드할 수 있습니다. / Sign in with an authorized GitHub account. / Đăng nhập tài khoản GitHub có quyền truy cập.

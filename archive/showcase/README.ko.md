@@ -2,16 +2,16 @@
 
 ## 바로 다운로드
 
-- **[제출용 ZIP 다운로드 · 2.64 MB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-submission-final009.zip)**
-- **[발표자료 ZIP 다운로드 · 1.25 GB](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/mnc-presentation-final009.zip)**
+- **[제출용 ZIP 다운로드 · 2.64 MB](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-submission-final009.zip)**
+- **[발표자료 ZIP 다운로드 · 1.25 GB](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/mnc-presentation-final009.zip)**
 
 ### 보고서 PDF 원본 바로 다운로드
 
-**[한국어 PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/mnc-inspection-showcase/releases/download/final009/MNC-demo-R1-vi.pdf)**
+**[한국어 PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-ko.pdf)** · **[English PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-en.pdf)** · **[Tiếng Việt PDF](https://github.com/unknownamed/vietnam-inspection-public/releases/download/final009/MNC-demo-R1-vi.pdf)**
 
 최종 시연 촬영에 대응하는 R1 저장본이며 각 2페이지입니다. 이미 검수한 원본을 그대로 제공합니다. 시연 예시와 실제 모델 검사를 구분합니다. [보고서 설명](REPORTS.md)
 
-비공개 저장소 접근 권한이 있는 GitHub 계정으로 로그인한 상태에서 누르세요. 원본 ZIP 그대로 다운로드합니다.
+
 
 [English](README.en.md) · [Tiếng Việt](README.vi.md) · [언어 선택](README.md)
 
@@ -23,7 +23,7 @@
 
 ## 다운로드와 시작
 
-[final009 Release](https://github.com/unknownamed/mnc-inspection-showcase/releases/tag/final009)에서 `mnc-submission-final009.zip`(2,635,724바이트)과 `mnc-presentation-final009.zip`(1,252,955,012바이트)을 받습니다. 원 제출/발표 ZIP의 이름만 영어로 제공하며 내부 바이트는 고정본 그대로입니다. 실제 자산 게시 상태는 Release 목록을 확인하세요.
+[final009 Release](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009)에서 `mnc-submission-final009.zip`(2,635,724바이트)과 `mnc-presentation-final009.zip`(1,252,955,012바이트)을 받습니다. 원 제출/발표 ZIP의 이름만 영어로 제공하며 내부 바이트는 고정본 그대로입니다. 실제 자산 게시 상태는 Release 목록을 확인하세요.
 
 1. 제출 ZIP을 새 폴더에 압축 해제합니다.
 2. Windows에서 `Start.cmd`를 실행하거나 PowerShell에서 `./Start.ps1 -CheckOnly`로 14 DEMO 자산의 파일 핀·상대 의존성을 검사합니다. 기본 시작은 `demo/demo.html`의 로컬 파일 열기입니다.

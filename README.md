@@ -11,7 +11,7 @@
 
 시연의 **부위 검토** 단계입니다. 오른쪽 목록의 번호는 사진에 표시한 위치와 대응합니다. [저장한 보고서의 같은 부위 보기](docs/demo/inspection-regions.png)
 
-[이전 개발 기록](docs/history/README.md) · [날짜별 변경 내역](docs/history/commits.md)
+[공개 데이터 실험 결과](#무엇을-실험했나요) · [이전 개발 기록](docs/history/README.md) · [발표 자료 다운로드](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009)
 
 ## 현장에서 가져온 질문
 
