@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-10-16",
+  "runtime_version": "torch 2.9.1+cu128",
+  "sources": [
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/amp.html",
+      "publisher": "PyTorch",
+      "version": "2.9",
+      "relevant_sections": ["Autocasting", "Gradient Scaling"],
+      "summary": "Autocast can be disabled for a subregion with explicit FP32 input conversion. FP16 forward operations also use FP16 backward arithmetic. GradScaler may reduce its scale when gradients overflow; a scale above one is not guaranteed."
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/notes/amp_examples.html",
+      "publisher": "PyTorch",
+      "version": "2.9",
+      "relevant_sections": ["Gradient clipping", "Gradient accumulation"],
+      "summary": "Unscale once after the full effective batch, before clipping. Keep the scale constant during accumulation. Inf/NaN detection, skipped updates and scale changes belong at effective-batch boundaries."
+    }
+  ],
+  "application": "References for diagnosing the actual D-FINE gradient failure; they do not establish its cause or authorize silent gradient sanitization.",
+  "actual_worker_change": "6f86ba1a43ef5f06f7558c8a1b4002b1297fc54eaf24ca1e1ab1caae285a1045 restores explicit FP32 loss calculation while preserving the existing initial scale and strict failure policy.",
+  "future_backoff_requires_new_version_and_actual_failure_evidence": true,
+  "performance_evidence": false
+}

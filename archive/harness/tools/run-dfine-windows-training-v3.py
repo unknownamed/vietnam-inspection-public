@@ -1,0 +1,374 @@
+"""Same-run Windows A5 owner. Default closed; no fresh COCO or arbitrary CLI.
+
+First --execute proves one resumed update. --continue-until-complete requires
+that actual capability in this same append-only local ledger. LAB history is
+read-only. Every CUDA stage ends and is externally cleaned before CPU audit.
+"""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+from uuid import uuid4
+
+PROJECT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(PROJECT))
+from mnc_harness import dfine_windows_training_contract_v3 as c
+
+REGISTRATION=PROJECT/'configs/dfine-windows-training-v3.json'
+REGISTRATION_SHA=None
+ROOT=PROJECT/'runtime/dfine-windows-training-v2'
+QA=PROJECT/'qa-output/dfine-windows-training-v3'
+
+
+def write(path,value,*,control=None,check_fresh=None):
+    if control is not None:
+        return control['module'].publish_control(path,value,cwd=control['cwd'],job_id=control['job_id'],
+            qa_directory=QA,check_fresh=check_fresh)
+    raw=c.canonical(value);temporary=path.with_name(path.name+'.'+uuid4().hex+'.tmp')
+    with temporary.open('xb') as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def publication_evidence(state):
+    return {'publisher_sha256':c.FIXED_CONTROL_SOURCES['control_publisher'],
+        'budget_seconds':.5,'completed_calls':state['completed'],'failed_calls':state['failed'],
+        'total_retries':state['retries'],'maximum_publication_seconds':state['maximum'],
+        'retry_winerrors':dict(state['codes']),'last_by_kind':dict(state['last']),
+        'sample_values_regenerated':False,'immutable_payload_or_source_modified':False}
+
+def parent_error_diagnostic(error):
+    frames=[];tb=error.__traceback__
+    allowed={Path(__file__).name,'dfine_windows_parent_guard.py','dfine_windows_control_publish.py','pathlib.py'}
+    while tb:
+        code=tb.tb_frame.f_code;source=Path(code.co_filename).name;function=code.co_name
+        if source in allowed and re.fullmatch(r'[A-Za-z_<>][A-Za-z0-9_<>.]{0,79}',function):
+            frames.append({'source':source,'function':function,'line':tb.tb_lineno})
+        tb=tb.tb_next
+    number=lambda k:getattr(error,k,None) if type(getattr(error,k,None)) is int and 0<=getattr(error,k)<=65535 else None
+    return {'errno':number('errno'),'winerror':number('winerror'),'frames':frames[-12:],
+        'publication':getattr(error,'publication',None),'raw_message_saved':False}
+
+def prepare():
+    c.require(c.sha(REGISTRATION_SHA),'reviewed_sources_fit_transfer_migration_unregistered')
+    mc=c.load(PROJECT/c.MIGRATION['contract'][0],c.MIGRATION['contract'][1],'_windows_train_frozen_metadata')
+    raw=mc.bounded_raw(REGISTRATION,REGISTRATION_SHA,65536);registration=c.registration(mc.parse(raw));context=c.prerequisites(registration)
+    context.update(registration=registration,mc=mc)
+    runtime=c.load(PROJECT/'mnc_harness/dfine_windows_runtime.py',c.RUNTIME_SOURCE_SHA,'_windows_train_native_runtime')
+    base_python=runtime.verify_base_python()
+    support=c.load(PROJECT/'tools/run-patchcore-local-feature-smoke-v3.py',
+        '1006f8afe78b9c8f6cd25a629572f5933281beac8c2d4feedd4667eebc0d272b','_windows_train_common_owner')
+    io=c.load(PROJECT/registration['sources']['io']['path'],registration['sources']['io']['sha256'],'_windows_train_registered_io')
+    fit=context['fit_report'];fit_root=Path(fit['cwd']);train_raw=mc.bounded_raw(fit_root/'train-manifest.json',limit=2*1024**2)
+    settings_raw=mc.bounded_raw(fit_root/'settings.json',mc.SETTINGS_SHA,65536)
+    geometry=c.load(PROJECT/'mnc_harness/dfine_training.py',c.GEOMETRY_SHA,'_windows_train_fixed_geometry')
+    train=geometry.validate_original_training_manifest(mc.parse(train_raw));geometry.TrainSettings(**mc.parse(settings_raw))
+    c.require(train['member_fingerprint']==context['binding']['train_member_fingerprint'],'original_train_members_changed')
+    fit_record=fit['fit-probe_fit-probe-receipt.json'];fit_raw=c.canonical(fit_record['value'])
+    c.require(c.digest(fit_raw)==fit_record['sha256'],'actual_fit_receipt_raw_changed')
+    parent_guard=c.load(PROJECT/c.SOURCES['parent_guard'],c.FIXED_CONTROL_SOURCES['parent_guard'],'_windows_train_parent_guard')
+    control_publisher=c.load(PROJECT/c.SOURCES['control_publisher'],c.FIXED_CONTROL_SOURCES['control_publisher'],'_windows_train_control_publisher')
+    context.update(runtime=runtime,support=support,io=io,parent_guard=parent_guard,control_publisher=control_publisher,
+        train_raw=train_raw,settings_raw=settings_raw,fit_receipt_raw=fit_raw,
+        assets_code_pins=fit['manifest.json']['value']['source_pins'])
+    worker=c.load(PROJECT/c.SOURCES['worker'],registration['sources']['worker']['sha256'],'_windows_train_bootstrap_metadata')
+    context['assets_code_preflight']=worker.verified_assets_code(mc,PROJECT/'runtime/dfine-windows-assets-v1',context['assets_code_pins'])
+    context['bootstrap_recovery']=recovery_evidence(context)
+    return context
+
+
+def unchanged(context):
+    mc=context['mc'];mc.bounded_raw(REGISTRATION,REGISTRATION_SHA,65536)
+    for p in context['registration']['sources'].values():mc.bounded_raw(PROJECT/p['path'],p['sha256'],512*1024)
+    pin=context['registration']['migration_activation'];mc.bounded_raw(PROJECT/pin['path'],pin['sha256'],512*1024)
+    c.require(context['migration_activation'].activation_provenance(context['migration'])==context['migration_context']['activation_provenance'],
+        'migration_activation_changed')
+    migration=context['migration'];migration.source_pins_unchanged(context['migration_context'])
+    c.require(recovery_evidence(context)==context['bootstrap_recovery'],'original_bootstrap_failure_changed')
+
+
+def read_report(pin,context):
+    raw=context['mc'].bounded_raw(pin['path'],pin['sha256']);return context['mc'].parse(raw)
+
+
+def recovery_evidence(context):
+    """Immutable failed-attempt proof; it changes neither report nor ledger."""
+    mc=context['mc'];record=c.BOOTSTRAP_RECOVERY
+    values={key:mc.parse(mc.bounded_raw(PROJECT/pin['path'],pin['sha256'])) for key,pin in record.items()
+        if key in ('original_ledger','original_attempt','original_gpu_stage','original_child_failure')}
+    old,attempt,stage,leaf=(values[k] for k in ('original_ledger','original_attempt','original_gpu_stage','original_child_failure'))
+    c.require(old.get('state')=='blocked' and old.get('active_job_id') is None and old.get('active_stage_job_id') is None
+        and old.get('active_stage_role') is None and old.get('capability_report') is None and len(old.get('attempts',[]))==1,
+        'exact_previous_bootstrap_hold_required')
+    c.require(old['anchor']=={'training_run_id':c.RUN,'original_identity_sha256':c.IDENTITY,
+        'original_lab_history':context['original_history'],'migration_report':context['registration']['migration_report'],
+        'source_registration_sha256':record['original_registration_sha256'],'runtime_manifest_sha256':c.RUNTIME_SHA},
+        'original_history_anchor_changed')
+    expected_pin={'path':str(PROJECT/record['original_attempt']['path']),'sha256':record['original_attempt']['sha256']}
+    c.require(old['attempts']==[{'report':expected_pin,'state':'not_qualified','elapsed_wall_seconds':record['original_elapsed_wall_seconds']}]
+        and attempt.get('elapsed_wall_seconds')==record['original_elapsed_wall_seconds'] and attempt.get('state')=='not_qualified'
+        and attempt.get('training_run_id')==c.RUN and attempt.get('initial_resume')==context['initial_resume']
+        and attempt.get('source_registration_sha256')==record['original_registration_sha256']
+        and attempt.get('error_code')=='dfine_windows_train_gpu_failure_holds_before_audit'
+        and attempt.get('qualification') is None and attempt.get('audit_stage') is None,'original_failed_cost_or_progress_changed')
+    c.require(attempt.get('gpu_report')=={'path':str(PROJECT/record['original_gpu_stage']['path']),'sha256':record['original_gpu_stage']['sha256']}
+        and attempt.get('gpu_stage')==stage and stage.get('source_registration_sha256')==record['original_registration_sha256'],
+        'original_gpu_stage_changed')
+    c.native(stage,gpu=True)
+    c.require(stage.get('exit_code')==1 and stage.get('result.json') is None and stage.get('training/numeric-diagnostics.json') is None
+        and stage.get('training/training-result.json') is None and stage.get('failure.json')=={
+            'path':str(PROJECT/record['original_child_failure']['path']),'sha256':record['original_child_failure']['sha256'],'value':leaf}
+        and leaf=={'error_code':None,'error_type':'ValueError','training_qualified':False},'original_bootstrap_failure_required')
+    return json.loads(c.canonical(record))
+
+
+def ledger(context):
+    path=ROOT/'run.json'
+    mc=context['mc'];original=mc.parse(mc.bounded_raw(PROJECT/c.BOOTSTRAP_RECOVERY['original_ledger']['path'],
+        c.BOOTSTRAP_RECOVERY['original_ledger']['sha256']))
+    raw=mc.bounded_raw(path);value=mc.parse(raw)
+    c.require(value.get('anchor')==original['anchor'] and value.get('schema_version')==1
+        and type(value.get('attempts')) is list and value['attempts'][:1]==original['attempts'],
+        'same_run_cost_anchor_changed')
+    c.require(value.get('active_job_id') is None and value.get('active_stage_job_id') is None
+        and value.get('active_stage_role') is None,'existing_active_owner_requires_audit')
+    link={'purpose':'registered_windows_bootstrap_source_successor_v1','predecessor':context['bootstrap_recovery'],
+        'successor_registration_sha256':c.fingerprint(context['registration'])}
+    if len(value['attempts'])==1:
+        c.require(c.digest(raw)==c.BOOTSTRAP_RECOVERY['original_ledger']['sha256'],'original_blocked_ledger_changed')
+        value['source_recoveries']=[link]  # First actual reserve persists this; metadata replay writes nothing.
+        return value
+    c.require(value.get('source_recoveries')==[link] and value.get('state') in ('capability_verified','paused','completed'),
+        'existing_failure_hold_no_unchanged_retry')
+    prior=context['initial_resume']
+    for index,row in enumerate(value['attempts'][1:]):
+        report=read_report(row['report'],context)
+        c.require(report.get('elapsed_wall_seconds')==row.get('elapsed_wall_seconds') and report.get('state')==row.get('state')
+            and c.finite(report.get('elapsed_wall_seconds')) and report['elapsed_wall_seconds']>0 and report.get('initial_resume')==prior,
+            'same_run_progress_and_cost_chain_required')
+        proof=c.classify(report,registration_value=context['registration'],initial_resume=prior,io=context['io'])
+        c.require(proof==report.get('qualification') and (index!=0 or report['mode']=='resume_capability'),
+            'retained_actual_capability_and_chunk_proof_required')
+        prior=proof['durable_checkpoint']
+    c.require(value.get('capability_report')==value['attempts'][1]['report'],'first_actual_capability_raw_pin_required')
+    return value
+
+
+def own_stage(context,manifest,*,gpu,job_id):
+    """One own suspended Job and continuous native/host/GPU proof. No other kill."""
+    from mnc_harness.process_runner import _WindowsJob
+    from mnc_harness import local_gpu_job as members
+    from uuid import UUID
+    c.require(type(job_id) is str and str(UUID(job_id))==job_id,'pre_reserved_stage_uuid_required')
+    job=job_id;cwd=ROOT/job;cwd.mkdir();path=QA/(job+'.json');started=time.monotonic();child=None;history={};error=None;interruption=None;sampler=None
+    runtime,support,mc=context['runtime'],context['support'],context['mc']
+    result={'job_id':job,'cwd':str(cwd),'execution_attempted':False,'cleanup_verified':None,'gpu_cleanup_verified':None,
+        'gpu_used':None if gpu else False,'gpu_queried':False,'role':manifest['role'],'state':'preparing',
+        'source_registration_sha256':c.fingerprint(context['registration'])}
+    publication={'completed':0,'failed':0,'retries':0,'maximum':0.,'codes':{},'last':{}}
+    live=False
+    def fresh():
+        if live and sampler is not None:sampler.assert_fresh()
+        else:runtime.check_host(runtime.host_resources(cwd))
+    def emit(target,value):
+        if target==path:
+            value={**value,'control_publication':publication_evidence(publication),
+                'publication_snapshot_excludes_current_report_call':True}
+        try:
+            evidence=write(target,value,control={'module':context['control_publisher'],'cwd':cwd,'job_id':job},check_fresh=fresh)
+        except BaseException:
+            publication['failed']+=1;raise
+        publication['completed']+=1;publication['retries']+=evidence['retries']
+        publication['maximum']=max(publication['maximum'],evidence['elapsed_seconds'])
+        for code in evidence['retry_winerrors']:publication['codes'][str(code)]=publication['codes'].get(str(code),0)+1
+        publication['last'][evidence['kind']]=evidence
+        return evidence
+    def observe():
+        if sampler is not None:members.remember_members(history,tuple(sampler.observed_members.values()))
+        current=members.observe_job_members(child);members.remember_members(history,current)
+        result['observed_owned_members']=[v.value() for _,v in sorted(history.items())];emit(path,result);return current
+    emit(path,result)
+    try:
+        runtime.check_host(runtime.host_resources(cwd),admission=True);unchanged(context)
+        for name,raw in [('train-manifest.json',context['train_raw']),('settings.json',context['settings_raw']),('fit-receipt.json',context['fit_receipt_raw'])]:
+            with (cwd/name).open('xb') as stream:stream.write(raw)
+        manifest={**manifest,'source_registration':context['registration'],'source_registration_sha256':c.fingerprint(context['registration']),
+            'binding':context['binding'],'assets_code_pins':context['assets_code_pins'],'fit_receipt_sha256':c.digest(context['fit_receipt_raw'])}
+        if gpu:
+            first=support.checked_snapshot(support.snapshot());result['gpu_queried']=True
+            c.require(first['free_mib']*1024**2>=10*1024**3,'six_gib_plus_four_gib_headroom_required')
+        child=_WindowsJob();env=support.environment(cwd)
+        if not gpu:env['CUDA_VISIBLE_DEVICES']=''
+        worker=PROJECT/context['registration']['sources']['worker']['path'];base_python=runtime.verify_base_python();python=Path(base_python['path'])
+        args=[str(python),'-I','-S','-B',str(worker),'--execute','--manifest',str(cwd/'manifest.json'),
+            '--contract-sha256',context['registration']['sources']['contract']['sha256']]
+        child.start(args,env,cwd,8192);result.update(child.evidence);controls=support.own_controls(child);result['controls']=controls
+        c.require(child.evidence['pid'] in {m.pid for m in observe()},'suspended_owned_leader_missing')
+        if gpu:
+            second=support.checked_snapshot(support.snapshot());result['baseline']=support.admit_baseline(first,second)
+            c.require(second['free_mib']*1024**2>=10*1024**3,'gpu_headroom_changed');result['baseline_snapshots']={'first':first,'second':second}
+        owner={k:child.evidence[k] for k in ('pid','owner_sid','process_created_filetime','job_assigned_before_resume','breakaway_allowed')}
+        owner.update(job_id=job,gpu_uuid=c.GPU if gpu else None,job_memory_max_bytes=8*1024**3,
+            cpu_affinity_mask=controls['cpu_affinity_mask'],priority_class_value=controls['priority_class_value'])
+        guard=context['parent_guard']
+        header=guard.make_header(job_id=job,cwd=cwd,owner=owner,parent_identity=guard.current_identity(child.api),
+            parent_source_sha256=context['registration']['sources']['parent']['sha256'],
+            registration_sha256=c.fingerprint(context['registration']),controls=controls)
+        manifest['parent_guard']=header
+        write(cwd/'owner-context.json',owner);write(cwd/'manifest.json',manifest);unchanged(context)
+        result['invocation']={'arguments':args,'manifest_sha256':c.fingerprint(manifest)}
+        runtime.check_host(runtime.host_resources(cwd),admission=True)
+        sampler=guard.ParentSampler(child,runtime,members,header,cwd,emit);sampler.sample();live=True;result['parent_guard']=sampler.evidence()
+        result['job_memory_max_bytes']=sampler.latest['native_controls']['job_memory_max_bytes']
+        result['execution_attempted']=True;emit(path,result);sampler.assert_fresh();child.resume()
+        deadline=time.monotonic()+(1800 if gpu else 900)
+        while True:
+            sampler.assert_fresh()
+            code=child.poll()
+            if code is not None:sampler.assert_fresh(final=True);result['exit_code']=code;break
+            if time.monotonic()>=deadline:raise ValueError('dfine_windows_train_owned_stage_timeout')
+            sampler.sample();result['parent_guard']=sampler.evidence();observe();sampler.assert_fresh()
+            if gpu:
+                snapshot=support.snapshot();observed=observe();support.monitor_resources(snapshot,result['baseline'],observed)
+            sampler.assert_fresh();result['resource_monitor']={'checks':sampler.checks,'max_gap_seconds':sampler.max_gap}
+            for name in ('result.json','failure.json','training/numeric-diagnostics.json','training/training-result.json'):
+                p=cwd/name
+                if p.exists():c.require(p.stat().st_size<=1024**2,'bounded_output_required')
+            time.sleep(.1)
+        c.require(type(code) is int and (code in (0,75) if gpu else code==0),'owned_stage_failed')
+    except BaseException as failure:
+        error=failure;result['error_type']=type(failure).__name__;result['parent_error_diagnostic']=parent_error_diagnostic(failure)
+        result['error_code']=str(failure) if type(failure) is ValueError and re.fullmatch(r'dfine_windows_train_[a-z0-9_]+',str(failure)) else None
+        if isinstance(failure,(KeyboardInterrupt,SystemExit)):interruption=failure
+    finally:
+        if sampler is not None:
+            result['parent_guard']=sampler.evidence()
+            result['resource_monitor']={'checks':sampler.checks,'max_gap_seconds':sampler.max_gap}
+        try:
+            if child is not None and child.job:observe()
+        except BaseException as failure:result['final_member_observation_error_type']=type(failure).__name__
+        try:result.update(child.cleanup() if child is not None else {'cleanup_verified':True,'remaining_processes':0})
+        except BaseException as failure:result.update(cleanup_verified=False,cleanup_error_type=type(failure).__name__)
+        # cleanup() always closes this owner's Job handles, including failure.
+        # Retained reporting uses fresh actual host observations after cleanup.
+        live=False
+        if gpu:
+            try:
+                last_gpu=support.checked_snapshot(support.snapshot());absent=members.absence_for_all_observed(last_gpu['process_ids'],history) if history else child is None
+                result.update(gpu_cleanup_verified=absent,post_gpu_all_owned_members_absent=absent,post_gpu_snapshot=last_gpu)
+            except BaseException as failure:result['post_gpu_error_type']=type(failure).__name__
+        for name in ('result.json','failure.json','training/numeric-diagnostics.json','training/training-result.json'):
+            try:
+                p=cwd/name;result[name]=None
+                if p.exists():
+                    raw=mc.bounded_raw(p,limit=1024**2);result[name]={'path':str(p),'sha256':c.digest(raw),'value':mc.parse(raw)}
+            except BaseException as failure:result[name+'_readback_error_type']=type(failure).__name__
+        if gpu and result.get('result.json') is not None:
+            result['gpu_used']=result['result.json']['value'].get('gpu_used')
+        result['elapsed_wall_seconds']=time.monotonic()-started;result['state']='owned_stage_ended'
+        try:
+            emit(path,result)
+            # Qualifiers require proof that the final report returned within the
+            # publication budget; publishing bytes before a late error is insufficient.
+            raw=mc.bounded_raw(path)
+            receipt={'schema_version':1,'purpose':'completed_windows_control_report_publication_v1','job_id':job,
+                'report_sha256':c.digest(raw),'parent_source_sha256':context['registration']['sources']['parent']['sha256'],
+                'registration_sha256':c.fingerprint(context['registration']),'cleanup_verified':result.get('cleanup_verified'),
+                'remaining_processes':result.get('remaining_processes'),'control_publication':publication_evidence(publication)}
+            with (cwd/'control-publication-receipt.json').open('xb') as stream:
+                stream.write(c.canonical(receipt));stream.flush();os.fsync(stream.fileno())
+        except BaseException as publication_error:
+            # A separate immutable diagnostic preserves cleanup/cost if the
+            # CONTROL target itself could not publish. It grants no qualification.
+            retained={**result,'control_publication':publication_evidence(publication),
+                'final_publication_error_type':type(publication_error).__name__,
+                'parent_error_diagnostic':parent_error_diagnostic(publication_error),'qualification_granted':False}
+            try:
+                with (cwd/'stage-ended-unpublished.json').open('xb') as stream:
+                    stream.write(c.canonical(retained));stream.flush();os.fsync(stream.fileno())
+            except Exception:pass
+            raise
+    if interruption is not None:raise interruption
+    # emit accounts the final publication only after its bytes were committed.
+    # Return exactly those retained bytes, whose summary is explicitly prior calls.
+    raw=mc.bounded_raw(path)
+    return mc.parse(raw),{'path':str(path),'sha256':c.digest(raw)}
+
+
+def execute(continuous=False):
+    context=prepare();c.require(os.name=='nt','windows_required')
+    with context['migration'].same_lab_run_lock(),context['support'].execution_lock():
+        context=prepare();unchanged(context);ROOT.mkdir(parents=True,exist_ok=True);QA.mkdir(parents=True,exist_ok=True)
+        state=ledger(context)
+        if state['state']=='completed':return {'state':'already_completed','training_run_id':c.RUN,'new_execution':False}
+        c.require(not continuous or state.get('capability_report') is not None,'actual_resume_capability_required_before_full_training')
+        if len(state['attempts'])>1:
+            previous=read_report(state['attempts'][-1]['report'],context);initial=previous['qualification']['durable_checkpoint']
+        else:initial=context['initial_resume']
+        while True:
+            mode='continue_training' if continuous else 'resume_capability'
+            c.require(mode!='resume_capability' or len(state['attempts'])==1,'capability_not_replayed')
+            attempt=str(uuid4());report_path=QA/(attempt+'-attempt.json')
+            state.update(active_job_id=attempt,state='active');write(ROOT/'run.json',state)
+            report={'schema_version':1,'attempt_id':attempt,'training_run_id':c.RUN,'mode':mode,'initial_resume':initial,
+                'source_registration_sha256':c.fingerprint(context['registration']),'original_lab_history':context['original_history'],
+                'bootstrap_recovery':context['bootstrap_recovery'],'confidence':None,'state':'not_qualified'};started=time.monotonic()
+            try:
+                gpu_job=str(uuid4());report['reserved_gpu_job_id']=gpu_job;state.update(active_stage_job_id=gpu_job,active_stage_role='train_gpu')
+                write(report_path,report);write(ROOT/'run.json',state)
+                manifest={'role':'train_gpu','mode':mode,'resume':initial,'soft_deadline_monotonic':time.monotonic()+1620}
+                gpu,gpu_pin=own_stage(context,manifest,gpu=True,job_id=gpu_job);report.update(gpu_stage=gpu,gpu_report=gpu_pin)
+                c.native(gpu,gpu=True)
+                c.require(gpu.get('error_type') is None and gpu.get('failure.json') is None and gpu.get('result.json') is not None,'gpu_failure_holds_before_audit')
+                selected=str(Path(gpu['cwd'])/'training')
+                audit_job=str(uuid4());report['reserved_audit_job_id']=audit_job;state.update(active_stage_job_id=audit_job,active_stage_role='post_exit_cpu_audit')
+                write(report_path,report);write(ROOT/'run.json',state)
+                audit,audit_pin=own_stage(context,{'role':'post_exit_cpu_audit','mode':mode,'resume':initial,'selected_output':selected,
+                    'gpu_stage_externally_cleaned':True,'gpu_stage_job_id':gpu['job_id']},gpu=False,job_id=audit_job)
+                report.update(audit_stage=audit,audit_report=audit_pin);unchanged(context)
+                report.update(source_pins_unchanged=True,original_ledger_unchanged=True)
+                proof=c.classify(report,registration_value=context['registration'],initial_resume=initial,io=context['io'])
+                report.update(qualification=proof,state=proof['state'])
+            except BaseException as error:
+                report.update(error_type=type(error).__name__,error_code=str(error) if type(error) is ValueError and str(error).startswith('dfine_windows_train_') else None)
+                state['state']='blocked'
+                if isinstance(error,(KeyboardInterrupt,SystemExit)):
+                    report['interrupted']=True
+            finally:
+                # A parent interruption can happen after the stage wrote actual
+                # cleanup but before returning. Re-read only that reserved UUID;
+                # missing/unknown evidence keeps ownership active and held.
+                stage_job=state.get('active_stage_job_id');stage_clean=False
+                if stage_job is not None:
+                    try:
+                        raw=context['mc'].bounded_raw(QA/(stage_job+'.json'));observed=context['mc'].parse(raw)
+                        c.native(observed,gpu=state['active_stage_role']=='train_gpu');stage_clean=True
+                        report['last_stage_cleanup_report']={'path':str(QA/(stage_job+'.json')),'sha256':c.digest(raw)}
+                    except BaseException as read_error:report['last_stage_cleanup_error_type']=type(read_error).__name__
+                report['elapsed_wall_seconds']=time.monotonic()-started;write(report_path,report)
+                pin={'path':str(report_path),'sha256':c.digest(context['mc'].bounded_raw(report_path))}
+                state['attempts'].append({'report':pin,'state':report['state'],'elapsed_wall_seconds':report['elapsed_wall_seconds']})
+                if stage_clean:state.update(active_job_id=None,active_stage_job_id=None,active_stage_role=None)
+                if 'qualification' in report:
+                    state['state']='capability_verified' if mode=='resume_capability' else ('completed' if report['qualification']['training_completed'] else 'paused')
+                    if mode=='resume_capability':state['capability_report']=pin
+                write(ROOT/'run.json',state)
+            if state['state']=='blocked' or not continuous or state['state']=='completed':
+                return {'state':state['state'],'training_run_id':c.RUN,'report':pin,'new_execution':True,'performance_qualified':False,'confidence':None}
+            initial=report['qualification']['durable_checkpoint']
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute',action='store_true');p.add_argument('--continue-until-complete',action='store_true');a=p.parse_args(argv)
+    if not a.execute:print(json.dumps({'state':'not_executed','model_imported':False,'gpu_used':False}));return 0
+    try:value=execute(a.continue_until_complete)
+    except BaseException as error:
+        print(json.dumps({'state':'not_started_or_held','error_type':type(error).__name__,
+            'error_code':str(error) if type(error) is ValueError and re.fullmatch(r'dfine_windows_train_[a-z0-9_]+',str(error)) else None,
+            'parent_error_diagnostic':parent_error_diagnostic(error)}));return 2
+    print(json.dumps(value));return 0 if value['state'] in ('capability_verified','completed','already_completed') else 2
+
+
+if __name__=='__main__':raise SystemExit(main())

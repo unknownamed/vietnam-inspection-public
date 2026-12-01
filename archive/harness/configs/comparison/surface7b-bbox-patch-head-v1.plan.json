@@ -1,0 +1,144 @@
+{
+  "CAL": {
+    "DEV_used_for_cut": false,
+    "cut": "max64_normal_CAL_photo_MAX",
+    "decision": "strict_greater_ties_normal",
+    "image_score": "max_all_original_native_patch_logits",
+    "native_tiles_per_photo": 9,
+    "old_distance_cut_unchanged": true,
+    "original_normal_photos": 64
+  },
+  "DEV": {
+    "common_cap": 5,
+    "confidence": null,
+    "defect_type": null,
+    "native_cap": 200,
+    "native_tiles_per_photo": 9,
+    "normal": 20,
+    "one_to_one_IoU_minimum": 0.5,
+    "original_bbox_GT": 20,
+    "original_photos": 32,
+    "policy": "same_original_8connected_union_patch_rectangles_no_NMS_morphology_or_sweep",
+    "positive": 12,
+    "raw_truncation_counts_preserved": true
+  },
+  "TRAIN": {
+    "FP32_selected_bytes": 544915456,
+    "deduplicated_native1024_crops": 55,
+    "negative_crop_patches": 14080,
+    "normal_REF_alias_patches": 16384,
+    "original_REF_role_version_preserved": true,
+    "original_bbox_GT": 56,
+    "original_positive_photos": 43,
+    "positive_bbox_center_patch_anchors": 2795,
+    "total_patches": 33259,
+    "weak_bbox_labels_not_semantic_GT": true
+  },
+  "backbone_optimizer_updates": 0,
+  "cohort_sha256": "d5b13bfe36979fa8f832410ef198b90618cd2b63f32c7572705459a927f9483e",
+  "failure": "preserve_partial_features_training_optimizer_cost_exposure;not_performance_zero;no_unmodified_retry",
+  "head": {
+    "TRAIN_dimension_mean_population_std_floor": 1e-06,
+    "actual_optimizer_updates": 200,
+    "architecture": "torch.nn.Linear4096to1_bias_true_CPU_FP32",
+    "batch_negative": 256,
+    "batch_positive": 256,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_steps": [
+      50,
+      100,
+      200
+    ],
+    "eps": 1e-08,
+    "exposure": "200step_optimizer_draw_ledger_plus_original_photo_GT_draws_and_RNG",
+    "loss": "BCEWithLogits_mean",
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "sampling": "with_replacement_seeded_CPU_generator",
+    "seed": 20261017,
+    "selection": "final200_only_no_DEV_checkpoint_selection",
+    "weight_decay": 0.01
+  },
+  "input_manifest_sha256": "8b7bf6041e30ee6132d09cd1b1419e7370668de5a7f71aec6661b0f544f85cc3",
+  "model": "official_frozen_DINOv3_7B_same_revision_weights_native1024_BF16_FP32_L2_finalpatch_TF32off",
+  "new_forwards": {
+    "CAL": 576,
+    "DEV": 288,
+    "REF": 0,
+    "TRAIN": 55,
+    "first8_included_not_extra_probes": true,
+    "total": 919
+  },
+  "normal_alias_sha256": "37974b9c9b7ff09d5b7795e9eb92f1d45959fbee386f587b8d35e5139785c5e2",
+  "one_cause": "normal_distance_MAX_dominated_by_normal_variation_and_weak_GT_alignment;add_original_TRAIN_bbox_patch_supervision_only",
+  "planning_ETA": {
+    "basis": "prior541_native_forwards2683.485s_includes_distance_work;newpath_removes_distance_adds_streaming54GiB_cache_IO",
+    "first8_actual_timing_to_refine": true,
+    "minutes": [
+      80,
+      120
+    ],
+    "not_cutoff": true
+  },
+  "prohibited": [
+    "REF_forward_recompute",
+    "old_distance_map_recompute",
+    "threshold_kernel_sweep",
+    "semantic_GT_invention",
+    "DEV_TRAIN_leak",
+    "new_model_family",
+    "active_or_frozen_source_edit"
+  ],
+  "promising_for_one_more_limited_head_budget": {
+    "FP_maximum_of20": 0,
+    "TP_minimum_of12": 8,
+    "native_bbox_precision_minimum": 0.5,
+    "native_original_bbox_matches_minimum_of20": 10,
+    "normal_reference_baseline": {
+      "FN": 12,
+      "FP": 0,
+      "TN": 20,
+      "TP": 0,
+      "bbox_matches": 0
+    },
+    "not_goal_qualification": true,
+    "preserved_R18_reference": {
+      "FN": 0,
+      "FP": 4,
+      "TN": 16,
+      "TP": 12,
+      "bbox_matches": 13,
+      "predicted_boxes": 55
+    }
+  },
+  "purpose": "surface7b_bbox_supervised_patch_head_v1_preregistered",
+  "resources": {
+    "CPU": 4,
+    "GPU_UUID": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "GPU_index": 3,
+    "MemoryHigh_bytes": 42949672960,
+    "MemoryMax_bytes": 42949672960,
+    "STOP_lease_quiet_ownership_two_cleanup_unchanged": true,
+    "admission_MemAvailable_minimum_bytes": 77309411328,
+    "host_RAM_reserve_bytes": 34359738368,
+    "memory_PSI_full_avg10_stop": 0.5,
+    "no_bulk_cache_download_or_publication": true,
+    "normal_wall_limit_seconds": null,
+    "private_CAL_DEV_feature_cache_bytes": 57982058496,
+    "private_disk_reserve_bytes": 68719476736,
+    "single_CPU_7B_loader": true
+  },
+  "schema_version": 1,
+  "state": "fixed_before_new_backbone_output_Root_review_pending",
+  "targets_sha256": "561694ca1b049747303c34ca4c68f92610851e4c16af218afd473808265a78eb",
+  "unchanged_product_goals": {
+    "bbox_precision_minimum": 0.9,
+    "bbox_recall_minimum": 0.9,
+    "image_detection_minimum": 0.95,
+    "normal_false_positive_maximum": 0.02,
+    "supported_type_macroF1_minimum": 0.9
+  }
+}

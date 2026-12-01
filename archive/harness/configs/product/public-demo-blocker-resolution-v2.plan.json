@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "public-demo-blocker-resolution-v2",
+  "authority": "direct_user_side_request_2026_10_18",
+  "parent_current_product_plan": {
+    "path": "configs/product/product-functional-completion-first-v7.plan.json",
+    "sha256": "6028c591f5e1dfe6c3c59b2a16511c237d835091272ab599cfef36e85770823d",
+    "bytes": 10001
+  },
+  "specification": {
+    "path": "docs/cloudflare-frontend-resident-inference-2026-10-18.md",
+    "sha256": "cad09643afaed18f48ad97aa8c4d94ff34868cde085790c90549e6b69e648c1b",
+    "bytes": 5922
+  },
+  "original_rejection": {
+    "path": "qa-output/public-demo-blocker-resolution-handoff-v1/original-rejection-diagnosis-v1.json",
+    "sha256": "9111e15bfb82831b70c3a5b7beb7a5aa9bc66805857c7810edf866f054593113",
+    "bytes": 1319
+  },
+  "phase": "diagnose_and_minimally_resolve_public_access_block_in_parallel_with_multiROI_product",
+  "side_registration_not_runtime_execution": true,
+  "priorities": [
+    "current_product_multiROI_and_stable_release",
+    "fixed_persistent_external_HTTPS_actual_inspection_report",
+    "separate_model_performance_improvement",
+    "final_quantization"
+  ],
+  "diagnosis_and_preparation_need_not_wait_for_release_or_UI": true,
+  "final_public_acceptance_uses_verified_release": true,
+  "existing_web_publication_purpose_authorized": true,
+  "Drive_dataset_permission_does_not_prohibit_separately_authorized_web_UI_API": true,
+  "do_not_bypass_execution_or_approval_controls": true,
+  "same_rejected_action_without_cause_scope_or_source_change_not_retried": true,
+  "required_next_steps": [
+    "read_current_actual_owner_and_original_rejection_without_repeating_completed_checks",
+    "review_Cloudflare_Pages_default_fixed_HTTPS_and_minimal_scoped_outbound_worker_relay_account_permissions_limits_cost",
+    "reuse_existing_confirmed_ROI_job_claim_cancel_result_report_and_current_resident_worker_contracts_no_gateway_bypass",
+    "implement_minimum_new_scoped_adapter_only_in_allowed_execution_path_no_live_source_changes",
+    "verify_actual_external_supported_multiROI_inspection_report_continuous_warm_requests_and_restart_same_URL_or_record_exact_blocker"
+  ],
+  "completion_requires_new_actual_receipts": true,
+  "completed_local_isolation_and_component_queries_reused": true,
+  "new_training_CAL_policy_GT_quantization_allowed": false,
+  "active_frozen_sources_models_services_and_private_assets_preserved": true,
+  "new_public_service_started_by_side": false,
+  "status": "main_required_action_registered_not_claimed_started_or_resolved",
+  "version": 2,
+  "previous_plan_preserved": {
+    "path": "configs/product/public-demo-blocker-resolution-v1.plan.json",
+    "sha256": "61b425fff934a87d0840930ef681f11419665f53e61aa5ee92d66ef3c42c8f09",
+    "bytes": 2388
+  },
+  "architecture": {
+    "public_frontend": "Cloudflare_Pages_fixed_project_pages_dev_HTTPS",
+    "own_domain_required": false,
+    "inference_location": "existing_qualified_PC_or_lab_host_current_precision_assets",
+    "cloud_hosted_model_weights_required": false,
+    "preferred_transport": "visitor_scoped_minimal_HTTPS_request_result_relay_with_private_worker_outbound_pull",
+    "PC_loopback_API_or_SSH_public_exposure_required": false,
+    "browser_visitor_localhost_is_not_our_inference_host": true,
+    "reuse_existing_job_claim_ROI_revision_cancel_result_report_contracts": true,
+    "relay_redelivery_must_not_automatically_duplicate_model_execution": true,
+    "account_deployment_permissions_capacity_cost_and_retention_must_be_checked_before_deploy": true,
+    "no_paid_service_purchase_or_account_change_by_this_alignment": true,
+    "models_heads_and_reference_cache_stay_resident_in_healthy_authorized_service": true,
+    "all_duplicate_candidates_or_both_hosts_need_not_load_simultaneously": true,
+    "load_on_service_start_not_every_visit_poll_or_inspection": true,
+    "do_not_retire_for_idle_heartbeat_phase_or_normal_elapsed_time": true,
+    "exact_owner_aggregate_resources_STOP_lab_protection_and_fault_handling_authoritative": true,
+    "unsafe_or_unobservable_service_must_be_stopped_not_forced_alive": true,
+    "policy_denied_gateway_is_not_retried_via_another_tool_or_tunnel": true,
+    "new_narrower_public_boundary_requires_review_and_permitted_execution": true,
+    "implemented": false,
+    "deployed": false,
+    "public_actual_inference_qualified": false
+  },
+  "original_denial_specific_reviewer_not_identified": true,
+  "models_expected_resident_not_claimed_observed_ready": true
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-16",
+  "source_url": "https://github.com/Peterande/D-FINE/issues/357",
+  "publisher_role": "D-FINE repository collaborator",
+  "publisher": "RicePasteM",
+  "statement_date": "2026-08-19",
+  "issue_closed_date": "2026-09-08",
+  "statement_scope": "Publisher declares source code and COCO-only *_coco.pth checkpoints under Apache-2.0; this does not commercially clear Objects365-derived checkpoints.",
+  "selected_filename": "dfine_x_coco.pth",
+  "selected_bytes": 252128986,
+  "selected_sha256": "9a82252f2d0426b2c24e99905c36c33a4ea850f247c247bda76fb5f76daea123",
+  "selected_download": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_x_coco.pth",
+  "objects365_derived_weights_selected": false,
+  "dataset_image_rights_determined_by_this_statement": false,
+  "legal_opinion": false
+}

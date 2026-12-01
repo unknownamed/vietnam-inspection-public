@@ -1,0 +1,86 @@
+{
+  "PatchCore": {
+    "backbone": "existing_frozen_Torchvision_wide_resnet50_2_ImageNet_V2_FP32",
+    "coreset": "existing_seed22_biasfree_1024to128_projection_start10_mean_Euclidean_then512_greedy_farthest_min_updates_select_original1024_vectors",
+    "coreset_rows": 512,
+    "distance": "literal_existing_sum_squared_L2_then_min_1NN_no_division_no_L2_normalization",
+    "feature_math": "unmodified_OfficialMathFeatures_layer2_layer3_3x3_align_40x40_pool1024",
+    "image_score": "maximum_unsmoothed_40x40_patch_distance",
+    "image_size": 320,
+    "input": "whole_native512_RGB_PIL_bilinear_resize320_ImageNet_normalization_no_crop",
+    "maximum_model_forwards": 128,
+    "maximum_worker_wall_seconds": 600,
+    "nearest_neighbors": 1,
+    "paper_reproduction_claimed": false,
+    "previous_499reference_bank_reused": false,
+    "projection_dimension": 128,
+    "reference_pool_rows": 51200,
+    "seed": 22,
+    "starting_points": 10,
+    "weights_bytes": 275905729,
+    "weights_sha256": "9ba9bcbebc349d733a72eb7608143fd754e4689ac8d8ce2916ca0bdff6443950"
+  },
+  "calibration": {
+    "alpha": 0.02,
+    "calibration_sample_size_and_dependence_do_not_certify2percent_FPR": true,
+    "cutoff": "maximum_of64_calibration_normal_image_scores",
+    "evaluation_labels_or_error_examples_used_to_fit_cutoff": false,
+    "normal_only": true,
+    "positive_rule": "image_score_strictly_greater_than_cutoff",
+    "rank": "ceil((64+1)*(1-0.02))=64_one_based",
+    "same_CAL64_source_images_for_both_packages": true,
+    "scores_are_not_defect_probabilities": true,
+    "tie_rule": "normal"
+  },
+  "candidate_families_added": [],
+  "data": {
+    "REF_CAL_exclude_exact_decoded_RGB_groups_in_DEV_and_each_other": true,
+    "calibration_normal_images": 64,
+    "commercial_or_factory_rights_claimed": false,
+    "evaluation_defective": 16,
+    "evaluation_images": 32,
+    "evaluation_normal": 16,
+    "existing_DEV32_membership_unchanged": true,
+    "image_dimensions": [
+      512,
+      512
+    ],
+    "native_instance_or_semantic_GT_available": false,
+    "official_original512_split": null,
+    "original_folder_GT_unchanged": true,
+    "physical_or_session_independence_verified": false,
+    "reference_normal_images": 32,
+    "role": "public_exposed_development_not_unused_FINAL",
+    "selection": "fixed_salted_hash_order_before_candidate_outputs",
+    "source": "retained_original_Casting512_only"
+  },
+  "new_optimizer_updates": 0,
+  "plan_id": "casting-patchcore-reference-v1",
+  "primary_evidence": [
+    {
+      "supports": "frozen_high_quality_dense_features_not_this_candidate_accuracy",
+      "url": "https://ai.meta.com/research/publications/dinov3/"
+    },
+    {
+      "supports": "normal_patch_feature_memory_bank_principle_not_exact_DINO_recipe_or_paper_reproduction",
+      "url": "https://www.amazon.science/code-and-datasets/towards-total-recall-in-industrial-anomaly-detection/"
+    }
+  ],
+  "reason": "Same Casting32 R18 frozen and normal-calibrated TP8/FN8/FP0/TN16; frozen DINO-L normal reference TP12/FN4/FP0/TN16. Check exactly one remaining existing normal-reference family, not an automatic search.",
+  "role": "one_bounded_second_existing_package_after_two_R18_recipe_failures_and_crossproduct_failures",
+  "schema_version": 1,
+  "stopping_and_decision": {
+    "Casting32_counts": {
+      "FP_max": 0,
+      "TP_min": 16
+    },
+    "failure": "retain_cost_partial_exposure_and_cleanup_no_performance_zero",
+    "if_no_improvement": "retain_raw_results_and_no_automatic_candidate_or_parameter_sweep",
+    "if_promising": "one_additional_product_normal_reference_evaluation_before_global_focus_or_product_replacement",
+    "location_metrics": "unmeasured_no_native_GT",
+    "no_factory_allproducts_or_FPR_certification": true,
+    "one128forward_pass_no_optimizer_or_threshold_sweep": true,
+    "original_FPR_target": 0.02,
+    "original_recall_target": 0.95
+  }
+}

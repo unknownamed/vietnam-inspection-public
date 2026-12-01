@@ -1,0 +1,83 @@
+{
+  "API_profile_admission_seed": "closed_MPDD128_original_bank_geometry_evidence_not_prior_product_API_completion",
+  "REF_CAL_recompute": 0,
+  "actual_placement_precondition": "GPU2 feature224 naturally completed and owned cleanup verified; GPU3 active Surface tail is preserved; fresh combined resources and ownership required",
+  "arbitrary_ROI_or_resize_rotation_or_other_products_allowed": false,
+  "bank": {
+    "byte_order": "little",
+    "bytes": 2147483648,
+    "dtype": "float32",
+    "format": "raw_FP32_little_endian_row_major",
+    "path": "/tmp/mnc-harness-1015/00000000-0000-4000-8000-b313bf743a3e/bank.f32",
+    "sha256": "f816e726a32f9febd9d0d301bf913a9ad7fb76b7692ca4c14f616b2f1ae583c5",
+    "shape": [
+      131072,
+      4096
+    ],
+    "stat_key": [
+      2050,
+      58228437,
+      1015,
+      33152,
+      1,
+      2147483648,
+      1792220205068796532,
+      1792220205068796532
+    ]
+  },
+  "bank_metadata": {
+    "bytes": 1382,
+    "path": "qa-output/mpdd_query_v1/reference-bank-v1.json",
+    "sha256": "68cdaca1e61691f3f51337a91a9a2a72b4910d78408a5f5f17de35787800254e"
+  },
+  "before_actual_execution": "Root source review/freeze, active experiments naturally complete, fresh actual resource/ownership and one fullframe API pilot",
+  "cutoff": 0.3078162670135498,
+  "maximum_new_model_forwards": 1,
+  "model": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "native_RGB": [
+    1024,
+    1024
+  ],
+  "native_instance_GT_or_type_accuracy_claimed": false,
+  "native_patch_pixels": 16,
+  "new_API_scope_pilot_not_yet_run": true,
+  "optimizer_updates": 0,
+  "original_MPDD32_result_reused_without_rerun": {
+    "FN": 6,
+    "FP": 0,
+    "TN": 16,
+    "TP": 10,
+    "score_sha256": "4a20a027f2df93dcb73281964de3bd898b2d67e4233f06945d1751c69f1118d0"
+  },
+  "plan_id": "mpdd_query_v1_native1024_fullframe",
+  "positive_rule": "MAX_distance_strictly_greater_same_CAL64_MAX_ties_normal",
+  "primary_location": "raw64grid_semantic_mask;display_envelopes_not_instance_GT",
+  "purpose": "one_server_owned_MPDDwhite_query_only_not_candidate_recomparison",
+  "raw_patch_grid": [
+    64,
+    64
+  ],
+  "resource": {
+    "CPU": 4,
+    "GPU_uuid": "GPU-00000000-0000-4000-8000-0e268598bb1e",
+    "MemoryHigh_GiB": 40,
+    "PSI_full_avg10_maximum": 0.5,
+    "actual_current_availability_not_claimed": true,
+    "foreign_quiet_lease_STOP_exact_all_exit_cleanup_preserved": true,
+    "host_reserve_GiB": 32,
+    "initial_RAM_available_minimum_GiB": 72,
+    "normal_compute_wall_limit": null,
+    "private_MemoryMax_GiB": 40
+  },
+  "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+  "schema_version": 1,
+  "scores_are_probabilities": false,
+  "single_ROI": [
+    0,
+    0,
+    1024,
+    1024
+  ],
+  "target_or_factory_qualification_claimed": false,
+  "weight_bundle_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45"
+}

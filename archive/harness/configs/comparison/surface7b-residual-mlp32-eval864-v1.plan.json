@@ -1,0 +1,77 @@
+{
+  "UI_or_publication_prerequisite": false,
+  "adopt_gate": {
+    "FN_max": 10,
+    "FP_max": 0,
+    "TP_min": 2,
+    "failure_action": "preserve_result_no_extension_or_width_seed_loss_cut_morphology_retry",
+    "original_location_matches_min": 1
+  },
+  "architecture": {
+    "bytes": 963,
+    "path": "mnc_harness/surface7b_residual32_cpu_v1.py",
+    "sha256": "6e81de6ba3b0991cf81fc78d3508411c40824fbb6cf64c56b504fdc37d7a1603"
+  },
+  "automatic_execution": false,
+  "budget": {
+    "CPU_maintenance_phase_limit_seconds": null,
+    "feature_cache_loads": 864,
+    "feature_payload_bytes": 57982058496,
+    "head_eval_tiles": 864,
+    "new_backbone_forwards": 0,
+    "new_optimizer_updates": 0,
+    "official7B_model_loads": 0,
+    "total_wall_seconds": null
+  },
+  "checkpoint_qualifier": {
+    "bytes": 10658,
+    "path": "mnc_harness/surface7b_residual32_binding_v1.py",
+    "sha256": "7c4fafbd38d72c0b85f8ffd9d9762dee4ea6b2f2ecf4df24fde4d2df79552922"
+  },
+  "head_or_DEV_tuning": false,
+  "input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "matched_control": {
+    "bytes": 117321,
+    "path": "qa-output/surface7b-fullpool-paired-head-eval864-v1/Root-B-score-v1.json",
+    "sha256": "e63ae538a4422abe8a932e0a0879d0d16f0aa536be05298b20341abcc2f66730"
+  },
+  "new_7B_GPU_training_or_CAL_DEV_fit": false,
+  "plan_id": "surface7b-residual-mlp32-eval864-v1",
+  "purpose": "surface7B_residual_MLP32_final200_cached_eval864_CPU_v1",
+  "resources": {
+    "CPU_cores": 4,
+    "MemoryHigh_and_Max_GiB": 12,
+    "host_RAM_reserve_GiB": 32,
+    "normal_wall_seconds": null,
+    "resource_policy": {
+      "bytes": 1324,
+      "path": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+      "sha256": "9a689fd034b710d0a2dcebb6f569595ac089bd8b71762d95906df2ed4829ac0d"
+    }
+  },
+  "roles": {
+    "CAL": {
+      "cut": "photoMAX normal CALMAX strict greater; ties normal; DEV unused",
+      "normal_photos": 64,
+      "tiles": 576
+    },
+    "DEV": {
+      "original_instance_bbox_GT": 20,
+      "photos": 32,
+      "tiles": 288
+    }
+  },
+  "schema_version": 1,
+  "selected_head": "residual32 patch BCE, final200 only",
+  "single_change": "Additional nonlinear residual capacity at the same initial function; original33259 rows/statistics/patchBCE/AdamW200/exposure unchanged. Completed linear B control reused, never retrained.",
+  "state": "source_ready_Root_closed_final200_binding_freeze_and_fresh_admission_required",
+  "training_plan": {
+    "bytes": 3679,
+    "path": "configs/training/surface7b-residual32-head200-v1.plan.json",
+    "sha256": "41c48443d87a482a3b362899b1c7981c5c6e57e14a264c52b563d5cbf0cc389b"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "CLS_exported": false,
+  "evaluation_scope": "GT-ROI fixed25percent context oracle conditional type feature export; not end-to-end",
+  "feature_bytes": 770048,
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "feature_shape": [
+    47,
+    4096
+  ],
+  "fixed_pre_result_contract": {
+    "path": "qa-output/type-context25-2026-10-18/pre-result-fixed-context25-contract-v1.json",
+    "sha256": "929addaf382c8788160b7038a7d6d55c387960f5a9b862b334a886f51f0352d0"
+  },
+  "input_manifest": {
+    "path": "qa-output/type-context25-2026-10-18/label-free-ROI47-inputs-v1.json",
+    "sha256": "0c7e4bc6002426a54429eecef01587143c3fac2c0b1fb28b3b29362e06725fda"
+  },
+  "maximum_model_forwards": 47,
+  "new_optimizer_updates": 0,
+  "new_reference_bank": false,
+  "purpose": "thread_oracleROI47_context25_native512_meanfeature_v4",
+  "remote_type_labels": false,
+  "resource_profile": {
+    "CPUs": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "GPU": "GPU-00000000-0000-4000-8000-6cbaa692d330",
+    "admission_required_free_MiB": 23552,
+    "allocator_budget_MiB": 14336,
+    "allocator_fraction_upper_bound": 0.295,
+    "coexecution": "Only closed cleanup-verified coexecution locator; no CPU feature-I/O computation during cold7B load. Root fresh available RAM >=80GiB and unchanged PSI protection required.",
+    "context_reserve_MiB": 1024,
+    "free_reserve_MiB": 8192,
+    "private_memory_high_bytes": 51539607552,
+    "private_memory_max_bytes": 51539607552,
+    "prospective48GiB_is_upper_allowance_not_measured_peak": true,
+    "prospective_incremental_working_set_bytes": 51539607552,
+    "shared_host_memory_reserve_bytes": 34359738368
+  },
+  "role_counts": {
+    "DEV": 27,
+    "TRAIN": 20
+  },
+  "schema_version": 1,
+  "state": "source_ready_requires_Root_review_freeze_then_current_resource_gate",
+  "total_wall_limit_seconds": null,
+  "version_delta_from_preserved_v1": {
+    "changed": [
+      "GPU2toGPU3",
+      "CPU4-7to8-11",
+      "coexecutionL40cap_to_D24cap",
+      "selected_GPU3_foreign_baseline"
+    ],
+    "feature_math_input_roles_and_47_budget_unchanged": true,
+    "source_profile": {
+      "path": "configs\\training\\type-oracleROI47-native512-meanfeature-v1.plan.json",
+      "sha256": "d2e54b8dc3ca89983c68833b64737422d989e19ecf629acfef28049c14f763f1"
+    }
+  },
+  "version_delta_from_preserved_v3": {
+    "changed": [
+      "fixed25percent_bbox_context_inputs_all47",
+      "fresh_namespace",
+      "Root_selected_GPU"
+    ],
+    "feature_math_input_roles_and_47_budget_unchanged": true,
+    "old_feature_reuse_count": 0,
+    "old_sources_unchanged": true
+  },
+  "version_delta_from_preserved_v5": {
+    "all_feature_math_GPU_budget_PSI_and47_forward_budget_unchanged": true,
+    "closed_coexecution_only": true,
+    "private_RAM_high_max_GiB": [
+      24,
+      48
+    ],
+    "prospective_T_GiB": [
+      20,
+      48
+    ],
+    "root_external_memory_stat_observer_required": true
+  },
+  "version_delta_from_preserved_v6": {
+    "changed": [
+      "fresh_execution_namespace_v7",
+      "fixed_GPU0_to_GPU1",
+      "allocator20GiB_to14GiB_fraction.42_to.295"
+    ],
+    "fresh_admission_and_no_active_CPU_feature_IO_required": true,
+    "prior_failed_e67_report_SHA": "daf596f9b499c8b1e10393c93d0b3ce444095d5754a539a12791c3092c0c9f02",
+    "resource_review": {
+      "path": "qa-output/type-context47-GPU1-profile-review-2026-10-18/saved-GPU-stability-and-fixed14GiB-profile-v1.json",
+      "sha256": "3928de9e2ea8088c5ab34a90e2bea7f00e51dbd31b06f67707fc3c5ea4d06aae"
+    },
+    "saved_memory_support": {
+      "admission23552_slack_MiB": 1246,
+      "margin_over_reserved_peak_bytes": 1432354816,
+      "proposed_allocator_bytes": 15032385536,
+      "saved_GPU1_minfree_MiB": 24798,
+      "successful47_CUDA_reserved_peak_bytes": 13600030720
+    },
+    "source_profile": {
+      "path": "configs/training/type-context47-native512-meanfeature-v6.plan.json",
+      "sha256": "7bc9362cb05051b3f97d26bbf3cb9ba67a26afc306b6f7873a971b97d1e82332"
+    },
+    "unchanged": [
+      "same47contextinputs_roles_recipe_scope_and_receivedpurpose",
+      "CPU8to11",
+      "private_RAM_highmax48GiB_prospective48GiB_hostreserve32GiB_closedadmission80GiB",
+      "PSI.5_IO_CPU_foreignPIDgrowth_newprocess_quiet_ownership_cleanup",
+      "same_offline_loader_BF16_and_no_optimizer"
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "state": "preserved_Thread_native_context_experimental_candidate_gate_passed_not_product_qualification",
+  "created_UTC": "2026-10-18T06:41:28.526710+00:00",
+  "model": "DINOv3-7B_original_precision_original_body_fixed",
+  "selected_development_family": "configs/comparison/development-focus-v3.json",
+  "scope": "exposed_Thread_DEV32_14defective18normal_original27instanceGT_native2448x2048_9tiles1024;notFINAL_factory_or_allproducts",
+  "retention_rule": "predeclared_native_context_trial_gate;no_arbitrary_aggregate_ranking;normal8_and_D10_controls_preserved",
+  "head_checkpoint": {
+    "path": "runtime/thread7b-native-TRAIN-context-CPU200-v1/patch-head200.pt",
+    "sha256": "a6334a6c28137d024a828e896d366310a8da1a345ee2b3af4ce4c3935f886cc0",
+    "bytes": 1671006,
+    "step": 200,
+    "head_state_SHA": "72e835fde5f596cb1fe7fe976e52c10f25d606bc964bde914efcdd9372fb250a"
+  },
+  "fixed_statistics_SHA": "9263ae8c83a5e90201d7b9ca79e6a26f965d9d344bb8b065677f09c307ead7b3",
+  "TRAIN": {
+    "original_GT": 76,
+    "Surface_positive_rows": 2795,
+    "Thread_original_GT": 20,
+    "Thread_crop3046_replaced_by_native_positive_rows": 5006,
+    "negative_rows_unchanged": 34560,
+    "normal8_TRAIN_photos_retained": 8,
+    "positive_rows": 7801,
+    "optimizer_updates": 200,
+    "optimizer_rowviews": 8472200,
+    "additional_positive_rowviews_vs_normal8": 392000,
+    "compute_matched": false,
+    "new_backbone_optimizer_updates": 0
+  },
+  "calibration": {
+    "photos": 64,
+    "domain": "registered_SoliDAIR_Surface_normal_source",
+    "cached_native_tiles": 576,
+    "Torch_threads": 4,
+    "rule": "max64_normal_CAL_image_MAX_logit_strict_greater_ties_normal",
+    "cut": 14.381462097167969,
+    "DEV_used": false
+  },
+  "measured": {
+    "image_counts": {
+      "tp": 14,
+      "fn": 0,
+      "fp": 2,
+      "tn": 16
+    },
+    "native200": {
+      "matched": 6,
+      "predicted": 63,
+      "truncated": 0,
+      "GT_instances": 27,
+      "unmatched_GT": 21,
+      "unmatched_predictions": 57,
+      "location_recall": 0.2222222222222222,
+      "box_precision": 0.09523809523809523
+    },
+    "common5": {
+      "matched": 6,
+      "predicted": 52,
+      "truncated": 11,
+      "GT_instances": 27,
+      "unmatched_GT": 21,
+      "unmatched_predictions": 46,
+      "location_recall": 0.2222222222222222,
+      "box_precision": 0.11538461538461539
+    },
+    "supported_type_macro_F1": null,
+    "type_null_reasons": [
+      "common5_truncation_any_image",
+      "not_selected_common5"
+    ],
+    "typed_predictions": 52,
+    "untyped_predictions": 11,
+    "conditional_matched_typed_support": [
+      0,
+      6
+    ],
+    "conditional_macro_F1": null
+  },
+  "primary_normal8_control": {
+    "score": {
+      "path": "qa-output/thread7b-D10-normal8-query-score-v1/Root-score-v1.json",
+      "sha256": "5fb711ed9475c6451b2af15a35130f7c4b5cbc5f78a722c39cf8027b69c2d543",
+      "bytes": 93910
+    },
+    "image_counts": {
+      "tp": 11,
+      "fn": 3,
+      "fp": 0,
+      "tn": 18
+    },
+    "matched": 4,
+    "GT": 27,
+    "predicted": 34,
+    "box_precision": 0.11764705882352941,
+    "supported_type_macro_F1": 0.12121212121212122
+  },
+  "tradeoffs_native_minus_normal8": {
+    "TP": 3,
+    "FP": 2,
+    "native_matches": 2,
+    "box_precision": -0.022408963585434177,
+    "type_macro_F1_difference": null,
+    "loss_of_complete_typing_disclosed": true
+  },
+  "predeclared_trial_gate": {
+    "image_TP_at_least14": true,
+    "normal_FP_at_most11": true,
+    "original27_bbox_matched_at_least6": true,
+    "native_box_precision_at_least6of533": true
+  },
+  "trial_gate_pass": true,
+  "product_targets": {
+    "image_recall_min": 0.95,
+    "normal_FPR_max": 0.02,
+    "instance_IoU_1to1": 0.5,
+    "location_recall_min": 0.9,
+    "box_precision_min": 0.9,
+    "supported_type_macro_F1_min": 0.9
+  },
+  "product_target_pass": {
+    "image_recall": true,
+    "normal_FPR": false,
+    "location_recall": false,
+    "box_precision": false,
+    "supported_type_macro_F1": null
+  },
+  "automatic_product_or_globalbest_replacement": false,
+  "Surface_best_unchanged": "configs/comparison/surface7b-location-best-v1.json",
+  "actual_score": {
+    "path": "qa-output/thread7b-native-context-head-evaluation-v1/score/Root-score-v1.json",
+    "sha256": "9de7dfdca896bb63d8a8226695baf6d50036f382d19cda131c6548e62812ac84",
+    "bytes": 107621
+  },
+  "actual_loop": {
+    "path": "qa-output/thread7b-native-context-head-evaluation-v1/loop-completion-v1.json",
+    "sha256": "3f8096567562bef9b4e542e85d9ae942541a4cb7ab5ab58dd37263a3ee2c8bac",
+    "bytes": 2964
+  },
+  "postscore_diagnosis": {
+    "path": "qa-output/thread7b-native-context-postscore-diagnosis-v1/diagnosis-result-v1.json",
+    "sha256": "a7ebe67d535fc4580247f719ab9ebaf6a0227086243468d731885322a0a0cb5c",
+    "bytes": 148014
+  },
+  "full_autonomous_development_cycle_complete": false,
+  "next_normal_CAL37_is_separate_adaptation_pending": true
+}

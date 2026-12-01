@@ -1,0 +1,17 @@
+{
+  "id": "worldautosteel-tooling",
+  "publisher": "WorldAutoSteel",
+  "title": "Tooling and Die Wear",
+  "display_title": {
+    "ko": "금형과 금형 마모",
+    "vi": "Khuôn và mài mòn khuôn"
+  },
+  "source_url": "https://ahssinsights.org/forming/tooling/tooling-and-die-wear/",
+  "supporting_section": "Stamping Tool Failure Modes",
+  "accessed_on": "2026-10-15",
+  "original_language": "en",
+  "summary": {
+    "ko": "강판과 금형 사이의 재료 부착·마모는 표면 긁힘과 관련됩니다. 금형 표면과 윤활 조건은 마모에 영향을 줍니다.",
+    "vi": "Vật liệu bám và mài mòn giữa tấm thép với khuôn có thể gây xước. Bề mặt khuôn và bôi trơn ảnh hưởng đến mài mòn."
+  }
+}

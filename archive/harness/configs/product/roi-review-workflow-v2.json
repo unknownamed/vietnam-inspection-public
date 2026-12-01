@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "goal_version": "roi-review-workflow-v2",
+  "role": "approved_product_goal_not_runtime_implementation",
+  "status": "required_product_integration_and_actual_multi_ROI_acceptance_pending",
+  "approved_on_KST": "2026-10-18",
+  "specification": "docs/roi-review-workflow-v2.md",
+  "home": {
+    "ROI_reference_version_picker": true,
+    "ROI_settings_entry": true,
+    "edit_existing_reference_as_new_version": true,
+    "register_new_reference_photo": true,
+    "development_default_distinct_from_factory_approved_reference": true
+  },
+  "reference_versions": {
+    "scope": [
+      "customer",
+      "product",
+      "view"
+    ],
+    "preserve_previous_versions_and_reference_photos": true,
+    "previous_versions_selectable": true,
+    "new_version_on_reference_change_not_mandatory_annual_copy": true
+  },
+  "inspection_flow": [
+    "select_part_view_reference_version",
+    "input_photo_and_view",
+    "propose_or_manually_edit_multiple_numbered_ROIs",
+    "confirm_entire_current_photo_ROI_set",
+    "inspect_using_registered_supported_engine_and_explicit_geometry_contract",
+    "review_region_linked_real_findings_overview_and_detail",
+    "save_editable_KO_VI_report_bound_to_same_ROI_revision"
+  ],
+  "editing": {
+    "photo_only_edit_distinct_from_new_reference_version": true,
+    "failed_or_uncertain_proposal_requires_manual_resolution": true,
+    "fixed_coordinates_not_silently_approved_for_changed_geometry": true,
+    "no_inference_on_each_drag": true,
+    "post_analysis_ROI_change_preserves_old_history_and_requires_reinspection": true,
+    "old_result_not_relabelled_as_result_for_new_ROI": true
+  },
+  "result_binding": [
+    "reference_id_and_version",
+    "input_photo_identity_and_native_geometry",
+    "confirmed_photo_ROI_coordinates_and_revision",
+    "operator_confirmation",
+    "model_and_policy",
+    "inspection_result_and_report_identity"
+  ],
+  "evaluation": {
+    "existing_targets": "configs/evaluation/product-development-targets-v2.json",
+    "ROI_function_and_detection_performance_evaluated_separately": true,
+    "company_reference_ROI_is_not_defect_GT": true,
+    "missing_ROI_GT_means_accuracy_unmeasured": true,
+    "existing_GT_splits_targets_and_results_preserved": true,
+    "actual_Korean_and_Vietnamese_end_to_end_validation_required": true
+  },
+  "delivery_constraints": {
+    "reuse_existing_manual_ROI_presets_and_inspection_assets": true,
+    "preserve_active_runs_and_frozen_sources": true,
+    "do_not_reopen_completed_model_comparison_for_this_feature": true,
+    "goal_record_is_not_implementation_or_completion_evidence": true,
+    "performance_experiments_held_until_product_release_and_persistent_HTTPS_acceptance": true,
+    "active_runtime_sources_unchanged_by_side": true,
+    "actual_implementation_not_claimed": true
+  },
+  "previous_goal_preserved": {
+    "path": "configs/product/roi-review-workflow-v1.json",
+    "sha256": "3325830c540ad7b961c339349825c71149a4b7aaea4b596659d5e650fcfcd8c3",
+    "bytes": 2495
+  },
+  "multiple_ROI": {
+    "required_in_current_release": true,
+    "not_optional": true,
+    "part_and_view_specific_named_numbered_regions": true,
+    "overview_and_detail_view_linked": true,
+    "reuse_existing_max32_storage_not_proof_of_runtime_support": true,
+    "functional_acceptance_at_least_two_regions_same_photo": true,
+    "engine_level_coverage_and_result_binding_required": true,
+    "global_image_score_not_cloned_as_independent_region_decisions": true,
+    "old_fullframe_scope_historical_not_permanent_product_limit": true,
+    "ROI_outside_or_unprocessed_not_assumed_normal": true,
+    "source_GT_or_scoring_not_changed": true
+  }
+}

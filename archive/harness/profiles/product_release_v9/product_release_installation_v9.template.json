@@ -1,0 +1,25 @@
+{
+  "review_state": "TEMPLATE_NOT_EXECUTABLE",
+  "required_review_state": "Root_reviewed_product_demo_installation_v9",
+  "scope": null,
+  "release_id": null,
+  "package_manifest_sha256": null,
+  "installed_root": null,
+  "python": null,
+  "owned_session_profile": null,
+  "session_template": null,
+  "session_derivation": {
+    "allowed_fields": [
+      "out_dir"
+    ]
+  },
+  "query_authority_kind": "Root_finite_functional_acceptance",
+  "query_authority": null,
+  "future_user_click_query_policy": null,
+  "automatic_query": false,
+  "automatic_install": false,
+  "installed_original_precision_environment": false,
+  "remote_connector_provisioned": false,
+  "administrator_setup": "Private Root-reviewed original installation/template/source/assets. Start may derive only new out_dir UUID and immutable registration/hash. All model/GT/policy/source/budget fields unchanged. Functional validation authority is not an unlimited user-click policy; no credentials in this document.",
+  "manual_query_policy_contract": "Root_reviewed_product_manual_query_policy_v1; exact binding.future_user_click_query_policy == session_template.manual_query_policy == one template.source_pins entry. Historical functional_budget remains query_authority; only out_dir may derive."
+}

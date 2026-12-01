@@ -1,0 +1,107 @@
+{
+  "CAL": {
+    "DEV_used_for_cut": false,
+    "cut": "max64_normal_CAL_photo_MAX",
+    "decision": "strict_greater_ties_normal",
+    "image_score": "max_all_original_native_patch_logits",
+    "native_tiles_per_photo": 9,
+    "old_distance_cut_unchanged": true,
+    "original_normal_photos": 64
+  },
+  "DEV": {
+    "common_cap": 5,
+    "confidence": null,
+    "defect_type": null,
+    "native_cap": 200,
+    "native_tiles_per_photo": 9,
+    "normal": 20,
+    "one_to_one_IoU_minimum": 0.5,
+    "original_bbox_GT": 20,
+    "original_photos": 32,
+    "policy": "same_original_8connected_union_patch_rectangles_no_NMS_morphology_or_sweep",
+    "positive": 12,
+    "raw_truncation_counts_preserved": true
+  },
+  "automatic_runtime_model_or_UI_policy_replacement": false,
+  "cohort_sha256": "d5b13bfe36979fa8f832410ef198b90618cd2b63f32c7572705459a927f9483e",
+  "failure": "preserve_original_failure_cost_exposure_and_partial_artifacts;no_blind_retry;not_performance_zero",
+  "head_and_TRAIN_standardizer": "reuse_exact_original_final200_weights_only_CPU_no_optimizer",
+  "head_state_SHA": "e5a7dc820af780a79b60a3247da034d85dfb17c403f9dc3c69ac804ea3c8bcbd",
+  "missing_input_manifest": {
+    "bytes": 304699,
+    "path": "qa-output/surface7b-patch-head-tail380-v1/label-free-inputs-v1.json",
+    "sha256": "1f6e842b0ed0cf11c94833414ee986a986f48af6dae57e852b766326b5692196"
+  },
+  "new_TRAIN_feature_or_head_training": false,
+  "new_forwards": {
+    "CAL": 92,
+    "DEV": 288,
+    "REF": 0,
+    "TRAIN": 0,
+    "total": 380
+  },
+  "new_optimizer_updates": 0,
+  "normal_wall_limit_seconds": null,
+  "one_cause_changed": "separate_active_loop_scheduler_gap2s_from_actual_resource_capture_and_snapshot_age0.5s;no_PSI_relaxation",
+  "original_TRAIN_optimizer_updates": 200,
+  "original_failure": "lab_quiescence_active_monitor_gap_original_exact_gap_unknown",
+  "original_head200_checkpoint": {
+    "bytes": 106943,
+    "path": "qa-output/surface7b-bbox-patch-head-v1/failed-partial-inspection-v1/patch-head200.pt",
+    "sha256": "ea4007053bf1599eac7ece7c68026056bf57a177d22cb98c343a81a16899500f"
+  },
+  "original_input_manifest": {
+    "bytes": 960340,
+    "path": "qa-output/surface7b-bbox-patch-head-v1/label-free-inputs-v1.json",
+    "sha256": "8b7bf6041e30ee6132d09cd1b1419e7370668de5a7f71aec6661b0f544f85cc3"
+  },
+  "original_model_preprocessing_native9tile_and_original_GT_unchanged": true,
+  "original_plan": {
+    "bytes": 4717,
+    "path": "configs/comparison/surface7b-bbox-patch-head-v1.plan.json",
+    "sha256": "f8767ddab7323ceccc3ce78f1c990739e9d3ef55e27aeb1be63891e00579add8"
+  },
+  "original_saved_coverage": {
+    "CAL": 484,
+    "DEV": 0,
+    "TRAIN": 55,
+    "actual_calls_exact": null,
+    "total": 539,
+    "unsaved_or_inflight": "unknown"
+  },
+  "purpose": "Surface_patch_head_tail380_same_frozen_head_recovery_v1",
+  "recovery_scope": "single_fixed_missing_suffix_only_no_generic_scheduler",
+  "resources": {
+    "CPU": 4,
+    "GPU_UUID": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "GPU_index": 3,
+    "MemoryHigh_bytes": 42949672960,
+    "MemoryMax_bytes": 42949672960,
+    "STOP_lease_quiet_ownership_two_cleanup_unchanged": true,
+    "active_loop_max_scheduling_gap_seconds": 2.0,
+    "active_resource_capture_max_seconds": 0.5,
+    "admission_MemAvailable_minimum_bytes": 77309411328,
+    "host_RAM_reserve_bytes": 34359738368,
+    "memory_PSI_full_avg10_stop": 0.5,
+    "no_bulk_cache_download_or_publication": true,
+    "normal_wall_limit_seconds": null,
+    "private_CAL_DEV_feature_cache_bytes": 57982058496,
+    "private_disk_reserve_bytes": 68719476736,
+    "private_new_feature_cache_bytes": 25501368320,
+    "single_CPU_7B_loader": true
+  },
+  "retained_artifacts": {
+    "bytes": 1104988,
+    "path": "qa-output/surface7b-patch-head-tail380-v1/retained-head-CAL-v1.json",
+    "sha256": "00d4e818cc32c5337d984d5d52b935cdc83d5bf7b9f30ffd6bae5dc1fe1e1b78"
+  },
+  "schema_version": 1,
+  "state": "prepared_only_Root_review_required",
+  "unchanged_product_goals": {
+    "bbox_precision_minimum": 0.9,
+    "bbox_recall_minimum": 0.9,
+    "image_detection_minimum": 0.95,
+    "normal_false_positive_maximum": 0.02,
+    "supported_type_macroF1_minimum": 0.9
+  }
+}

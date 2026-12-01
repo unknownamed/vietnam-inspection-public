@@ -1,0 +1,181 @@
+"""Inert training controller contracts; no SSH, models or lab execution."""
+
+import ast
+from copy import deepcopy
+from dataclasses import asdict
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+SOURCE=Path(__file__).parents[1]/'tools/run-lab-dfine-train.py'
+loader=importlib.util.spec_from_file_location('fixed_train_client_fixture',SOURCE)
+train=importlib.util.module_from_spec(loader);loader.loader.exec_module(train)
+
+
+def test_default_is_inert_and_missing_real_fit_stops_before_credentials(tmp_path,monkeypatch,capsys):
+    monkeypatch.setattr(train,'QA',tmp_path/'qa');monkeypatch.setattr(train,'FIT_SUCCESS',tmp_path/'missing.json')
+    monkeypatch.setattr(train.cuda,'connect',lambda:pytest.fail('SSH or credentials'))
+    assert train.main([])==0 and train.main(['--execute'])==2
+    rows=[json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert rows[0]['state']=='not_executed' and rows[1]['execution_attempted'] is False
+    assert not (tmp_path/'qa').exists()
+
+
+def fit_report():
+    from test_lab_dfine_fit_v2_client import spec,fit_audit
+    value=spec();args=train.fit.fit_arguments(value.cwd)
+    payload=asdict(value);payload['command']['readonly_file_pins']=[[args[2],'1'*64],[args[4],'2'*64],[args[6],'3'*64]]
+    value=train.fit.reconstruct_spec(payload);audit,binding=fit_audit(value)
+    from test_lab_cuda_client import snapshot
+    raw=audit['fit_receipt']['value'];side=audit['checkpoint_receipt']['value']
+    audit['fit_receipt']['sha256']=train.cuda.fingerprint(raw)
+    audit['checkpoint_receipt']['sha256']=train.cuda.fingerprint(side)
+    audit.update(receipt={'job_id':value.job_id,'gpu_uuid':value.gpu_uuid,'worker_cleanup_verified':True,
+        'state':'worker_succeeded','owned_identity_keys':[[222,1015,4567]]},unit_inactive=True,
+        guardian_identity_absent=True,source_pins_unchanged=True,proc_scan_complete=True,
+        cgroup_members=[],owned_cwd_processes=[],snapshot=snapshot(100),observed_monotonic=100.1)
+    return {'job_id':value.job_id,'state':'fit_probe_and_cleanup_verified','exit_code':0,'cleanup_verified':True,
+        'model_loaded':True,'gpu_used':True,'fit_probe_verified':True,'spec':asdict(value),
+        'expected_binding':binding,'post_exit_audit':audit,'source_pins':{str(train.FIT_CLIENT):train.FIT_CLIENT_SHA}}
+
+
+def test_actual_fit_triplet_is_required_and_probe_checkpoint_is_evidence_only():
+    report=fit_report();evidence=train.fit_evidence(report)
+    pins=dict(evidence['readonly_file_pins'])
+    assert pins[evidence['fit_receipt']['path'].replace('fit-probe-receipt.json','probe-roundtrip.pth')]=='e'*64
+    assert evidence['fit_job_id']==report['job_id']
+    args=train.training_arguments('/owned/new',evidence['fit_receipt'])
+    assert args[0]=='train' and '--resume' not in args and args[args.index('--assets')+1].endswith('/assets.v3.json')
+    assert '--fit-receipt' in args
+
+
+@pytest.mark.parametrize('scope,field,value',[
+    ('report','state','diagnostic_captured_and_cleanup_verified'),('report','cleanup_verified',False),
+    ('report','fit_probe_verified',False),('fit_receipt','checkpoint_roundtrip',False),
+    ('checkpoint_receipt','purpose','training'),('checkpoint_receipt','committed_exposures',3),
+    ('checkpoint_readback','sha256','0'*64),('runtime_receipt','tree_reverified_after_entrypoint',False),
+])
+def test_failed_diagnostic_or_falsified_fit_cannot_admit_training(scope,field,value):
+    report=fit_report()
+    target=report if scope=='report' else report['post_exit_audit'][scope]
+    target=target.get('value',target);target[field]=value
+    with pytest.raises(ValueError):train.fit_evidence(report)
+
+
+def chunk_fixture(monkeypatch,*,epoch=0,index=800,guard_state='worker_timeout'):
+    monkeypatch.setattr(train,'GUARD_SHA','f'*64)
+    spec=SimpleNamespace(cwd=train.ROOT+'/00000000-0000-4000-8000-bd7662a5eeb4',job_id='00000000-0000-4000-8000-bd7662a5eeb4')
+    binding={'settings_sha256':'a'*64};registration={'root':'fixture-runtime'}
+    side={'schema_version':1,'path':'latest.pth','binding':binding,'purpose':'training','settings_sha256':'a'*64,
+        'sha256':'b'*64,'gradients_pending':False,'cursor':{'epoch':epoch,'index':index},
+        'updates':epoch*63+index//16,'committed_exposures':epoch*998+index}
+    runtime={'state':'training_runtime_postexit_verified','job_id':spec.job_id,'registration':registration,
+        'gpu_work_continued':False,'guardian_sha256':train.GUARD_SHA,'monitor_checks':10,'observed_max_monitor_gap_seconds':.2}
+    sha=train.cuda.fingerprint(runtime)
+    audit={'checkpoint_receipt':{'value':side,'sha256':train.cuda.fingerprint(side)},
+        'checkpoint_readback':{'path':spec.cwd+'/training/latest.pth','sha256':'b'*64,'bytes':2*1024**3,
+            'deserialized':False,'io_priority_idle_verified':True},'guardian_runtime_postexit':runtime,'guardian_runtime_postexit_sha256':sha,
+        'receipt':{'state':guard_state,'training_scope':train.TRAINING_SCOPE,'training_runtime_postexit_verified':True,
+            'training_runtime_postexit':{'path':spec.cwd+'/guardian-runtime-postexit.json','sha256':sha}}}
+    report={'cleanup_verified':True,'post_exit_audit':audit,'initial_resume':None}
+    return report,spec,{'binding':binding,'registration':registration}
+
+
+def test_resume_requires_advancing_complete_pair_and_discards_partial_accumulation(monkeypatch):
+    report,spec,evidence=chunk_fixture(monkeypatch)
+    state,durable,_=train.classify_chunk(report,spec,evidence)
+    assert state=='training_chunk_paused_and_cleanup_verified' and durable['updates']==50
+    assert durable['gradients_pending'] is False and durable['purpose']=='training'
+    report['initial_resume']=dict(durable)
+    assert train.classify_chunk(report,spec,evidence)[0]=='training_chunk_stopped_and_cleanup_verified'
+
+
+@pytest.mark.parametrize('mutation',['cleanup','runtime','postpin','gap','checkpoint_sha','purpose','size','cursor','bool_count','partial_gradient'])
+def test_unverified_cleanup_runtime_or_checkpoint_cannot_pause_for_automatic_resume(monkeypatch,mutation):
+    report,spec,evidence=chunk_fixture(monkeypatch);audit=report['post_exit_audit']
+    if mutation=='cleanup':report['cleanup_verified']=None
+    if mutation=='runtime':audit['guardian_runtime_postexit']['gpu_work_continued']=True
+    if mutation=='postpin':audit['guardian_runtime_postexit_sha256']='0'*64
+    if mutation=='gap':audit['guardian_runtime_postexit']['observed_max_monitor_gap_seconds']=.6
+    if mutation=='checkpoint_sha':audit['checkpoint_readback']['sha256']='0'*64
+    if mutation=='purpose':audit['checkpoint_receipt']['value']['purpose']='fit_probe_discarded'
+    if mutation=='size':audit['checkpoint_readback']['bytes']=2*1024**3+1
+    if mutation=='cursor':audit['checkpoint_receipt']['value']['cursor']['index']=801
+    if mutation=='bool_count':audit['checkpoint_receipt']['value']['updates']=True
+    if mutation=='partial_gradient':audit['checkpoint_receipt']['value']['gradients_pending']=True
+    assert train.classify_chunk(report,spec,evidence)[0]!='training_chunk_paused_and_cleanup_verified'
+
+
+@pytest.mark.parametrize('reason',['worker_failed','resource_pressure_stop_ours_first','ssh_lease_pipe_closed','guardian_interrupted'])
+def test_engine_pressure_lease_or_unknown_controls_hold_even_with_old_durable_checkpoint(monkeypatch,reason):
+    report,spec,evidence=chunk_fixture(monkeypatch,guard_state=reason)
+    assert train.classify_chunk(report,spec,evidence)[0]=='training_chunk_stopped_and_cleanup_verified'
+
+
+def test_forty_epoch_completion_does_not_claim_performance_or_factory_qualification(monkeypatch):
+    report,spec,evidence=chunk_fixture(monkeypatch,epoch=40,index=0,guard_state='worker_succeeded')
+    report['exit_code']=0
+    report['post_exit_audit']['training_receipt']={'value':{'training_completed':True,'binding':evidence['binding'],
+        'cursor':{'epoch':40,'index':0},'updates':2520,'committed_exposures':39920,'checkpoint_sha256':'b'*64}}
+    state,_,reason=train.classify_chunk(report,spec,evidence)
+    assert state=='training_chunk_complete_and_cleanup_verified' and reason.endswith('performance_unverified')
+
+
+def test_ledger_prevents_duplicate_owners_active_adoption_and_retains_attempt_cost(tmp_path,monkeypatch):
+    monkeypatch.setattr(train,'QA',tmp_path)
+    identity='a'*64;job='00000000-0000-4000-8000-bd7662a5eeb4'
+    with train.RunLedger(identity) as ledger:
+        with pytest.raises(ValueError,match='already_active'):
+            with train.RunLedger(identity):pass
+        ledger.reserve(job,0)
+        with pytest.raises(ValueError,match='adoption_audit'):ledger.next_chunk()
+        report={'job_id':job,'chunk_index':0,'started_at':1,'ended_at':10,'elapsed_wall_seconds':9,
+            'state':'training_chunk_stopped_and_cleanup_verified','cleanup_verified':True,'stop_reason':'engine',
+            'durable_checkpoint':None}
+        path=tmp_path/(job+'.json');train.cuda.save_report(path,report);ledger.finish(report,path)
+        with pytest.raises(ValueError,match='prior_failure'):ledger.next_chunk()
+    with train.RunLedger(identity) as ledger:
+        assert len(ledger.value['attempts'])==1 and ledger.value['attempts'][0]['elapsed_wall_seconds']==9
+
+
+def test_corrupt_ledger_validation_releases_os_lock(tmp_path,monkeypatch):
+    monkeypatch.setattr(train,'QA',tmp_path);identity='a'*64
+    folder=tmp_path/'runs'/identity;folder.mkdir(parents=True)
+    path=folder/'run.json';path.write_text(json.dumps({'identity_sha256':'b'*64,'attempts':[]}))
+    with pytest.raises(ValueError):
+        with train.RunLedger(identity):pass
+    path.unlink()
+    with train.RunLedger(identity) as ledger:assert ledger.value['state']=='new'
+
+
+def test_explicit_loop_continues_only_verified_normal_pause(tmp_path,monkeypatch):
+    monkeypatch.setattr(train,'QA',tmp_path)
+    context={'fit_evidence':{'binding':{'fixture':True},'registration':{'fixture':True}}}
+    monkeypatch.setattr(train,'parent_evidence',lambda:context);monkeypatch.setattr(train,'guard_module',lambda:object())
+    calls=[];states=iter(['training_chunk_paused_and_cleanup_verified','training_chunk_complete_and_cleanup_verified'])
+    def run(*args,**kwargs):calls.append(kwargs);return {'state':next(states)}
+    monkeypatch.setattr(train,'run_chunk',run)
+    assert train.main(['--execute','--continue-until-complete'])==0 and len(calls)==2
+    calls.clear();monkeypatch.setattr(train,'run_chunk',lambda *a,**k: calls.append(k) or {'state':'training_chunk_stopped_and_cleanup_verified'})
+    assert train.main(['--execute','--continue-until-complete'])==2 and len(calls)==1
+
+
+def test_progress_cost_records_exposure_replay_without_carrying_partial_gradients():
+    report={'initial_resume':{'updates':50,'committed_exposures':800},'durable_checkpoint':{'updates':100,'committed_exposures':1600},
+        'elapsed_wall_seconds':100,'post_exit_audit':{'progress_journal':{'event_counts':{'crop_exposed':900,'optimizer_committed':55},
+            'first_attempt':{'updates':50},'last_optimizer_commit':{'updates':105},'sha256':'a'*64,'partial_tail_bytes':0}}}
+    value=train.cost_summary(report)
+    assert value['observed_updates_after_last_durable_checkpoint']==5 and value['observed_exposures_after_last_durable_checkpoint']==100
+    assert value['partial_accumulation_carried_into_resume'] is False
+
+
+def test_remote_readback_has_two_gib_absolute_ceiling_and_no_deserialization():
+    tree=ast.parse('c="{}"\n'+train.POST_AUDIT,feature_version=(3,10))
+    imports={alias.name for node in ast.walk(tree) if isinstance(node,ast.Import) for alias in node.names}
+    assert not imports&{'torch','torchvision','numpy'}
+    assert 'st.st_size<=2*1024**3' in train.POST_AUDIT and 'hash_deadline=time.monotonic()+40' in train.POST_AUDIT
+    assert "audit['progress_journal']=None" in train.POST_AUDIT and "own_artifact('training-result.json'" in train.POST_AUDIT
+    assert 'guardian-runtime-postexit.json' in train.POST_AUDIT and 'POSIX_FADV_DONTNEED' in train.POST_AUDIT

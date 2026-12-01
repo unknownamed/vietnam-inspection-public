@@ -1,0 +1,26 @@
+# Local dependencies and generated work
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+qa-output/
+
+# Private inputs, large assets, and execution outputs
+references/private/
+datasets/
+models/
+runtime/
+runs/
+artifacts/
+*.log
+
+# Credentials must never enter source or deliverables
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,182 @@
+{
+  "calibration": {
+    "DEV_not_used_to_fit_cutoff": true,
+    "alpha": 0.02,
+    "cutoff": "CAL64_photo_maximum_score",
+    "population2percent_FPR_not_certified_by64CAL_or16DEV": true,
+    "positive_rule": "strictly_greater_than_cutoff",
+    "rank": "ceil(65*.98)=64",
+    "same_normal_CAL64_as_L": true,
+    "ties": "normal"
+  },
+  "candidate_families_added": [],
+  "data": {
+    "CAL_normal": 64,
+    "DEV_defect": 16,
+    "DEV_normal": 16,
+    "REF_CAL_original_ok_front_normal_only": true,
+    "REF_normal": 32,
+    "all_roles_historical_exposure_unknown_not_unused_FINAL": true,
+    "cohort": {
+      "path": "qa-output/r18-casting-normal-adaptation-v1/cohort.json",
+      "sha256": "442b899ae568f73e85d22ebe95336d1e1f5afa4ddd373dd623d70d4175240fce"
+    },
+    "encoded_input_bytes": 19071967,
+    "native_instance_or_semantic_GT_available": false,
+    "native_size": [
+      512,
+      512
+    ],
+    "no_resize_or_augmentation": true,
+    "original_folder_GT_unchanged": true,
+    "original_label_free_inputs": {
+      "path": "qa-output/dinov3-L-casting-normal-reference-v1/label-free-inputs-v1.json",
+      "sha256": "43df230ccd002e018bec13697a6d0fa8905a69f858cec71ee6654e75ea2ca6d1"
+    },
+    "physical_independence_unknown": true,
+    "roles_not_official_publisher_split": true,
+    "same_original_L_REF_CAL_DEV_membership_pixels_and_order": true,
+    "source": "retained_original_Casting512_only",
+    "source_terms": "retained_CC-BY-NC-ND-4.0_internal_public_data_development_research_only_no_commercial_factory_or_redistribution_rights_inferred"
+  },
+  "decision": {
+    "after_closed_score_select_one_development_focus_from_all_valid_comparable_evidence": true,
+    "all_DEV_denominators_retained": true,
+    "all_old_sources_results_failed_attempts_exposure_and_cost_retained": true,
+    "compare_with_same_Casting_L_REF_CAL_DEV_and_all_existing_valid_Casting32_packages": true,
+    "execution_failure_is_unmeasured_not_zero_performance": true,
+    "last_new_cross_product_comparison_planned_before_today_selection": true,
+    "no_automatic_retry_or_bank_growth": true,
+    "no_candidate_sweep_or_automatic_additional_trial": true,
+    "no_new_SoliDAIR_7B_trial": true,
+    "no_universal_model_winner_or_factory_qualification": true,
+    "prior_MPDD_equal_image_counts_better_7B_semantics_is_development_evidence_not_factory_qualification": true,
+    "reduced_Casting_recall_or_higher_FP_not_hidden_by_MPDD_semantics": true,
+    "target_image_recall_minimum": 0.95,
+    "target_normal_FPR_maximum": 0.02
+  },
+  "derivation": {
+    "frozen_MPDD_source_pins": {
+      "configs/comparison/mpdd-7b-normal-reference-v1.plan.json": "057faf0354cc8666e2bed2571edc1da5556a5e46307083f609a0204ad912d0e9",
+      "mnc_harness/dinov3_7b_mpdd_guard_v1.py": "d38cabc390909129266c6ca91976646779c6413f09b5359f5fefdd6fd8458f43",
+      "tools/lab-dinov3-7b-mpdd-normal-reference-v1.py": "11418fec97c5d9308013fc495b1f15d7128349277afcb6e888d572009f258a32",
+      "tools/run-lab-dinov3-7b-mpdd-normal-reference-v1.py": "e02c21770e5495913937c441e33d033e94e3ce1c35034c64bca4abeb9814f7f1"
+    },
+    "guard_protection_resource_policy_and_offline_loader_unchanged": true,
+    "required_change_scope": "new_paths_scope_Casting_inputs_native512_token_grid_bank_counts_and_location_unmeasured_only"
+  },
+  "environment_reuse": {
+    "historical_full_SHA_is_not_current_every_payload_byte_proof": true,
+    "install_or_download": false,
+    "latest_Root_qualified_score": {
+      "path": "qa-output/dino-7B-mpdd-normal-reference-v1/Root-score-v1.json",
+      "sha256": "4a20a027f2df93dcb73281964de3bd898b2d67e4233f06945d1751c69f1118d0"
+    },
+    "latest_completed_revalidation": {
+      "path": "qa-output/dino-7B-mpdd-normal-reference-v1/00000000-0000-4000-8000-b313bf743a3e.json",
+      "sha256": "5b81da89e58459fb7e5816e051208dc39e2d08bd9e5fb7379461b5feac93bb40"
+    },
+    "new_full_tree_SHA_claimed": false,
+    "only_missing_cohort_transfer": true,
+    "qualified_prior_closed_report": {
+      "path": "qa-output/dinov3-7B-screen32-v2/00000000-0000-4000-8000-25c7d7be4cf7.json",
+      "sha256": "27e33a99118c4f12a0aafa54effbb841bc0b242b34d608ce32ac5c3f47bb4f91"
+    },
+    "reuse_prior_full_tree_SHA_plus_current_exact_inventory_identity_lease_and_critical_SHA": true,
+    "same_qualified_runtime_9_retained_asset_FDs_and_guard_protocol": true
+  },
+  "lab_profile": {
+    "CPU_cores": 4,
+    "CPU_swap_max": 0,
+    "GPU_allocator_MiB": 20480,
+    "GPU_allocator_fraction": 0.42,
+    "GPU_context_reserve_MiB": 1024,
+    "GPU_global_free_stop_MiB": 8192,
+    "GPU_index_observed": 3,
+    "GPU_uuid": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "all_exit_ours_cleanup_and_two_postexit_observations": true,
+    "compute_burst_seconds": 4.0,
+    "finite128forwards_is_work_bound": true,
+    "foreign_memory_growth_stop_MiB": 64,
+    "foreign_presence_alone_not_ban": true,
+    "host_RAM_reserve_GiB": 32,
+    "lease_TTL_seconds": 5,
+    "memory_PSI_full_avg10_max": 0.5,
+    "missing_per_process_SM": "unknown_not_zero",
+    "new_foreign_GPU_process_stop": true,
+    "own_nice": 19,
+    "postexit_cleanup_audit_timeout_seconds": 180,
+    "preapproval_fault_timeout_seconds": 180,
+    "private_MemoryMax_GiB": 32,
+    "quiet_protocol": "existing_GPU_drain_and_fresh_aggregate_quiet_window_v2",
+    "quiet_seconds": 2.1,
+    "release_wait_seconds": 7.0,
+    "sample_gap_max_seconds": 0.5,
+    "settle_seconds": 2.6,
+    "total_execution_wall_limit_seconds": null
+  },
+  "latest_completed_execution_evidence": {
+    "cleanup_verified": true,
+    "current_admission_must_be_observed_again_before_new_owned_work": true,
+    "model_forwards": 128,
+    "prior_scope": "MPDD_native1024_not_Casting_performance",
+    "report": {
+      "path": "qa-output/dino-7B-mpdd-normal-reference-v1/00000000-0000-4000-8000-b313bf743a3e.json",
+      "sha256": "5b81da89e58459fb7e5816e051208dc39e2d08bd9e5fb7379461b5feac93bb40"
+    },
+    "score": {
+      "path": "qa-output/dino-7B-mpdd-normal-reference-v1/Root-score-v1.json",
+      "sha256": "4a20a027f2df93dcb73281964de3bd898b2d67e4233f06945d1751c69f1118d0"
+    },
+    "wall_seconds": 740.7960000000894
+  },
+  "localization": {
+    "GT": "unavailable_original_Casting_folder_image_labels_only",
+    "Gaussian_morphology_components_arbitrary_instance_GT_or_GT_tuning": false,
+    "instance_or_semantic_metrics": "unmeasured_no_fabricated_GT",
+    "prediction": "raw32x32_patch_distance_saved_no_location_GT_no_geometry_or_components",
+    "raw_patch_map_saved": true
+  },
+  "model": {
+    "CUDA_bank_chunk_bytes": 134217728,
+    "CUDA_bank_chunk_rows": 8192,
+    "asset_root": "/tmp/mnc-harness-1015/00000000-0000-4000-8000-b26f8761da77",
+    "bank_storage": "raw_FP32_little_endian_row_major_CPU_memmap",
+    "coreset_PCA_aggregation_sweep_or_learning": false,
+    "distance": "1_minus_max_L2_normalized_dot_product_clamp_min0",
+    "features": "last_hidden_state_exclude_CLS_and4registers_final1024tokens_dimension4096",
+    "image_score": "maximum_patch_distance",
+    "maximum_model_forwards": 128,
+    "nine_retained_FD_identity_reuse_no_bulk_weight_rehash": true,
+    "normal_bank_bytes": 536870912,
+    "normal_bank_shape": [
+      32768,
+      4096
+    ],
+    "normalization": "RGB1over255_ImageNet_mean_std",
+    "official_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+    "offline_loader_sha256": "2f5ce23511552718505b9e44c423a9fdd1d507914ff0b4cf3724966e4a1756d2",
+    "precision": "official_FP32_shards_one_tensor_BF16_load_frozen_eval_SDPA_FP32_features_similarity_TF32_false",
+    "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+    "weight_bundle_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45"
+  },
+  "new_optimizer_updates": 0,
+  "plan_id": "casting-7b-normal-reference-v1",
+  "preexecution_estimate_not_measurement": {
+    "NN_bank_query_pairs_one_sixteenth_of_native1024_case": true,
+    "bounds_are_planning_estimates_not_wall_kill_limits": true,
+    "fixed_loader_guard_and_quiet_window_costs_not_linearly_scaled": true,
+    "native512_has1024rather_than4096_patch_tokens": true,
+    "not_an_actual_Casting7B_measurement_or_ETA": true,
+    "prior_MPDD_native1024_completed_forward_count": 128,
+    "prior_MPDD_native1024_elapsed_wall_seconds": 740.7960000000894,
+    "rough_new_run_wall_minutes": [
+      3,
+      12
+    ],
+    "transfer_at32MiBps_ideal_seconds": 0.5683889091014862
+  },
+  "prior_detection_heads_or_optimizer_loaded": false,
+  "purpose": "one_existing_7B_native512_Casting_normal_reference_comparison_before_development_focus_selection",
+  "schema_version": 1
+}

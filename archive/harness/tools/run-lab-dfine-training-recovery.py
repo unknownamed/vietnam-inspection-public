@@ -1,0 +1,233 @@
+"""Fixed original-3a7 protected CPU recovery parent; default inert, no ML."""
+import argparse
+import base64
+from dataclasses import asdict
+import hashlib
+import json
+from pathlib import Path
+import re
+import shlex
+import signal
+import sys
+import time
+from types import ModuleType
+from uuid import uuid4
+
+PROJECT=Path(__file__).resolve().parent.parent
+DEV_PARENT=PROJECT/'tools/run-lab-dfine-dev.py'
+DEV_PARENT_SHA='2c53687b055b7131d2e19515122e6415735074fdba31a5491ca2cbbeb2615b2c'
+HELPER=PROJECT/'tools/verify-dfine-training-recovery.py'
+CONTRACT=PROJECT/'mnc_harness/dfine_training_recovery.py'
+HELPER_SHA='d1c7704f3f1a1a78000287cddc11f56c4da1f69f9356af7ae63d00fa3cc88765'
+CONTRACT_SHA='8f3e58e4f7bef6155cc6e7d6d39303aecbefe0f61f9ca530859a8a6701a7e1b8'
+QA=PROJECT/'qa-output/dfine-training-recovery'
+ORIGINAL=PROJECT/'qa-output/dfine-lab-training-v3/00000000-0000-4000-8000-5b95028fe82a.json'
+METADATA=PROJECT/'qa-output/dfine-training-metadata-audit/00000000-0000-4000-8000-5b95028fe82a/00000000-0000-4000-8000-c4c49c5e31f5/audit.json'
+PLAN=PROJECT/'runtime/dfine-development/recovery-dd7713/recovery-plan.json'
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def module(path,expected,name):
+    raw=Path(path).read_bytes()
+    if expected is None or hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('training_recovery_parent_source_not_frozen')
+    value=ModuleType(name);value.__file__=str(path);sys.modules[name]=value;exec(compile(raw,str(path),'exec'),value.__dict__)
+    return value
+
+
+def tools():
+    if HELPER_SHA is None or sha(HELPER)!=HELPER_SHA:raise ValueError('training_recovery_helper_not_frozen')
+    dev=module(DEV_PARENT,DEV_PARENT_SHA,'_recovery_frozen_non_ml_parent_utility');dependencies=dev.dependency_preflight()
+    contract=module(CONTRACT,CONTRACT_SHA,'_recovery_fixed_contract_parent');cuda=dev.cuda_module()
+    return dev,contract,cuda,dependencies
+
+
+def evidence(dev,contract,cuda):
+    original=dev.local_bytes(ORIGINAL,4*1024**2,contract.ORIGINAL_SHA);audit=dev.local_bytes(METADATA,4*1024**2,contract.AUDIT_SHA)
+    plan=contract.fixed_plan(original,audit);contract.validate_plan(plan)
+    if dev.local_bytes(PLAN,256*1024,contract.FIXED_PLAN_SHA)!=contract.canonical(plan):raise ValueError('training_recovery_parent_plan_changed')
+    old=contract.parse(original);identity=contract.fingerprint({'binding':old['expected_binding'],
+        'runtime_registration':old['spec']['command']['runtime_registration']})
+    ledger=PROJECT/'qa-output/dfine-lab-training-v3/runs'/identity/'run.json'
+    ledger_raw=dev.local_bytes(ledger,4*1024**2)
+    value=contract.parse(ledger_raw)
+    if (value.get('training_run_id')!=contract.RUN or value.get('active_job_id') not in (None,contract.JOB) or value.get('state')!='blocked'
+            or len(value.get('attempts',[]))!=1 or value['attempts'][0].get('job_id')!=contract.JOB
+            or value['attempts'][0].get('ended_at')!=old.get('ended_at') or value['attempts'][0].get('state')!='not_verified'
+            or value['attempts'][0].get('elapsed_wall_seconds')!=old['elapsed_wall_seconds']
+            or value['attempts'][0].get('report_sha256')!=contract.ORIGINAL_SHA):raise ValueError('training_recovery_original_blocked_ledger_required')
+    preparation=cuda.installer_evidence(cuda.load_preparation_success(),cuda.read_json(PROJECT/'requirements/model-runtime-lab.lock.json'))
+    finalizer_report=cuda.read_json(PROJECT/'qa-output/lab-guard/runtime-permissions-finalization.json');finalizer=cuda.finalizer_evidence(finalizer_report)
+    if finalizer['registration']!=plan['runtime_registration']:raise ValueError('training_recovery_original_registration_changed')
+    return {'plan':plan,'original_raw':original,'audit_raw':audit,'ledger_path':ledger,'ledger_sha256':contract.digest(ledger_raw),
+        'preparation':preparation,'finalizer':finalizer,'finalizer_report':finalizer_report}
+
+
+def validate_resources(preflight,post,plan,guard):
+    stop=plan['prior_stop_snapshot'];prior_keys={tuple(row) for row in plan['prior_receipt']['owned_identity_keys']}
+    for name,raw in [('baseline',preflight['baseline']),('current',preflight['current']),('after',post['snapshot'])]:
+        processes=tuple(guard.GpuProcess(**r) for r in raw['gpu_processes']);states=tuple(guard.GpuState(**r) for r in raw['gpus'])
+        snapshot=guard.ResourceSnapshot(**{**raw,'gpu_processes':processes,'gpus':states})
+        selected=[gpu for gpu in states if gpu.uuid==plan['prior_receipt']['gpu_uuid']]
+        if (snapshot.gpu_telemetry_complete is not True or snapshot.boot_id!=stop['boot_id']
+                or snapshot.observed_monotonic<stop['observed_monotonic']+60 or snapshot.memory_available_bytes<32*1024**3
+                or not 0<=snapshot.memory_psi_full_avg10<=.5 or len(selected)!=1 or selected[0].free_mib<12000+1024+16384
+                or selected[0].utilization_percent>10 or any((p.pid,p.uid,p.start_ticks) in prior_keys for p in processes)):
+            raise ValueError('training_recovery_fresh_host_gpu_clearance_required')
+    return {'cooldown_seconds_at_least':60,'same_boot_id':stop['boot_id'],'baseline':preflight['baseline'],
+        'current':preflight['current'],'after':post['snapshot'],'prior_stop_observed_monotonic':stop['observed_monotonic']}
+
+
+def post_audit(client,spec,cuda):
+    constants=cuda.audit_constants(spec)
+    try:
+        data=cuda.remote_json(client,cuda.COMMON+r'''
+folder=pathlib.Path(c['cwd']);directory(folder)
+result=folder/'recovery-runtime-result.json';receipt=folder/'recovery-runtime-receipt.json'
+raw=content(receipt,1024*1024) if receipt.exists() else None
+value=json.loads(content(result,1024*1024)) if result.exists() else None
+import base64
+print(json.dumps({'recovery_runtime_result':value,'recovery_runtime_receipt':json.loads(raw) if raw is not None else None,
+ 'recovery_runtime_receipt_sha256':hashlib.sha256(raw).hexdigest() if raw is not None else None,
+ 'recovery_runtime_receipt_raw_base64':base64.b64encode(raw).decode('ascii') if raw is not None else None}))
+''',constants,timeout=20,limit=2*1024**2)
+    except Exception as error:data={'recovery_metadata_readback_error_type':type(error).__name__}
+    # Real typed NVML/proc/unit observations must follow all metadata readback.
+    audit=cuda.remote_json(client,cuda.POST_AUDIT,constants,timeout=20,limit=2*1024**2);audit.update(data);return audit
+
+
+def validate_success(report,contract,cuda):
+    result=contract.validate_cpu_report(report,guard=cuda,expected_helper_sha256=HELPER_SHA,
+        expected_contract_sha256=CONTRACT_SHA,expected_parent_sha256=sha(__file__))
+    actual=validate_resources(report['preflight'],report['post_exit_audit'],report['recovery_plan'],cuda)
+    if report.get('resource_clearance')!=actual:raise ValueError('training_recovery_recorded_clearance_changed')
+    return result
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--execute',action='store_true');args=parser.parse_args(argv)
+    if not args.execute:print(json.dumps({'state':'not_executed','model_imported':False,'gpu_context_created':False}));return 0
+    try:dev,contract,cuda,dependencies=tools();context=evidence(dev,contract,cuda)
+    except (ValueError,OSError,ImportError,KeyError,TypeError) as error:
+        print(json.dumps({'state':'recovery_admission_not_ready','error_type':type(error).__name__,'executed':False}));return 2
+    pointer=QA/'success.json'
+    if pointer.exists():
+        prior=dev.read(pointer);original=QA/(prior['job_id']+'.json')
+        if sha(original)!=prior.get('original_report_sha256'):raise ValueError('training_recovery_prior_success_report_changed')
+        validate_success(prior,contract,cuda)
+        print(json.dumps({'state':'verified_existing_recovery_reused','job_id':prior['job_id'],'executed':False}));return 0
+    # Any recorded unchanged failure or interrupted reservation is retained and
+    # blocks repetition. Recovery never clears the training ledger or this claim.
+    QA.mkdir(parents=True,exist_ok=True)
+    claim=QA/'claims'/(contract.fingerprint({'parent':sha(__file__),'helper':HELPER_SHA,'plan':contract.FIXED_PLAN_SHA})+'.json')
+    claim.parent.mkdir(exist_ok=True)
+    if claim.exists():raise ValueError('training_recovery_recorded_attempt_requires_changed_reviewed_implementation')
+    job=str(uuid4());cwd=contract.ROOT+'/'+job;path=QA/(job+'.json');client=sftp=channel=spec=None
+    with claim.open('x',encoding='utf-8') as stream:stream.write(json.dumps({'job_id':job,'helper_sha256':HELPER_SHA,'parent_sha256':sha(__file__)}))
+    report={'schema_version':1,'job_id':job,'state':'recovery_not_launched','execution_attempted':False,'cleanup_verified':None,
+        'started_at':time.time(),'recovery_plan':context['plan'],'parent_dependencies':dependencies,
+        'original_training_report_sha256':contract.ORIGINAL_SHA,'metadata_audit_sha256':contract.AUDIT_SHA,
+        'original_run_ledger_sha256':context['ledger_sha256'],'original_training_state_preserved':'not_verified',
+        'model_imported':False,'gpu_context_created':False,'original_report_modified':False,'run_ledger_modified':False}
+    sources=[Path(__file__),HELPER,CONTRACT,PROJECT/'mnc_harness/lab_guard.py',PROJECT/'tools/finalize-lab-runtime-permissions.py',PLAN,ORIGINAL,METADATA]
+    report['source_pins']={str(p):sha(p) for p in sources};cuda.save_report(path,report)
+    snapshot=QA/(job+'-source');snapshot.mkdir()
+    report['local_source_snapshot_files']={}
+    for index,source in enumerate(sources):
+        destination=snapshot/('%02d-%s'%(index,source.name))
+        destination.write_bytes(dev.local_bytes(source,4*1024**2,report['source_pins'][str(source)]))
+        report['local_source_snapshot_files'][str(source)]=str(destination)
+    def stopped(signum,frame):raise InterruptedError('training_recovery_parent_interrupted')
+    handlers={n:signal.signal(n,stopped) for n in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        client=cuda.connect();report['connected']=True
+        if cuda.remote_json(client,cuda.SETUP)!={'own_uid':1015,'root':contract.ROOT,'python_sha256':contract.PYTHON_SHA,
+                'python_version':[3,10,12],'isolated':True,'no_site':True}:raise ValueError('training_recovery_platform_changed')
+        sftp=client.open_sftp();sftp.mkdir(cwd,mode=0o700)
+        def upload(name,raw):
+            with sftp.file(cwd+'/'+name,'wx') as stream:stream.write(raw)
+            sftp.chmod(cwd+'/'+name,0o600)
+        guard_path=cwd+'/lab_guard.py';upload('lab_guard.py',dev.local_bytes(PROJECT/'mnc_harness/lab_guard.py',256*1024,contract.CPU_GUARD_SHA))
+        constants={'guard_path':guard_path,'guard_sha256':contract.CPU_GUARD_SHA,'runtime':cuda.RUNTIME,
+            'evidence':context['preparation'],'finalizer':context['finalizer'],'lock_sha256':cuda.LOCK_SHA,'input_sha256':cuda.INPUT_SHA,
+            'installer_sha256':cuda.INSTALLER_SHA,'python_sha256':contract.PYTHON_SHA,
+            'pins':[[guard_path,contract.CPU_GUARD_SHA],[cuda.PYTHON,cuda.PYTHON_SHA],*context['preparation']['preparation_pins']]}
+        preflight=cuda.remote_json(client,cuda.PREFLIGHT,constants)
+        if asdict(cuda.registration_from_preflight(preflight,context['preparation'],context['finalizer']))!=context['plan']['runtime_registration']:
+            raise ValueError('training_recovery_fresh_runtime_registration_changed')
+        validate_resources(preflight,{'snapshot':preflight['current']},context['plan'],cuda)
+        inputs=[(HELPER,'verify-dfine-training-recovery.py'),(CONTRACT,'training-recovery-contract.py'),
+            (PROJECT/'tools/finalize-lab-runtime-permissions.py','finalize-lab-runtime-permissions.py'),(PLAN,'recovery-plan.json'),
+            (ORIGINAL,'original-report.json'),(METADATA,'metadata-audit.json')]
+        for local,name in inputs:upload(name,dev.local_bytes(local,4*1024**2,report['source_pins'][str(local)]))
+        pins=tuple((cwd+'/'+name,sha(local)) for local,name in inputs)
+        arguments=('--execute','--plan',cwd+'/recovery-plan.json','--plan-sha256',contract.FIXED_PLAN_SHA,
+            '--source-sha256',HELPER_SHA,'--contract-sha256',CONTRACT_SHA)
+        spec=cuda.JobSpec(job_id=job,own_uid=1015,approved_root=contract.ROOT,cwd=cwd,guardian_path=guard_path,
+            guardian_sha256=contract.CPU_GUARD_SHA,command=cuda.ReviewedCommand(python_executable=cuda.PYTHON,python_sha256=cuda.PYTHON_SHA,
+                entrypoint=cwd+'/verify-dfine-training-recovery.py',entrypoint_sha256=HELPER_SHA,arguments=arguments,readonly_file_pins=pins,
+                review_ref='reviewed-fixed-pressure-stop-runtime-and-checkpoint-recovery'),
+            policy=cuda.GuardPolicy(shared_authorized_ref='user:2026-10-16-sharing-performance-development',mode='cpu',
+                max_runtime_seconds=900,lease_ttl_seconds=15,host_memory_reserve_bytes=32*1024**3))
+        report.update(spec=asdict(spec),preflight=preflight);upload('spec.json',contract.canonical(asdict(spec)))
+        report.update(execution_attempted=True,state='protected_cpu_recovery_running');cuda.save_report(path,report)
+        channel=client.get_transport().open_session(timeout=10)
+        command=['env','XDG_RUNTIME_DIR=/run/user/1015','DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1015/bus',
+            *cuda.systemd_launch_arguments(spec,cwd+'/spec.json')]
+        channel.exec_command(shlex.join(command));start=last=time.monotonic();channel.sendall(b'lease\n');discarded=0
+        while not channel.exit_status_ready() and time.monotonic()-start<935:
+            if time.monotonic()-last>=.5:channel.sendall(b'lease\n');last=time.monotonic()
+            if channel.recv_ready():discarded+=len(channel.recv(65536))
+            if channel.recv_stderr_ready():discarded+=len(channel.recv_stderr(65536))
+            if discarded>1024**2:raise ValueError('training_recovery_guardian_output_limit')
+            time.sleep(.05)
+        report['exit_code']=channel.recv_exit_status() if channel.exit_status_ready() else None
+    except BaseException as error:
+        report['error_type']=type(error).__name__
+        if isinstance(error,cuda.FixedHelperFailure):report['fixed_helper_failure']=error.diagnostic
+    finally:
+        if channel is not None:
+            try:channel.shutdown_write();channel.close()
+            except Exception:report['lease_close_unverified']=True
+        if sftp is not None:
+            try:sftp.close()
+            except Exception:report['sftp_close_unverified']=True
+        if client is not None:
+            try:
+                if client.get_transport() is None or not client.get_transport().is_active():
+                    client.close();client=cuda.connect()
+                if spec is not None:
+                    deadline=time.monotonic()+25
+                    while time.monotonic()<deadline:
+                        audit=post_audit(client,spec,cuda)
+                        if audit.get('unit_inactive') is True:break
+                        time.sleep(.5)
+                    report['post_exit_audit']=audit;report.update(cuda.evaluate_cleanup(audit,spec))
+                    try:report['resource_clearance']=validate_resources(report['preflight'],audit,context['plan'],cuda)
+                    except (ValueError,KeyError,TypeError) as error:report['resource_clearance_error_type']=type(error).__name__
+                else:
+                    constants=cuda.no_launch_constants(job,context['finalizer_report'])
+                    audit=cuda.remote_json(client,cuda.NO_LAUNCH_AUDIT,constants);report['no_launch_audit']=audit
+                    report.update(cuda.evaluate_no_launch(audit,job,execution_attempted=False))
+            except BaseException as error:report.update(cleanup_verified=None,audit_error_type=type(error).__name__)
+            finally:
+                try:client.close();report['ssh_connection_closed']=True
+                except Exception as error:report.update(ssh_connection_closed=False,ssh_close_error_type=type(error).__name__)
+        for n,handler in handlers.items():signal.signal(n,handler)
+    report['ended_at']=time.time();report['elapsed_wall_seconds']=report['ended_at']-report['started_at']
+    report['state']='protected_cpu_recovery_and_cleanup_verified'
+    try:
+        if sha(ORIGINAL)!=contract.ORIGINAL_SHA or sha(METADATA)!=contract.AUDIT_SHA or sha(context['ledger_path'])!=context['ledger_sha256']:
+            raise ValueError('training_recovery_original_evidence_changed')
+        validate_success(report,contract,cuda)
+    except (ValueError,KeyError,TypeError,OSError):report['state']='protected_cpu_recovery_failed_or_unverified'
+    cuda.save_report(path,report)
+    if report['state']=='protected_cpu_recovery_and_cleanup_verified':
+        raw=contract.canonical({**report,'original_report_sha256':sha(path),'original_report_path':str(path)})
+        with pointer.open('xb') as stream:stream.write(raw)
+    print(json.dumps({k:report.get(k) for k in ('state','job_id','exit_code','cleanup_verified','elapsed_wall_seconds','audit_error_type')}))
+    return 0 if report['state']=='protected_cpu_recovery_and_cleanup_verified' else 2
+
+
+if __name__=='__main__':raise SystemExit(main())

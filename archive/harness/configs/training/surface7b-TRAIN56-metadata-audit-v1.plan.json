@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "purpose": "original_TRAIN56_selected_patch_geometry_and_saved_fit200400_metadata_audit_v1",
+  "state": "fixed_pre_execution_Root_review_owned_CPU_required",
+  "inputs": {
+    "inputs": {
+      "path": "qa-output/surface7b-TRAIN-margin-summary-v1/inputs-v1.json",
+      "sha256": "309e4a5ab3698a8ffbb71af4b7e88fde3f34072b4bf88089ce341256409a55b2",
+      "bytes": 3626494
+    },
+    "cohort": {
+      "path": "qa-output/surface7b-bbox-patch-head-v1/cohort-v1.json",
+      "sha256": "d5b13bfe36979fa8f832410ef198b90618cd2b63f32c7572705459a927f9483e",
+      "bytes": 640583
+    },
+    "targets": {
+      "path": "qa-output/surface7b-bbox-patch-head-v1/train-targets-v1.json",
+      "sha256": "561694ca1b049747303c34ca4c68f92610851e4c16af218afd473808265a78eb",
+      "bytes": 537763
+    },
+    "records": {
+      "path": "configs/data/solidair-surface-v1.records.json",
+      "sha256": "00492fb2bb9308dc045f54cbae68e93cc5478e939104b1f381421d15c9b2dc95",
+      "bytes": 602291
+    },
+    "result200": {
+      "path": "runtime/surface7b-residual32-local-head-v1/local-training-result-v1.json",
+      "sha256": "6c87632716563737b71315fe2483118c5513da94b0387f044d0986709128c553",
+      "bytes": 221305
+    },
+    "result400": {
+      "path": "runtime/surface7b-residual32-resume400-CUDA-v1/local-training-result-v1.json",
+      "sha256": "0318f1c8de2181766657f0ae87a298050d33b98b1d1821cd12ac8f816ad4da67",
+      "bytes": 218870
+    },
+    "binding200": {
+      "path": "qa-output/surface7b-residual32-local-head-v1/head-binding-v1.json",
+      "sha256": "58544c2ba4743c2ad5b81616811e890470ba2197d1746073fe95d01835092173",
+      "bytes": 2562
+    },
+    "binding400": {
+      "path": "qa-output/surface7b-residual32-resume400-CUDA-v1/head-binding-v1.json",
+      "sha256": "6fec317138ad5dad3abce4193e53efbaa66d610293f8e44887f84c99c3fe12a4",
+      "bytes": 3886
+    },
+    "score200": {
+      "path": "qa-output/surface7b-residual-mlp32-eval864-v1/Root-R-score-v2.json",
+      "sha256": "0a41d735d3ed9131ce32862ca43563fac1f67e8ccc66b8db96f8534c0511ca2f",
+      "bytes": 121625
+    },
+    "score400": {
+      "path": "qa-output/surface7b-residual32-continued400-eval864-v1/Root-score-v1.json",
+      "sha256": "9218d7ae1b3d2069248db2cf0bc8e414aefbe26e51e6e4c682e870e2acf70860",
+      "bytes": 158860
+    },
+    "diagnostic400": {
+      "path": "qa-output/surface7b-continued400-transition-v1/actual400-error-analysis-v1.json",
+      "sha256": "cad2404f1311500106f15dd49997f720669eaeb9d124b6cc884c03641fd2ba88",
+      "bytes": 20502
+    }
+  },
+  "budget": {
+    "TRAIN_original_GT": 56,
+    "TRAIN_positive_photos": 43,
+    "TRAIN_crop_views": 55,
+    "selected_rows": 33259,
+    "positive_rows": 2795,
+    "negative_rows": 30464,
+    "feature_payload_reads": 0,
+    "checkpoint_deserialization": 0,
+    "new_model_forwards": 0,
+    "new_optimizer_updates": 0,
+    "CPU_processors": 2,
+    "private_WindowsJob_MiB": 4096,
+    "natural_wall_limit_seconds": null
+  },
+  "geometry": "Preserved originalfloatGT/native1024crop origins/grid16; exact selectedcenterlabel assignment andbboxrectangleunioncoverage, not semanticmask/score response. No rawimages/features.",
+  "exposure": "Everyfixed selectedrow occurs once perfullpoolupdate; compute perGTassignedrowviews x200 andx400; duplicatecropviews staydistinct, nativegeometryuniononly preventsarea doublecount.",
+  "saved_fit_comparison": "Use postupdate storedlogit0 counts/extrema; 400postfitBCE absent so markmissing; last ledger objective ispreupdate andmarked separately. CPU200\u2192CUDAadditional200 disclosure preserved.",
+  "missing_artifacts": "Bound results do not provide perselectedrow/perGT/perrole signedlogits200400. Labels/geometry/globalfit cannot determine TRAINresponse aboveeachfrozenCALcut. Originaluniformlogits areanotherhead andcannot substitute.",
+  "prohibited": [
+    "feature/checkpoint/image read",
+    "newML/SSH/GPU",
+    "cutoff or morphology orGT changes",
+    "DEVfitting or roles changes",
+    "automatic nextoptimizerextension"
+  ],
+  "source_immutability": "Newhelper/wrapper/plan only; alloriginalassets unchanged."
+}

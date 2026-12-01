@@ -1,0 +1,88 @@
+{
+  "actual_SSH_prepare_training_evaluation": false,
+  "adopt_gate": {
+    "FP_max": 0,
+    "TP_min": 2,
+    "failure_action": "preserve_candidate_and_stop_sampler_experiment_no_extra_budget_or_DEV_sweep",
+    "original_location_matches_min": 1
+  },
+  "budget": {
+    "CPU_maintenance_phase_limit_seconds": null,
+    "feature_payload_bytes": 57982058496,
+    "head_eval_tiles": 864,
+    "new_backbone_forwards": 0,
+    "new_feature_or_bank_transfer_bytes": 0,
+    "new_head_transfer_bytes": "Exact closed local checkpoint pin; no placeholder SHA.",
+    "new_optimizer_updates": 0,
+    "official7B_model_loads": 0,
+    "selection_head_batches": 0,
+    "total_wall_seconds": null
+  },
+  "head_binding": "Exact actual closed instance-balanced CPU200 checkpoint/result/completion/source proof; no placeholder SHA.",
+  "head_or_DEV_tuning": false,
+  "input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "one_change_from_failed_CPU_selection_training_run": "이미 완료한 선택물과 로컬 fresh200 최종 head를 재사용하고 연구실은 저장 특징864개의 head 평가만 수행한다.",
+  "one_change_from_original_uniform_head": "Uniform original GT instance then uniform assigned positive patch; original uniform negatives/statistics/seed/architecture/budget fixed.",
+  "plan_id": "surface7b_instance_balanced_head_cached_eval864_v1",
+  "preservation": {
+    "exact_owner_STOP_two_cleanup_sourcepost_SSH_close": true,
+    "original_HEAD_and_results": true,
+    "original_failed_report_and_actual_optimizer_unknown": true,
+    "original_feature_FD_SHA_identity": true,
+    "per_tile_map_and_metadata_atomic_preservation": true
+  },
+  "resources": {
+    "CPU_cores": 4,
+    "CPU_some_full_avg10_stop": [
+      20.0,
+      5.0
+    ],
+    "GPU": "현재 관측 및 우리 GPU 점유0만 확인; free/util/foreign-presence 예약 없음",
+    "IO_some_avg10_stop": 10.0,
+    "MemoryHigh_and_Max_GiB": 12,
+    "admission_RAM_GiB": 44,
+    "host_RAM_reserve_GiB": 32,
+    "memory_PSI_full_avg10_stop": 0.5
+  },
+  "roles": {
+    "CAL": {
+      "cut": "64사진의 각9tile MAX logit 중 최댓값, strict >, ties normal, DEV 미사용",
+      "normal_photos": 64,
+      "tiles": 576
+    },
+    "DEV": {
+      "original_instance_bbox_GT": 20,
+      "photos": 32,
+      "tiles": 288
+    }
+  },
+  "schema_version": 1,
+  "state": "pre_result_preparation_not_executed",
+  "task_specific_IO": {
+    "IO_full_avg10_warning_percent": 1.0,
+    "existing_threshold_not_raised_to_clear_observed_1_63": true,
+    "global_and_own_pressure_do_not_prove_external_delay": true,
+    "helper": {
+      "bytes": 5788,
+      "path": "mnc_harness/surface7b_eval864_io_v2.py",
+      "sha256": "89eceaaf45742d153d451bcafd44b23df5781aaed22cf7ab72e030638264e3c6"
+    },
+    "max_continuous_warning_seconds": 30.0,
+    "no_generic_pause_resume_scheduler": true,
+    "observation": [
+      "global /proc/pressure/io some/full avg10와total",
+      "own cgroup io.pressure some/full avg10와total",
+      "own cgroup io.stat rbytes/wbytes/rios/wios",
+      "실제 worker feature bytes read"
+    ],
+    "persistent_action": "부분 지도/비용/IO관측을 보존한 뒤 우리 작업만 종료·정리한다.",
+    "poll_seconds": 0.2,
+    "read_backpressure_boundary_bytes": 16777216,
+    "read_chunk_bytes": 1048576,
+    "warning_action": "worker 자체 필수 read를 양보하고 CPU/IO/소유/STOP 감시는 계속한다. 경고 해소 시 동일 FD로 남은 bytes만 읽는다."
+  }
+}

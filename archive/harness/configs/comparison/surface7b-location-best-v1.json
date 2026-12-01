@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "measured_experimental_Surface_location_best_not_product_registration",
+  "selected_model_family": "configs/comparison/development-focus-v3.json",
+  "experiment": "residual_MLP32_GT_equalweight_fresh200",
+  "checkpoint": {
+    "path": "runtime/surface7b-residual32-GTweight-local-head-v1/patch-head200.pt",
+    "sha256": "af9a810eb301b9e3d9bce44fa2372979180b24646fa3fbda4ce72cdd5f856776",
+    "bytes": 1670558
+  },
+  "training": {
+    "head_precision": "float32",
+    "actual_optimizer_updates": 200,
+    "original_TRAIN_positive_photos": 43,
+    "original_TRAIN_GT_boxes": 56,
+    "positive_rows": 2795,
+    "negative_rows": 30464,
+    "new_backbone_updates": 0,
+    "only_change_vs_matched_control": "positive_GT_loss_contribution_weights_with_original_class_balance"
+  },
+  "score": {
+    "path": "qa-output/surface7b-residual32-GTweight-aggregate-v1/Root-GTW-score-v1.json",
+    "sha256": "ac05f5f8ac0b633980b5fc8ce7b290b70b720b81e001824f17da019bd34719a5",
+    "bytes": 124701,
+    "exposed_DEV_images": 32,
+    "positive_images": 12,
+    "normal_images": 20,
+    "TP": 3,
+    "FN": 9,
+    "FP": 0,
+    "TN": 20,
+    "image_AUROC": 0.8041666666666667,
+    "original_GT_instances": 20,
+    "matched_instances": 2,
+    "predicted_boxes": 3,
+    "IoU": 0.5,
+    "matching": "maximum_cardinality_one_to_one",
+    "location_recall": 0.1,
+    "box_precision": 0.6666666666666666,
+    "CAL_normal_images": 64,
+    "cut_rule": "normal_photoMAX_MAX_strict_greater_ties_normal",
+    "cutoff": 8.82055950164795,
+    "type": null,
+    "predeclared_experiment_gate_passed": true
+  },
+  "matched_control_preserved": {
+    "score": "qa-output/surface7b-residual-mlp32-eval864-v1/Root-R-score-v2.json",
+    "sha256": "0a41d735d3ed9131ce32862ca43563fac1f67e8ccc66b8db96f8534c0511ca2f",
+    "TP": 3,
+    "FN": 9,
+    "FP": 0,
+    "TN": 20,
+    "matched_instances": 1,
+    "predicted_boxes": 4,
+    "image_AUROC": 0.7291666666666666
+  },
+  "target_contract_unchanged": "configs/evaluation/product-development-targets-v2.json",
+  "original_image_and_location_targets_met": false,
+  "product_runtime_replaced": false,
+  "factory_or_all_products_qualified": false,
+  "all_prior_checkpoints_costs_failures_and_exposure_preserved": true
+}

@@ -1,0 +1,160 @@
+{
+  "calibration": {
+    "DEV_not_used_to_fit_cutoff": true,
+    "alpha": 0.02,
+    "cutoff": "CAL64_photo_maximum_score",
+    "population2percent_FPR_not_certified_by64CAL_or16DEV": true,
+    "positive_rule": "strictly_greater_than_cutoff",
+    "rank": "ceil(65*.98)=64",
+    "same_normal_CAL64_as_L": true,
+    "ties": "normal"
+  },
+  "candidate_families_added": [],
+  "data": {
+    "CAL_normal": 64,
+    "DEV_defect": 16,
+    "DEV_normal": 16,
+    "DEV_official_TEST_already_exposed_not_FINAL": true,
+    "REF_CAL_official_TRAIN_normal_only": true,
+    "REF_normal": 32,
+    "cohort": {
+      "path": "qa-output/dino-L-mpdd-normal-reference-v1/cohort.json",
+      "sha256": "dfce4000229147b6bd29e93074e5a43cb089cd03b2b72966108c2804416271cd"
+    },
+    "encoded_input_bytes": 137207693,
+    "native_size": [
+      1024,
+      1024
+    ],
+    "no_resize_or_augmentation": true,
+    "original_label_free_inputs": {
+      "path": "qa-output/dino-L-mpdd-normal-reference-v1/label-free-inputs-v1.json",
+      "sha256": "00eadf03dfda52f8d063e8df12b58d8fb09015b7b43a7e0b314671d08d86a741"
+    },
+    "physical_independence_unknown": true,
+    "same_original_L_REF_CAL_DEV_membership_pixels_and_order": true,
+    "semantic_GT_only_no_bbox_instance_GT": true,
+    "source_terms": "retained_CC-BY-NC-SA-4.0_internal_research_no_factory_rights_claim"
+  },
+  "decision": {
+    "all_DEV_denominators_retained": true,
+    "all_old_sources_results_failed_attempts_exposure_and_cost_retained": true,
+    "compare_with_same_L_REF_CAL_DEV_and_current_productR18_DEV32": true,
+    "execution_failure_is_unmeasured_not_zero_performance": true,
+    "no_automatic_retry_or_bank_growth": true,
+    "no_universal_model_winner_or_factory_qualification": true,
+    "target_image_recall_minimum": 0.95,
+    "target_normal_FPR_maximum": 0.02
+  },
+  "environment_reuse": {
+    "historical_full_SHA_is_not_current_every_payload_byte_proof": true,
+    "install_or_download": false,
+    "new_full_tree_SHA_claimed": false,
+    "only_missing_cohort_transfer": true,
+    "qualified_prior_closed_report": {
+      "path": "qa-output/dinov3-7B-screen32-v2/00000000-0000-4000-8000-25c7d7be4cf7.json",
+      "sha256": "27e33a99118c4f12a0aafa54effbb841bc0b242b34d608ce32ac5c3f47bb4f91"
+    },
+    "reuse_prior_full_tree_SHA_plus_current_exact_inventory_identity_lease_and_critical_SHA": true
+  },
+  "fresh_readonly_evidence": {
+    "GPU3_free_MiB": 33684,
+    "assets_receipt": "qa-output/lab-7b-readonly-readiness-00000000-0000-4000-8000-503413eed83c.json",
+    "assets_receipt_sha256": "b93ebfbf7de71c677cd4a1687996ccc844261ec4dc1059ecb564ed6e9ea87cea",
+    "memory_PSI_full_avg10": 0.0,
+    "observed_RAM_available_bytes": 80845697024,
+    "resident_foreign_GPU3_MiB": [
+      7612,
+      7210
+    ],
+    "resident_foreign_UIDs": [
+      1008,
+      1014
+    ],
+    "resource_receipt": "qa-output/lab-current-readonly-00000000-0000-4000-8000-5a00f073804a.json",
+    "resource_receipt_sha256": "0da1f83c9cb57541c6e11c71f19c3ee2b889466e446d2539635b3d78e590ae1a"
+  },
+  "lab_profile": {
+    "CPU_cores": 4,
+    "CPU_swap_max": 0,
+    "GPU_allocator_MiB": 20480,
+    "GPU_allocator_fraction": 0.42,
+    "GPU_context_reserve_MiB": 1024,
+    "GPU_global_free_stop_MiB": 8192,
+    "GPU_index_observed": 3,
+    "GPU_uuid": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "all_exit_ours_cleanup_and_two_postexit_observations": true,
+    "compute_burst_seconds": 4.0,
+    "finite128forwards_is_work_bound": true,
+    "foreign_memory_growth_stop_MiB": 64,
+    "foreign_presence_alone_not_ban": true,
+    "host_RAM_reserve_GiB": 32,
+    "lease_TTL_seconds": 5,
+    "memory_PSI_full_avg10_max": 0.5,
+    "missing_per_process_SM": "unknown_not_zero",
+    "new_foreign_GPU_process_stop": true,
+    "own_nice": 19,
+    "postexit_cleanup_audit_timeout_seconds": 180,
+    "preapproval_fault_timeout_seconds": 180,
+    "private_MemoryMax_GiB": 32,
+    "quiet_protocol": "existing_GPU_drain_and_fresh_aggregate_quiet_window_v2",
+    "quiet_seconds": 2.1,
+    "release_wait_seconds": 7.0,
+    "sample_gap_max_seconds": 0.5,
+    "settle_seconds": 2.6,
+    "total_execution_wall_limit_seconds": null
+  },
+  "localization": {
+    "GT": "unchanged_original_nonzero_semantic_mask_after_owned_cleanup",
+    "Gaussian_morphology_components_arbitrary_instance_GT_or_GT_tuning": false,
+    "metrics": [
+      "positive_mean_semantic_IoU",
+      "pixel_recall",
+      "pixel_precision"
+    ],
+    "prediction": "raw64x64_patch_distance_strictly_greater_same_CAL_image_cut_nearest_native1024_binary"
+  },
+  "model": {
+    "CUDA_bank_chunk_bytes": 134217728,
+    "CUDA_bank_chunk_rows": 8192,
+    "asset_root": "/tmp/mnc-harness-1015/00000000-0000-4000-8000-b26f8761da77",
+    "bank_storage": "raw_FP32_little_endian_row_major_CPU_memmap",
+    "coreset_PCA_aggregation_sweep_or_learning": false,
+    "distance": "1_minus_max_L2_normalized_dot_product_clamp_min0",
+    "features": "last_hidden_state_exclude_CLS_and4registers_final4096tokens_dimension4096",
+    "image_score": "maximum_patch_distance",
+    "maximum_model_forwards": 128,
+    "nine_retained_FD_identity_reuse_no_bulk_weight_rehash": true,
+    "normal_bank_bytes": 2147483648,
+    "normal_bank_shape": [
+      131072,
+      4096
+    ],
+    "normalization": "RGB1over255_ImageNet_mean_std",
+    "official_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+    "offline_loader_sha256": "2f5ce23511552718505b9e44c423a9fdd1d507914ff0b4cf3724966e4a1756d2",
+    "precision": "official_FP32_shards_one_tensor_BF16_load_frozen_eval_SDPA_FP32_features_similarity_TF32_false",
+    "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+    "weight_bundle_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45"
+  },
+  "new_optimizer_updates": 0,
+  "plan_id": "mpdd-7b-normal-reference-v1",
+  "preexecution_estimate_not_measurement": {
+    "bounds_are_planning_estimates_not_wall_kill_limits": true,
+    "naive128forward_wall_scaled_seconds": 224.75252193898436,
+    "prior_7B_screen16_forward_count": 1008,
+    "prior_guard_max_gap_seconds": 0.16199475154280663,
+    "prior_quiet_windows": 198,
+    "prior_reserved_GPU_bytes": 14141095936,
+    "prior_worker_wall_seconds": 1769.9261102695018,
+    "rough_new_run_wall_minutes": [
+      5,
+      25
+    ],
+    "transfer_at32MiBps_ideal_seconds": 4.089107900857925,
+    "why_not_ETA_proof": "old_native1024_detection_head_includes_fixed_load_and_whole_environment_hash_cost;new_exact_normal_NN_adds96_query_bank_scans;quiet_sharing_varies"
+  },
+  "prior_detection_heads_or_optimizer_loaded": false,
+  "purpose": "one_existing_7B_normal_reference_native1024_cross_product_comparison",
+  "schema_version": 1
+}

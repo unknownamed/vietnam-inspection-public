@@ -1,0 +1,212 @@
+{
+  "Root_review_and_freeze_before_actual_execution": true,
+  "cache_boundaries": {
+    "CAL_DEV": "one_atomic_raw64grid_pin_per_completed_tile;active_photo_retained_in_closed_worker_result",
+    "REF": "atomic_selected_rawFP32_per_tile_chunk+SHA;partial_bank_not_valid_until_complete131072rows",
+    "automatic_resume_loader_implemented": false,
+    "existing_L_or_MPDD_7B_features_valid_for_surface7B": false,
+    "future_tail": "Root must verify cache identities and fix missing-input-only new plan/profile;no automatic full retry",
+    "progress": "atomic_progress_json_metadata_only;not_a_performance_or_cleanup_receipt",
+    "source_binding": [
+      "cohort_SHA",
+      "profile_SHA",
+      "worker_SHA",
+      "official_model_weight_bundle_SHA",
+      "image_encoded_SHA",
+      "prefixed_photo_RGB_SHA",
+      "tile_RGB_SHA",
+      "tile_feature_SHA",
+      "selection_indices_formula"
+    ]
+  },
+  "calibration": {
+    "alpha": 0.02,
+    "calibration_sample_size_and_dependence_do_not_certify2percent_FPR": true,
+    "cutoff": "maximum_of64_calibration_normal_image_scores",
+    "evaluation_labels_or_error_examples_used_to_fit_cutoff": false,
+    "image_score": "maximum_patch_distance_across_all9tiles",
+    "normal_only": true,
+    "positive_rule": "image_score_strictly_greater_than_cutoff",
+    "rank": "ceil((64+1)*(1-0.02))=64_one_based",
+    "same_CAL64_source_images_for_both_packages": false,
+    "scores_are_not_defect_probabilities": true,
+    "tie_rule": "normal"
+  },
+  "candidate_families_added": [],
+  "comparison_and_stopping": {
+    "after_trial": "score_same_original32_then_selected7B_support_limit_or_bounded_improvement;no_candidate_reopening",
+    "factory_or_all_products_qualified": false,
+    "failure": "retain_owned_cleanup_actual_cost_and_atomic_REF_chunks_CAL_DEV_tile_maps;new_reviewed_tail_only_no_full1152blind_retry",
+    "maximum_model_forwards": 1152,
+    "maximum_photos": 128,
+    "maximum_worker_wall_seconds": null,
+    "no_all157_all_products_all_candidates_or_OOF_prerequisite_for_first_measurement": true,
+    "role_tile_counts": {
+      "CAL": 576,
+      "DEV": 288,
+      "REF": 288
+    },
+    "screen32_target_counts": {
+      "FP_max": 0,
+      "TP_min": 12
+    },
+    "targets_unchanged": {
+      "image_recall_minimum": 0.95,
+      "normal_FPR_maximum": 0.02
+    }
+  },
+  "data": {
+    "REF_CAL_exclude_exact_decoded_RGB_groups_in_DEV_and_each_other": true,
+    "REF_CAL_source": "registered_conservative_TRAIN499normal_only_no_publisher_official_split_claim",
+    "calibration_normal_images": 64,
+    "cohort": {
+      "bytes": 194785,
+      "path": "qa-output/dino-L-surface-normal-reference-v1/cohort.json",
+      "sha256": "6e6f16f5fbbab2f4db59a722d708a4d15c683db683490a4d8decb2fda3a1d232"
+    },
+    "encoded_input_bytes_metadata_only": 400771638,
+    "evaluation_defective": 12,
+    "evaluation_images": 32,
+    "evaluation_normal": 20,
+    "existing_DEV32_membership_unchanged": true,
+    "image_dimensions": [
+      2448,
+      2048
+    ],
+    "label_free_inputs": {
+      "bytes": 71524,
+      "path": "qa-output/dino-L-surface-normal-reference-v1/label-free-inputs-v1.json",
+      "sha256": "9f1336ea2494b752629dfa610af13cb4ead6e2215c96b4c8fc00908c061cd301"
+    },
+    "native_original_bbox_GT_instances": 20,
+    "no_existing_model_feature_or_bank_reused": true,
+    "no_full499_image_payload_reaudit": true,
+    "normal_metadata_groups_verified_unique": 499,
+    "normal_registration_is_adaptation_not_zero_shot": true,
+    "parent_clean157_sha256": "401de4de7e71606306a1b537ae90d85e35c28fe8c6ed623d78f25b825f1b0b29",
+    "physical_or_session_independence_verified": false,
+    "pixel_digest_kind": "RGB_colon2448x2048_colon_prefixed_SHA256",
+    "reference_normal_images": 32,
+    "reuse_existing_qualified_neutral_images_and_pixel_hash_metadata": true,
+    "role": "already_exposed_DEV_not_unused_FINAL",
+    "screen32_membership_sha256": "341d464d9b8c6b4bcf59410dc986be522ec44b872bded8cee051854bd57f7bb2",
+    "screen32_sha256": "e9446e985626e17d003b1920ce0179c1fb5fefd43aef44fd2472729c162d4a6e",
+    "selection": "SHA256(salt+NUL+sample_id), salt=mnc-dino-L-surface-normal-reference-v1;REFfirst32CALnext64_before_outputs",
+    "semantic_mask_GT_available": false,
+    "source": "registered_SoliDAIR_surface_original_TRAIN542_and_exposed_DEV",
+    "worker_verifies_each_full_image_encoded_SHA_and_prefixed_RGB_SHA_once_then_crops9tiles": true
+  },
+  "geometry": {
+    "edge_anchor_rule": "range0_to_length_minus_tile_by820_then_append_exact_last_if_needed",
+    "maximum_regular_stride": 820,
+    "model_patch_grid": [
+      64,
+      64
+    ],
+    "native_pixels_per_patch": 16,
+    "native_size": [
+      2448,
+      2048
+    ],
+    "resize_padding_augmentation": false,
+    "tile_order": "row_major_y_then_x",
+    "tile_size": 1024,
+    "tiles_per_photo": 9,
+    "x_starts": [
+      0,
+      820,
+      1424
+    ],
+    "y_starts": [
+      0,
+      820,
+      1024
+    ]
+  },
+  "lab_profile": {
+    "CPU_cores": 4,
+    "GPU_allocator_MiB": 20480,
+    "GPU_allocator_fraction": 0.42,
+    "GPU_context_reserve_MiB": 1024,
+    "GPU_global_free_stop_MiB": 8192,
+    "GPU_uuid": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "Root_current_resource_check_required_before_transfer_or_compute": true,
+    "all_exit_ours_cleanup_and_two_postexit_observations": true,
+    "current_resources_not_observed_by_this_preparation": true,
+    "finite_forward_work_budget": 1152,
+    "foreign_memory_growth_stop_MiB": 64,
+    "foreign_presence_alone_not_ban": true,
+    "fresh_disk_headroom_minimum_bytes_proposed": 8589934592,
+    "host_RAM_reserve_GiB": 32,
+    "lease_TTL_seconds": 5,
+    "memory_PSI_full_avg10_max": 0.5,
+    "new_foreign_GPU_process_stop": true,
+    "own_nice": 19,
+    "postexit_cleanup_audit_timeout_seconds": 180,
+    "preapproval_fault_timeout_seconds": 180,
+    "private_MemoryMax_GiB": 32,
+    "total_execution_wall_limit_seconds": null
+  },
+  "localization": {
+    "GT": "unchanged_original20_instance_bboxes_not_semantic_masks",
+    "GT_or_policy_changed_by_outputs": false,
+    "IoU": 0.5,
+    "all_raw_components_retained": true,
+    "common_scoring_cap": 5,
+    "component_bbox": "native_half_open_union_bounds",
+    "component_score": "maximum_source_patch_distance",
+    "connected_components": "8_connected_PREDICTION_ONLY_no_GT_components",
+    "morphology_smoothing_min_area_or_NMS": false,
+    "native_scoring_cap": 200,
+    "prediction": "strictly_above_same_CAL64_photo_max_cut_per_patch_then_MAX_union_native16x16_rectangles",
+    "scoring": "reuse_original_maximum_cardinality_one_to_one_class_agnostic_IoU0.5",
+    "sort": "descending_score_then_x0_y0_x1_y1",
+    "truncation_count_and_raw_total_explicit": true
+  },
+  "model": {
+    "CUDA_bank_chunk_bytes": 134217728,
+    "CUDA_bank_chunk_rows": 8192,
+    "asset_root": "/tmp/mnc-harness-1015/00000000-0000-4000-8000-b26f8761da77",
+    "bank_storage": "raw_FP32_little_endian_row_major_CPU_memmap",
+    "coreset_PCA_aggregation_sweep_or_learning": false,
+    "distance": "1_minus_max_L2_normalized_dot_product_clamp_min0",
+    "features": "last_hidden_state_exclude_CLS_and4registers_final4096tokens_dimension4096",
+    "geometry": "native2448x2048_RGB_nine_native1024_crops_no_resize_padding_or_augmentation",
+    "image_score": "maximum_patch_distance_across_all9tiles",
+    "maximum_model_forwards": 1152,
+    "nine_retained_FD_identity_reuse_no_bulk_weight_rehash": true,
+    "normal_bank_bytes": 2147483648,
+    "normal_bank_shape": [
+      131072,
+      4096
+    ],
+    "normalization": "RGB1over255_ImageNet_mean_std",
+    "official_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+    "offline_loader_sha256": "2f5ce23511552718505b9e44c423a9fdd1d507914ff0b4cf3724966e4a1756d2",
+    "precision": "official_FP32_shards_one_tensor_BF16_load_frozen_eval_SDPA_FP32_features_similarity_TF32_false",
+    "reference_selection": "4096uniform_indices_i*36863//4095_per_photo_across9tiles",
+    "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+    "weight_bundle_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45"
+  },
+  "new_optimizer_updates": 0,
+  "no_automatic_product_policy_or_model_replacement": true,
+  "no_network_transfer_model_loading_or_inference_performed_during_preparation": true,
+  "original95recall2FPR_and_location90_type90_goals_unchanged": true,
+  "plan_id": "surface-7b-normal-reference-v1",
+  "recorded_UTC": "2026-10-17T08:20:02.317806+00:00",
+  "reference_selection": {
+    "all_CAL_DEV4096tokens_per_tile_queried": true,
+    "dtype": "FP32",
+    "feature_dimension": 4096,
+    "full_tokens_per_reference_photo": 36864,
+    "full_unselected_pool_persisted": false,
+    "indices": "[i*36863//4095 for i in range(4096)]",
+    "no_feature_based_coreset_PCA_projection_or_new_training": true,
+    "retained_tokens_per_reference_photo": 4096,
+    "retains_all9_tile_strata": true,
+    "selection_before_feature_values": true,
+    "total_reference_vectors": 131072
+  },
+  "role": "one_selected_7B_unmeasured_surface_scope_confirmation_not_candidate_comparison_reopening",
+  "schema_version": 1
+}

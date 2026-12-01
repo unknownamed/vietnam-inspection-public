@@ -1,0 +1,32 @@
+{
+  "review_state": "TEMPLATE_NOT_EXECUTABLE",
+  "required_review_state": "Root_reviewed_retained_named_ROI_release_installation_v18",
+  "entry_mode": "attach_only_keep_existing_owner",
+  "release_id": null,
+  "package_manifest_sha256": null,
+  "automatic_query": false,
+  "automatic_preload": false,
+  "automatic_install": false,
+  "automatic_restart": false,
+  "automatic_tunnel": false,
+  "borrowed_service_signals_allowed": false,
+  "products": {
+    "thread": null,
+    "surface": null,
+    "team-named": null,
+    "team-warm": null
+  },
+  "service_entry_contract": {
+    "host": "127.0.0.1",
+    "port": "Explicit integer from the actual reviewed owner and attach qualification; no default port",
+    "paths": {
+      "thread": "/",
+      "surface": "/",
+      "team-named": "/photo-registration",
+      "team-warm": "/"
+    },
+    "team_warm_engine": "Supply exact engine_module and engine_source pin from the current qualified registered source graph",
+    "fresh_folder_readonly_check": "product_release_launcher_v18.ps1 -Action Validate -InstallationRegistration <private-reviewed-registration>"
+  },
+  "note": "TEMPLATE ONLY. Private Root-reviewed local installation is required; never include completed registration/settings in public ZIP. All four current owners and actual functional qualifications must be bound before Validate/Setup/Start. No remote/public host authority."
+}

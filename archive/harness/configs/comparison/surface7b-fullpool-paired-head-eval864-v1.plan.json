@@ -1,0 +1,150 @@
+{
+  "TRAIN_comparison": {
+    "TRAIN_positive_photos": 43,
+    "forward_row_exposures_each": 6651800,
+    "historical_minibatch_is_exposure_confounded": true,
+    "negative_photo_role_bags": 75,
+    "negative_rows": 30464,
+    "new_optimizer_updates_each_before_eval": 200,
+    "positive_GT_bags": 56,
+    "positive_rows": 2795,
+    "rows_each": 33259,
+    "same_exposure_control_required": true,
+    "total_forward_row_exposures": 13303600
+  },
+  "UI_or_publication_prerequisite": false,
+  "actual_SSH_prepare_training_evaluation": false,
+  "adopt_gate": {
+    "FP_max": 0,
+    "TP_min": 2,
+    "failure_action": "retain_results_no_extension_no_DEV_tuning",
+    "original_location_matches_min": 1
+  },
+  "adopt_gates": {
+    "FULLPOOL_groupMAXBCE": {
+      "FP_max": 0,
+      "TP_min": 2,
+      "failure_action": "retain_results_no_extension_no_DEV_tuning",
+      "original_location_matches_min": 1
+    },
+    "FULLPOOL_patchBCE": {
+      "FP_max": 0,
+      "TP_min": 2,
+      "failure_action": "retain_results_no_extension_no_DEV_tuning",
+      "original_location_matches_min": 1
+    }
+  },
+  "allowed_trials": [
+    "FULLPOOL_patchBCE",
+    "FULLPOOL_groupMAXBCE"
+  ],
+  "automatic_execution": false,
+  "budget": {
+    "CPU_maintenance_phase_limit_seconds": null,
+    "feature_cache_loads": 864,
+    "feature_payload_bytes": 57982058496,
+    "head_eval_tiles": 1728,
+    "new_backbone_forwards": 0,
+    "new_feature_or_bank_transfer_bytes": 0,
+    "new_head_transfer_bytes": "Exact closed local checkpoint pin; no placeholder SHA.",
+    "new_optimizer_updates": 0,
+    "official7B_model_loads": 0,
+    "selection_head_batches": 0,
+    "total_wall_seconds": null
+  },
+  "execution_change": "One exact864 existing CAL/DEV feature read pass; unchanged old.score twice per tensor. No TRAIN reads,model loads,optimizer or cutoff tuning. New matched pair differs only in TRAIN objective.",
+  "feature_cache_loads": 864,
+  "feature_payload_read_bytes": 57982058496,
+  "fixed_head_order": [
+    "B",
+    "G"
+  ],
+  "head_binding": "Root-closed matched fullpool pair final200: original33259 rows, samefixedstats/init/AdamW,6651800 forward-row exposures each; loss-only control patchBCE vs GT56/negativephoto-role75 groupedMAXBCE.",
+  "head_binding_helpers": {
+    "B": {
+      "bytes": 9092,
+      "path": "mnc_harness\\surface7b_fullpool_pair_binding_v1.py",
+      "sha256": "6fdd770bb1f794dc4ad492874231048a2635634f1da20d1ec862b305a4a8fc09"
+    },
+    "G": {
+      "bytes": 9092,
+      "path": "mnc_harness\\surface7b_fullpool_pair_binding_v1.py",
+      "sha256": "6fdd770bb1f794dc4ad492874231048a2635634f1da20d1ec862b305a4a8fc09"
+    }
+  },
+  "head_evaluation_tiles": 1728,
+  "head_or_DEV_tuning": false,
+  "input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "logical_duplicate_pass_bytes_avoided": 57982058496,
+  "normal_wall_limit_seconds": null,
+  "per_head_tiles": 864,
+  "physical_disk_IO_saving_claimed": false,
+  "plan_id": "surface7b_paired_FULLPOOL_fixed200_cached_eval864_v1",
+  "preservation": {
+    "exact_owner_STOP_two_cleanup_sourcepost_SSH_close": true,
+    "original_HEAD_and_results": true,
+    "original_failed_report_and_actual_optimizer_unknown": true,
+    "original_feature_FD_SHA_identity": true,
+    "per_tile_map_and_metadata_atomic_preservation": true
+  },
+  "purpose": "surface7B_paired_FULLPOOL_fixed200_cached_eval864_CPU_v1",
+  "resources": {
+    "CPU_cores": 4,
+    "CPU_some_full_avg10_stop": [
+      20.0,
+      5.0
+    ],
+    "GPU": "\ud604\uc7ac \uad00\uce21 \ubc0f \uc6b0\ub9ac GPU \uc810\uc7200\ub9cc \ud655\uc778; free/util/foreign-presence \uc608\uc57d \uc5c6\uc74c",
+    "IO_some_avg10_stop": 10.0,
+    "MemoryHigh_and_Max_GiB": 12,
+    "admission_RAM_GiB": 44,
+    "host_RAM_reserve_GiB": 32,
+    "memory_PSI_full_avg10_stop": 0.5
+  },
+  "roles": {
+    "CAL": {
+      "cut": "64\uc0ac\uc9c4\uc758 \uac019tile MAX logit \uc911 \ucd5c\ub313\uac12, strict >, ties normal, DEV \ubbf8\uc0ac\uc6a9",
+      "normal_photos": 64,
+      "tiles": 576
+    },
+    "DEV": {
+      "original_instance_bbox_GT": 20,
+      "photos": 32,
+      "tiles": 288
+    }
+  },
+  "schema_version": 1,
+  "state": "static_source_ready_Root_closed_pair_bindings_review_freeze_and_admission_required",
+  "task_specific_IO": {
+    "IO_full_avg10_warning_percent": 1.0,
+    "existing_threshold_not_raised_to_clear_observed_1_63": true,
+    "global_and_own_pressure_do_not_prove_external_delay": true,
+    "helper": {
+      "bytes": 5788,
+      "path": "mnc_harness/surface7b_eval864_io_v2.py",
+      "sha256": "89eceaaf45742d153d451bcafd44b23df5781aaed22cf7ab72e030638264e3c6"
+    },
+    "max_continuous_warning_seconds": 30.0,
+    "no_generic_pause_resume_scheduler": true,
+    "observation": [
+      "global /proc/pressure/io some/full avg10\uc640total",
+      "own cgroup io.pressure some/full avg10\uc640total",
+      "own cgroup io.stat rbytes/wbytes/rios/wios",
+      "\uc2e4\uc81c worker feature bytes read"
+    ],
+    "persistent_action": "\ubd80\ubd84 \uc9c0\ub3c4/\ube44\uc6a9/IO\uad00\uce21\uc744 \ubcf4\uc874\ud55c \ub4a4 \uc6b0\ub9ac \uc791\uc5c5\ub9cc \uc885\ub8cc\u00b7\uc815\ub9ac\ud55c\ub2e4.",
+    "poll_seconds": 0.2,
+    "read_backpressure_boundary_bytes": 16777216,
+    "read_chunk_bytes": 1048576,
+    "warning_action": "worker \uc790\uccb4 \ud544\uc218 read\ub97c \uc591\ubcf4\ud558\uace0 CPU/IO/\uc18c\uc720/STOP \uac10\uc2dc\ub294 \uacc4\uc18d\ud55c\ub2e4. \uacbd\uace0 \ud574\uc18c \uc2dc \ub3d9\uc77c FD\ub85c \ub0a8\uc740 bytes\ub9cc \uc77d\ub294\ub2e4."
+  },
+  "training_plan": {
+    "bytes": 4076,
+    "path": "configs\\training\\surface7b-fullpool-paired-head200-v1.plan.json",
+    "sha256": "fee110dc0126cc526763e93e2781eec2b39715e72d0b170ce14a62555e0d4b51"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "CLS_exported": false,
+  "evaluation_scope": "GT-ROI oracle conditional type feature export; no normal/binary/detection or localization performance claim",
+  "feature_bytes": 770048,
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "feature_shape": [
+    47,
+    4096
+  ],
+  "fixed_pre_result_contract": {
+    "path": "qa-output/type-GT-support-T-2026-10-18/thread-oracle-ROI47-v1/pre-result-fixed-contract-v1.json",
+    "sha256": "46115a5a6e8f5062f83a74e743cc1a302cca785dedff8ed8857d37228bef244c"
+  },
+  "input_manifest": {
+    "path": "qa-output/type-GT-support-T-2026-10-18/thread-oracle-ROI47-v1/label-free-ROI47-inputs-v1.json",
+    "sha256": "b5c24ffeb536d2d2f4e55460bedd1def8a9003d99e2a0fc15bfdf1555d05bcd5"
+  },
+  "maximum_model_forwards": 47,
+  "new_optimizer_updates": 0,
+  "new_reference_bank": false,
+  "purpose": "thread_oracleROI47_native512_meanfeature_v2",
+  "remote_type_labels": false,
+  "resource_profile": {
+    "CPUs": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "GPU": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "coexecution": "T47GPU3/CPU8-11 concurrent with ownedD20GPU2/CPU4-7 after closedL45GPU3. ExactDUID/start/cwd/PGID/cgroup and currentDmemory bound24GiB;20GiB prospectiveD estimate plus20GiBT plus32GiBhostreserve.",
+    "private_memory_high_bytes": 25769803776,
+    "private_memory_max_bytes": 25769803776,
+    "prospective_incremental_working_set_bytes": 21474836480,
+    "shared_host_memory_reserve_bytes": 34359738368
+  },
+  "role_counts": {
+    "DEV": 27,
+    "TRAIN": 20
+  },
+  "schema_version": 1,
+  "state": "source_ready_requires_Root_review_freeze_then_current_resource_gate",
+  "total_wall_limit_seconds": null,
+  "version_delta_from_preserved_v1": {
+    "changed": [
+      "GPU2toGPU3",
+      "CPU4-7to8-11",
+      "coexecutionL40cap_to_D24cap",
+      "selected_GPU3_foreign_baseline"
+    ],
+    "feature_math_input_roles_and_47_budget_unchanged": true,
+    "source_profile": {
+      "path": "configs\\training\\type-oracleROI47-native512-meanfeature-v1.plan.json",
+      "sha256": "d2e54b8dc3ca89983c68833b64737422d989e19ecf629acfef28049c14f763f1"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "purpose": "surface7B_TRAIN_REF_hardnegative512_fixedstats_fresh200_CPU_v1",
+  "state": "fixed_before_new_selection_training_or_evaluation_outputs_Root_review_required",
+  "input_manifest": {
+    "path": "qa-output/surface7b-hardnegative-head-v1/input-manifest-v3.json",
+    "sha256": "6cf5061edbbdb0e7c9d9512fe64679e352f770ce34339a12f989ffbea2d40d75",
+    "bytes": 1112865
+  },
+  "baseline_score": {
+    "path": "qa-output/surface7b-patch-head-tail380-v1/Root-score-v2.json",
+    "sha256": "ec36c4c86c4ed0286da4898bd7147cdfe7fcb2eceb1ddbc9e76322498bdb31cc"
+  },
+  "diagnostic": {
+    "path": "qa-output/surface7b-patch-head-tail380-v1/cached-map-geometry-diagnostic-v1.json",
+    "sha256": "db626a560c32025de603abaca514d9fa55d3e953510e8cb153ef5a20d379a32f"
+  },
+  "one_change": "Replace the previous512 normal REF-bank rows/photo with512 rows/photo ranked by the preserved TRAIN-only head200 logit descending, breaking ties by original global bank row ascending. Keep the selected training rows in original global row order.",
+  "normal_pool": {
+    "original_role": "REF",
+    "explicit_training_alias": "HEAD_TRAIN_NORMAL_HARDNEGATIVE_ADAPTATION",
+    "photos": 32,
+    "available_rows_per_photo": 4096,
+    "selected_rows_per_photo": 512,
+    "selected_total_rows": 16384,
+    "pool_is_not_full_native9tile36864_rows_per_photo": true,
+    "CAL_DEV_in_pool": false
+  },
+  "unchanged_TRAIN": {
+    "original_positive_photos": 43,
+    "original_bbox_GT": 56,
+    "native1024_GT_centered_crops": 55,
+    "positive_rows": 2795,
+    "crop_negative_rows": 14080,
+    "total_rows_after_normal_selection": 33259,
+    "weak_bbox_supervision_not_semantic_GT": true
+  },
+  "fixed_statistics_and_selection_model": {
+    "checkpoint_sha256": "ea4007053bf1599eac7ece7c68026056bf57a177d22cb98c343a81a16899500f",
+    "head_state_SHA": "e5a7dc820af780a79b60a3247da034d85dfb17c403f9dc3c69ac804ea3c8bcbd",
+    "old_head_used_for_normal_TRAIN_selection_only": true,
+    "old_TRAIN_mean_population_std_floor1e6_reused_exactly": true,
+    "new_statistics_from_CAL_DEV": false
+  },
+  "fresh_training": {
+    "architecture": "torch.nn.Linear4096to1_bias_true_CPU_FP32",
+    "seed": 20261017,
+    "fresh_optimizer_and_RNG": true,
+    "resume_old200": false,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "amsgrad": false,
+    "steps": 200,
+    "batch_positive": 256,
+    "batch_negative": 256,
+    "actual_positive_draws": 51200,
+    "actual_negative_draws": 51200,
+    "checkpoint_steps": [
+      50,
+      100,
+      200
+    ],
+    "DEV_selects_checkpoint": false,
+    "only_final200_evaluated": true,
+    "preserve_optimizer_RNG_photo_GT_exposure_ledger": true
+  },
+  "evaluation": {
+    "same_original_CAL_normal_photos": 64,
+    "same_original_DEV_photos": 32,
+    "DEV_positive": 12,
+    "DEV_normal": 20,
+    "original_bbox_GT": 20,
+    "original_native9tile_geometry": true,
+    "CAL_tiles": 576,
+    "DEV_tiles": 288,
+    "cached_head_evaluation_tiles": 864,
+    "cut": "max64_normal_CAL_image_MAX_logit_strict_greater_ties_normal_before_DEV",
+    "threshold_sweep": false,
+    "same_IoU0_5_one_to_one_native200_and_common5": true,
+    "type_and_probability": null,
+    "exposed_DEV_not_unused_FINAL_or_factory": true
+  },
+  "cost_budget": {
+    "new_7B_model_loads": 0,
+    "new_backbone_feature_forwards": 0,
+    "old_head_selection_batches4096rows": 32,
+    "old_head_selection_rows": 131072,
+    "new_head_optimizer_forward_backward_steps": 200,
+    "new_head_cached_evaluation_batches4096rows": 864,
+    "new_head_cached_evaluation_rows": 3538944,
+    "normal_bank_bytes_necessarily_read": 2147483648,
+    "unchanged_TRAIN_crop_bytes_necessarily_read": 276480000,
+    "CAL_DEV_raw_feature_bytes_necessarily_read": 57982058496,
+    "feature_payload_transfer_bytes": 0,
+    "same_old_feature_SHA_preserved": true,
+    "new_head_score_maps_new_files": true,
+    "estimated_CPU_rate_unmeasured": true,
+    "first_actual_timing_is_within_the_finite_work_not_extra_probe": true
+  },
+  "resource_profile": {
+    "CPU_cores": 4,
+    "CPU_threads": 4,
+    "MemoryHigh_GiB": 12,
+    "MemoryMax_GiB": 12,
+    "host_RAM_reserve_GiB": 32,
+    "initial_RAM_available_GiB": 44,
+    "RAM_peak_estimate_GiB": [
+      6,
+      8
+    ],
+    "estimate_not_measurement": true,
+    "global_PSI_full_avg10_stop": 0.5,
+    "private_disk_reserve_GiB": 64,
+    "sequential_read_and_own_private_FD_DONTNEED_advice_not_reclaim_guarantee": true,
+    "others_first_CPU_RAM_IO_pressure_ownership_STOP_protection": true,
+    "normal_work_wall_limit_seconds": null,
+    "GPU3_telemetry_guard_compatibility_is_not_GPU_compute_or_allocation": true
+  },
+  "additional_budget_gate_unchanged": {
+    "TP_at_least": 8,
+    "positive_denominator": 12,
+    "FP_exactly": 0,
+    "normal_denominator": 20,
+    "native_GT_matches_at_least": 10,
+    "GT_denominator": 20,
+    "native_prediction_precision_at_least": 0.5,
+    "same_setting_extension_if_gate_fails": false
+  },
+  "adoption": "Compare all image FN/FP, original location recall and predicted-box precision tradeoffs against preserved baseline TP1/FN11/FP0/TN20/native0of20/pred1. No automatic target pass, factory qualification or product replacement.",
+  "original_goals_unchanged": {
+    "image_recall_at_least": 0.95,
+    "normal_FPR_at_most": 0.02,
+    "bbox_recall_at_least": 0.9,
+    "bbox_precision_at_least": 0.9,
+    "supported_type_macroF1_at_least": 0.9
+  },
+  "all_old_checkpoints_results_cost_failure_exposure_source_and_product_bytes_preserved": true,
+  "metadata_only_plan_revision": {
+    "previous_plan": {
+      "path": "configs/comparison/surface7b-hardnegative-head-v1.plan.json",
+      "sha256": "9a57989bfee4c6712450e1bff9908e335db43e153d6272f81de34cc56d96c959",
+      "bytes": 5080
+    },
+    "change": "Preserve existing864 tile RGB/patch SHA/shape metadata in input-v3; same inputs/roles/selection/training/evaluation/math/budget."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "checkpoint_bytes": 221135059,
+    "checkpoint_sha256": "35bdcda122e0d332d4cf641239d3c3c43e13c48fc01a413734238f3fdc444f42",
+    "completed_GPU_updates": 1000,
+    "inherited_CPU_updates": 3600,
+    "model_manifest": "configs/models/rtdetr_r18_focus1000_development_v1.json",
+    "model_manifest_sha256": "5ad8471bccda4659347a4a4a6f38bf784c4ff8e634ef7f02ee35bd9857a89d96",
+    "new_TRAIN_updates": 0,
+    "new_model_family": false
+  },
+  "commercial_rights_claimed": false,
+  "comparison": "preserve_original3600_MPDD_and_DINO_L_adapted_results_separately_no_averaging",
+  "data": {
+    "GT": "original_image_labels_and_native_supplier_nonzero_semantic_masks_not_instance_bboxes",
+    "cohort_path": "qa-output/cross-product-transfer-2026-10-17/mpdd-bracket-white32-v1.cohort.json",
+    "cohort_sha256": "50adde4f5235168b334eb7a332caacd83a87df525d92e0ae5d9df2ffda56d713",
+    "dataset_license": "CC-BY-NC-SA-4.0",
+    "existing_neutral_request_path": "runtime/cross-product-transfer/mpdd-white32-r18-v1/request.json",
+    "existing_neutral_request_sha256": "6823622f611453358cc8d8d134c35f88430394349b92b2448ae794e141dbda3c",
+    "image_copy_resize_or_new_registration": false,
+    "labels_or_masks_supplied_to_model": false,
+    "membership_and_label_sha256": "555ebc7fcb16fb94853c2138c3d815398df135fe01bbfd1d8e1dd9f7aba5bfa7",
+    "native_dimensions": [
+      1024,
+      1024
+    ],
+    "normal": 16,
+    "original_TEST_remains_exposed_DEV_not_unused_FINAL": true,
+    "positive": 16,
+    "selected_integrity_sha256": "94f2624c1cbe0dfec4a71d99a8366d697d21d6eecd4ca2c1fb292a9905869a3f"
+  },
+  "execution": {
+    "CPU_threads_per_job": 4,
+    "additional_full_environment_or_large_model_rehash": false,
+    "affinity": "owned_child4logicalCPUs_prefer4to7_separate_from_DINO0to3",
+    "all_owned_job_children_cleanup_required_before_GT": true,
+    "asset_check": "reuse_pinned_verify_assets_once_before_model_load_then_retained_source_asset_stat_identities_pre_during_post",
+    "checkpoint_and_model_load_count": 1,
+    "completion": "finite32photos_and288tiles_not_arbitrary_total_wall_cutoff",
+    "critical_package_origin_and_versions": "torch_torchvision_numpy_PIL_only_existing_environment_not_whole_environment_reaudit",
+    "device": "CPU_FP32_no_autocast_no_GPU",
+    "direct_existing_exact_worker_wire_avoids_redundant_parent_adapter_asset_rehash": true,
+    "existing_admitted_pilot_registration_reused": true,
+    "existing_worker_module": "pinned_rtdetr_focus1000_cpu_v1_and_rtdetr_worker_helpers_in_one_new_batch_worker",
+    "failure_is_not_performance_zero": true,
+    "frozen_worker_mandatory_per_job_asset_and_package_checks_preserved": false,
+    "independent_runtime": "runtime/r18-product1000-mpdd32-v1",
+    "maximum_CPU_jobs": 1,
+    "maximum_concurrent_CPU_jobs": 1,
+    "maximum_photos": 32,
+    "maximum_tile_forwards": 288,
+    "new_batch_worker": "tools/r18-product1000-mpdd32-worker-v1.py",
+    "new_private_executor_root_with_identical_model_registration": true,
+    "no_automatic_retry_or_duplicate": true,
+    "per_job_timeout_seconds": null,
+    "private_memory_MiB": 8192,
+    "source_resource_or_STOP_fault_cleanup": "owned_Job_STOP_then30s_grace_and_private_handle_cleanup_no_total_deadline",
+    "whole_attempt_wall_seconds": null
+  },
+  "factory_or_allproducts_qualified": false,
+  "geometry": {
+    "maximum_forwards": 288,
+    "resize": false,
+    "stride": 410,
+    "tile_size": 512,
+    "tile_starts": [
+      0,
+      410,
+      512
+    ],
+    "tiles_per_photo": 9
+  },
+  "plan_id": "mpdd-r18-product1000-v1",
+  "policy": {
+    "geometric_nms_iou": 0.5,
+    "image_threshold": 0.3202420175075531,
+    "policy_version": "rtdetr-r18-image-gated-review-regions-v1",
+    "region_role": "suspected_review_region_not_confirmed_defect",
+    "region_threshold": 0.14477089047431946,
+    "visible_cap": 5
+  },
+  "purpose": "one_missing_existing_product1000_checkpoint_transfer_not_repeat_of_original_CPU3600",
+  "schema_version": 1,
+  "scoring": {
+    "image_rule": "unchanged_product_score_greater_than_or_equal_image_cut",
+    "native_and_common5": "same_unchanged_product_visible_cap5",
+    "native_instance_bbox_GT_or_bbox_precision_claimed": false,
+    "parent_after_job_cleanup_only": true,
+    "report": [
+      "image_TP_FN_FP_TN",
+      "mean_positive_semantic_mask_IoU",
+      "GT_pixel_recall",
+      "pixel_precision"
+    ],
+    "semantic_components_relabelled_as_instance_boxes": false,
+    "semantic_rule": "unchanged_policy_visible_box_union_floor_min_ceil_max_clamped_half_open_then_original1024_nonzero_mask",
+    "semantic_scorer_path": "tools/run-mpdd-white32-rtdetr-transfer-v1.py",
+    "semantic_scorer_sha256": "ead1f8a67e7d42c47e1f8fd8977875428f4fca3e08f80861a926e4b06212d388",
+    "threshold_fit_adaptation_or_sweep": false
+  },
+  "targets_unchanged": {
+    "image_recall_min": 0.95,
+    "normal_FPR_max": 0.02
+  }
+}

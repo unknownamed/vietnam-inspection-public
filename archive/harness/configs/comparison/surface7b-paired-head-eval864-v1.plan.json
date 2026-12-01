@@ -1,0 +1,162 @@
+{
+  "actual_SSH_prepare_training_evaluation": false,
+  "adopt_gate": {
+    "FP_max": 0,
+    "TP_min": 2,
+    "failure_action": "preserve_measured_candidate_and_stop_no_extra_steps_or_DEV_sweep",
+    "original_location_matches_min": 1
+  },
+  "adopt_gates": {
+    "D_thread_expansion": {
+      "FP_maximum_of20": 0,
+      "TP_minimum_of12": 8,
+      "native_bbox_precision_minimum": 0.5,
+      "native_original_bbox_matches_minimum_of20": 10,
+      "normal_reference_baseline": {
+        "FN": 12,
+        "FP": 0,
+        "TN": 20,
+        "TP": 0,
+        "bbox_matches": 0
+      },
+      "not_goal_qualification": true,
+      "preserved_R18_reference": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 16,
+        "TP": 12,
+        "bbox_matches": 13,
+        "predicted_boxes": 55
+      }
+    },
+    "L_native_grid": {
+      "FP_max": 0,
+      "TP_min": 2,
+      "failure_action": "preserve_measured_candidate_and_stop_no_extra_steps_or_DEV_sweep",
+      "original_location_matches_min": 1
+    }
+  },
+  "allowed_trials": [
+    "L_native_grid",
+    "D_thread_expansion"
+  ],
+  "budget": {
+    "CPU_maintenance_phase_limit_seconds": null,
+    "feature_cache_loads": 864,
+    "feature_payload_bytes": 57982058496,
+    "head_eval_tiles": 1728,
+    "new_backbone_forwards": 0,
+    "new_feature_or_bank_transfer_bytes": 0,
+    "new_head_transfer_bytes": "Exact closed local checkpoint pin; no placeholder SHA.",
+    "new_optimizer_updates": 0,
+    "official7B_model_loads": 0,
+    "selection_head_batches": 0,
+    "total_wall_seconds": null
+  },
+  "execution_change": "One exact864cached feature read pass; sequential unchanged old.score twice per tensor. Separate L/D heads, CALcuts, maps, GTmetrics and original pregates; no model/head training or data change.",
+  "feature_cache_loads": 864,
+  "feature_payload_read_bytes": 57982058496,
+  "fixed_head_order": [
+    "L",
+    "D"
+  ],
+  "head_binding": "Two explicit Root-closed L_native_grid1838/43photos/56GT or D_thread_expansion5841/53photos/76GT; exact source/request/result/completion/checkpoint/exposure pins; fixed negative30464 and statistics; final200 only.",
+  "head_binding_helper": {
+    "bytes": 8410,
+    "path": "mnc_harness/surface7b_uniform_trial_binding_v1.py",
+    "sha256": "b7d76006a5469b49535a63c48f388345468a0973c4521ee9816c2f7760ce3606"
+  },
+  "head_binding_helpers": {
+    "D": {
+      "bytes": 13003,
+      "path": "mnc_harness/surface7b_uniform_trial_binding_v2.py",
+      "sha256": "22e07c2938c0f83fa16d42a28fa8031561dacbcf086f126347d23748919fcb33"
+    },
+    "L": {
+      "bytes": 8410,
+      "path": "mnc_harness/surface7b_uniform_trial_binding_v1.py",
+      "sha256": "b7d76006a5469b49535a63c48f388345468a0973c4521ee9816c2f7760ce3606"
+    }
+  },
+  "head_evaluation_tiles": 1728,
+  "head_or_DEV_tuning": false,
+  "input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "logical_duplicate_pass_bytes_avoided": 57982058496,
+  "one_change_from_failed_CPU_selection_training_run": "\uc774\ubbf8 \uc644\ub8cc\ud55c \uc120\ud0dd\ubb3c\uacfc \ub85c\uceec fresh200 \ucd5c\uc885 head\ub97c \uc7ac\uc0ac\uc6a9\ud558\uace0 \uc5f0\uad6c\uc2e4\uc740 \uc800\uc7a5 \ud2b9\uc9d5864\uac1c\uc758 head \ud3c9\uac00\ub9cc \uc218\ud589\ud55c\ub2e4.",
+  "one_change_from_original_uniform_head": "L changes positive crop context only; D adds original related TRAIN positive data only. Each compared separately with original uniform-row baseline; never stack L and D changes.",
+  "per_head_tiles": 864,
+  "physical_disk_IO_saving_claimed": false,
+  "plan_id": "surface7b_paired_LD_fixed200_cached_eval864_v1",
+  "preservation": {
+    "exact_owner_STOP_two_cleanup_sourcepost_SSH_close": true,
+    "original_HEAD_and_results": true,
+    "original_failed_report_and_actual_optimizer_unknown": true,
+    "original_feature_FD_SHA_identity": true,
+    "per_tile_map_and_metadata_atomic_preservation": true
+  },
+  "previous_L_failure_report": {
+    "bytes": 100070,
+    "path": "qa-output/surface7b-uniform-trial-eval864-v1/L_native_grid/00000000-0000-4000-8000-4bb4ddf23b15.json",
+    "sha256": "96e75fcc5ac64756aad4cfc0607a7c8d55112a6a4bda3fa5a638abadfdf6b10c"
+  },
+  "previous_L_zero_partial_proof": {
+    "bytes": 234,
+    "path": "qa-output/surface7b-uniform-trial-eval864-v1/L_native_grid/Root-partial-artifact-inventory-v1.json",
+    "sha256": "412c8c5db2ab001dfdf2ed11bacaa3a99ea33cc8cfd28e30258bc0a913f0bf96"
+  },
+  "purpose": "surface7B_paired_LD_fixed200_cached_eval864_CPU_v1",
+  "resources": {
+    "CPU_cores": 4,
+    "CPU_some_full_avg10_stop": [
+      20.0,
+      5.0
+    ],
+    "GPU": "\ud604\uc7ac \uad00\uce21 \ubc0f \uc6b0\ub9ac GPU \uc810\uc7200\ub9cc \ud655\uc778; free/util/foreign-presence \uc608\uc57d \uc5c6\uc74c",
+    "IO_some_avg10_stop": 10.0,
+    "MemoryHigh_and_Max_GiB": 12,
+    "admission_RAM_GiB": 44,
+    "host_RAM_reserve_GiB": 32,
+    "memory_PSI_full_avg10_stop": 0.5
+  },
+  "roles": {
+    "CAL": {
+      "cut": "64\uc0ac\uc9c4\uc758 \uac019tile MAX logit \uc911 \ucd5c\ub313\uac12, strict >, ties normal, DEV \ubbf8\uc0ac\uc6a9",
+      "normal_photos": 64,
+      "tiles": 576
+    },
+    "DEV": {
+      "original_instance_bbox_GT": 20,
+      "photos": 32,
+      "tiles": 288
+    }
+  },
+  "schema_version": 1,
+  "state": "source_ready_Root_two_closed_head_bindings_freeze_and_fresh_quiet_gate_required",
+  "task_specific_IO": {
+    "IO_full_avg10_warning_percent": 1.0,
+    "existing_threshold_not_raised_to_clear_observed_1_63": true,
+    "global_and_own_pressure_do_not_prove_external_delay": true,
+    "helper": {
+      "bytes": 5788,
+      "path": "mnc_harness/surface7b_eval864_io_v2.py",
+      "sha256": "89eceaaf45742d153d451bcafd44b23df5781aaed22cf7ab72e030638264e3c6"
+    },
+    "max_continuous_warning_seconds": 30.0,
+    "no_generic_pause_resume_scheduler": true,
+    "observation": [
+      "global /proc/pressure/io some/full avg10\uc640total",
+      "own cgroup io.pressure some/full avg10\uc640total",
+      "own cgroup io.stat rbytes/wbytes/rios/wios",
+      "\uc2e4\uc81c worker feature bytes read"
+    ],
+    "persistent_action": "\ubd80\ubd84 \uc9c0\ub3c4/\ube44\uc6a9/IO\uad00\uce21\uc744 \ubcf4\uc874\ud55c \ub4a4 \uc6b0\ub9ac \uc791\uc5c5\ub9cc \uc885\ub8cc\u00b7\uc815\ub9ac\ud55c\ub2e4.",
+    "poll_seconds": 0.2,
+    "read_backpressure_boundary_bytes": 16777216,
+    "read_chunk_bytes": 1048576,
+    "warning_action": "worker \uc790\uccb4 \ud544\uc218 read\ub97c \uc591\ubcf4\ud558\uace0 CPU/IO/\uc18c\uc720/STOP \uac10\uc2dc\ub294 \uacc4\uc18d\ud55c\ub2e4. \uacbd\uace0 \ud574\uc18c \uc2dc \ub3d9\uc77c FD\ub85c \ub0a8\uc740 bytes\ub9cc \uc77d\ub294\ub2e4."
+  }
+}

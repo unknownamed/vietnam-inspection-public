@@ -1,0 +1,134 @@
+{
+  "review_state": "TEMPLATE_NOT_EXECUTABLE",
+  "required_review_state": "Root_reviewed_retained_named_ROI_package_plan_v18",
+  "release_id": null,
+  "entry_mode": "attach_only_keep_existing_owner",
+  "all_four_actual_functional_qualifications_complete": null,
+  "automatic_query": false,
+  "automatic_preload": false,
+  "automatic_install": false,
+  "automatic_restart": false,
+  "automatic_tunnel": false,
+  "borrowed_service_signals_allowed": false,
+  "service_entries": {
+    "thread": {
+      "host": "127.0.0.1",
+      "port": null,
+      "path": "/"
+    },
+    "surface": {
+      "host": "127.0.0.1",
+      "port": null,
+      "path": "/"
+    },
+    "team-named": {
+      "host": "127.0.0.1",
+      "port": null,
+      "path": "/photo-registration"
+    },
+    "team-warm": {
+      "host": "127.0.0.1",
+      "port": null,
+      "path": "/"
+    }
+  },
+  "public_entry_source_pins": [
+    {
+      "path": "profiles/product_release_v18/product_release_launcher_v18.ps1",
+      "sha256": "d8b992fb6ca2ad73e38c5f53a08a112ee885015e3d76d495dd21f0670a7c4bf1",
+      "bytes": 18165
+    },
+    {
+      "path": "profiles/product_release_v18/product_release_setup_v18.cmd",
+      "sha256": "d68932d9826bf7bba86cddda5134b0cfc69e9ff1e19b1dbf4f12d3b50449d09b",
+      "bytes": 147
+    },
+    {
+      "path": "profiles/product_release_v18/product_release_start_v18.cmd",
+      "sha256": "ca69eb0553b3d14582787fb90a59f13802c1fb720413b23698405aab1b45e59f",
+      "bytes": 147
+    },
+    {
+      "path": "profiles/product_release_v18/product_release_stop_v18.cmd",
+      "sha256": "0527ec0119d2dc353dba400a204c6ed51af913724d4297d6d84ad0a66fd9e191",
+      "bytes": 146
+    },
+    {
+      "path": "profiles/product_release_v18/product_release_installation_v18.template.json",
+      "sha256": "523b4e545c087ed90d1df3b01fc517da0c0bacc4d8f508251041a2c1e6451c87",
+      "bytes": 1392
+    },
+    {
+      "path": "profiles/product_release_v18/product_release_README_v18.md",
+      "sha256": "09032d237a3df9007fb00adb7abcbd065886a1a9d757441cad8014c9a9073fad",
+      "bytes": 10923
+    }
+  ],
+  "actual_attach_qualifications": {
+    "thread": null,
+    "surface": null,
+    "team-named": null,
+    "team-warm": null
+  },
+  "samples": [
+    {
+      "scope": "thread-conditional",
+      "title": "나사 가공 홀 / Lỗ ren gia công",
+      "package_name": "Thread-demo.png",
+      "source": {
+        "path": null,
+        "sha256": "af4bba87822aebfdbc1bf6b374aa16a1c141e199be65abc9b365404a4a2e2a8d",
+        "bytes": 2606751
+      },
+      "release_approval": {
+        "path": "qa-output/product-release-demo-samples-v1/thread-conditional-eligibility-v1.json",
+        "sha256": "fbbaa227b04866e8c587d455568d549705cf3ee2a34e04a4cab03d7038c3382b",
+        "bytes": 5062
+      },
+      "source_url": "https://zenodo.org/records/20644228",
+      "license_id": "CC-BY-SA-4.0",
+      "redistribution_reviewed": true,
+      "GT_scope": "Preserved original exposed DEV; selected saved success example, not new accuracy or arbitrary ROI qualification.",
+      "exposure_registration": "SoliDAIR-20644228-previously-exposed-DEV-selected-DEMO",
+      "expected_behavior": "의심 영역 X=1086, Y=926, 너비=187, 높이=59를 저장·확정한 기존 검사는 나사산 결함 유형으로 표시됐습니다. 자동 위치 검출 예시가 아닙니다. / Lần kiểm tra đã lưu với ROI X=1086, Y=926, rộng=187, cao=59 được xác nhận cho kết quả loại lỗi ren; không minh họa phát hiện vị trí tự động."
+    },
+    {
+      "scope": "surface-native9",
+      "title": "표면 주조 하우징 / Bề mặt vỏ đúc",
+      "package_name": "Surface-demo.png",
+      "source": {
+        "path": null,
+        "sha256": "0bd91beebadef01c229ad13be174c9b7acd6c0c4354b81fe5aa1d8c5d8ff8f18",
+        "bytes": 5164101
+      },
+      "release_approval": {
+        "path": "qa-output/product-release-demo-samples-v1/surface-native9-eligibility-v1.json",
+        "sha256": "f12b871dcd41ced34ce672040a90709755d33eb5be225e13dcd8153b26c6eac9",
+        "bytes": 5184
+      },
+      "source_url": "https://zenodo.org/records/20644228",
+      "license_id": "CC-BY-SA-4.0",
+      "redistribution_reviewed": true,
+      "GT_scope": "Preserved original exposed DEV; selected saved success example, not new accuracy or arbitrary ROI qualification.",
+      "exposure_registration": "SoliDAIR-20644228-previously-exposed-DEV-selected-DEMO",
+      "expected_behavior": "전체 영역을 저장·확정한 기존 검사에서는 표면 이상 영역 1개가 표시됐습니다. / Lần kiểm tra đã lưu với toàn ảnh được xác nhận hiển thị một vùng bất thường bề mặt."
+    }
+  ],
+  "public_service_sources": null,
+  "public_guide_images": [],
+  "code_model_policy_runtime_sample": null,
+  "preserved_historical_archives": [
+    {
+      "name": "mnc-thread-conditional-functional-candidate1.zip",
+      "sha256": "ac5c79c2d9113a0c9ce20db6c031339fec1f269a87e0caee7c9e52536592c5f9",
+      "bytes": 2682190
+    },
+    {
+      "name": "mnc-surface-native9-functional-candidate1.zip",
+      "sha256": "7e2dcaf60bc74f0b303dcc92797e3d01201ac97ae0a8eb4e9254846421227e7d",
+      "bytes": 5226351
+    }
+  ],
+  "note": "DRAFT INPUT CONTRACT ONLY. Supply reviewed exact three-field pins and current original receipts; never relabel an old qualification or invent a ready boolean. Two original approved samples/license and historical archive identities are checked by the existing v17-derived mechanism. The builder rejects this template. Team14 current original ownership/function and the same named registration-to-report chain must be actually qualified before a final plan.",
+  "private_sample_source_paths_must_be_bound_by_Root_before_review": true
+}

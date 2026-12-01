@@ -1,0 +1,25 @@
+{
+  "review_state": "TEMPLATE_NOT_EXECUTABLE",
+  "required_review_state": "Root_reviewed_unified_product_release_installation_v11",
+  "release_id": null,
+  "package_manifest_sha256": null,
+  "automatic_query": false,
+  "automatic_install": false,
+  "automatic_tunnel": false,
+  "products": {
+    "thread": {"installation": null},
+    "surface": {"installation": null},
+    "team": {
+      "installed_root": null,
+      "python": null,
+      "owned_parent": null,
+      "service_registration": null,
+      "store_id": null,
+      "original_precision_environment": false,
+      "automatic_query": false,
+      "automatic_install": false,
+      "existing_service": null
+    }
+  },
+  "setup_note": "Private reviewed installation references only. Administrator assigns independent fresh store UUIDs once; normal Start creates only a new owned session and keeps each store/history. No raw installation JSON belongs in the ZIP."
+}

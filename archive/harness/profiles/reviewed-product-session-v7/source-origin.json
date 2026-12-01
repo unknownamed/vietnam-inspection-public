@@ -1,0 +1,83 @@
+{
+  "scope": "source-only provenance; originals never imported by public launcher",
+  "source_origins": [
+    {
+      "source": "qa-output/product-roi-followup-2026-10-18-v1/run-owned-api14-display-session-v3.py",
+      "sha256": "605750611cb42655e38e7762f032eb94272aa86c0fed69003924cf0ec37e4a9e"
+    },
+    {
+      "source": "qa-output/wait-surface-patch-head-tail380-and-score-once-v2.py",
+      "sha256": "aa6a60670c5ee672f643580c0a044e8c59d593e436a60e257d1f441ce343cc54"
+    }
+  ],
+  "exact_function_source_SHA256": {
+    "closed": "1df56728c52389aacf148dfd548f42ccb20c112e6d6c13399091be6b76292b96",
+    "listener_pids": "4164526270c2c2556615e5a33c84ebb644b372383f71a675685f1e7931dbe07b",
+    "original_pid_absent": "74f4a69110674d2b0a21bb695a2eabcd8d1352bc1e8d88205f39508f7260c1e2",
+    "owned_listener_identity": "921130df2720be89fc99ac2520c84d468633fff93c08adc9408a0eddba9e4425",
+    "bind_owned_CPU_two_processors": "752aa9e4d0a745d408e0cb7ec85cabf1cca06179d7d9acb5f28bc6b6ffbe7833"
+  },
+  "minimal_v2_changes": [
+    "exact persisted owner/session/request/token audit required; absent binding remains pending/no STOP",
+    "unexpected server exit is failed even if ready"
+  ],
+  "minimal_v3_change": {
+    "previous_public_launcher": {
+      "path": "profiles/reviewed-product-session-v2/run-owned-product-session-v1.py",
+      "sha256": "84c431c16c4cb4c09d80378cbe1a0bb2ebea50b9d81c87497be4a64f62084ce1",
+      "bytes": 21341
+    },
+    "single_source_replacement": "LAUNCHER tools/run-submission-product-v1.py -> tools/run-submission-product-v2.py",
+    "ownership_or_shutdown_changes": false,
+    "public_v2_independent_review": "ref_append_cpu200 narrow delta PASS/blocker0; no new execution requested"
+  },
+  "minimal_v4_change": {
+    "previous_public_launcher": {
+      "path": "profiles/reviewed-product-session-v3/run-owned-product-session-v1.py",
+      "sha256": "51013949697d0ceb81b9203cfcfd072b397c5a6af92bba9b38380b6eb7784dc5",
+      "bytes": 21341
+    },
+    "resource_cleanup_not_runtime_qualification": true,
+    "removed_predicate_only": "audit receipt training_runtime_postexit_verified is True",
+    "original_runtime_flags": "both raw values retained in closure record",
+    "unchanged_final_release_gate": "active_requests==0 AND query_controller_idle is True AND exact parent two empty-resource audits/sourcepost/SSH",
+    "launcher_pointer_unchanged": "tools/run-submission-product-v2.py"
+  },
+  "minimal_v5_changes": [
+    "preflight refuses pre-existing original loader/overlay claims without deletion",
+    "exact source-bound returned pre-entry broker failure may settle pending only after drain HTTP0; original failure preserved",
+    "controller idle remains mandatory; parent does not release or mutate controller"
+  ],
+  "minimal_v6_change": {
+    "previous_public_launcher_SHA256": "8181f826a3ea14e9487fa1ae554fa68a604cb3bcfbe0b3bd69932f3770f5ef06",
+    "source_change_only": "LAUNCHER tools/run-submission-product-v2.py -> tools/run-submission-product-v3.py",
+    "ownership_claim_idle_STOP_budget_changes": false,
+    "final_submission_launcher_pin_status": "fullpool exact final pins confirmed after actual Root registration check; no public-owned launcher actual run",
+    "fixed_submission_launcher": {
+      "path": "tools/run-submission-product-v3.py",
+      "sha256": "b838ff086325eac9650d33cfc361eff315a7b51f2255dbf5bc0fc0f7b6719910",
+      "bytes": 3726
+    },
+    "new_factory": {
+      "path": "mnc_harness/product_submission_factory_v3.py",
+      "sha256": "1ede06f1ff7417b1f62340974cee55e7a61f2e5482d32a4b70bf254606a85257",
+      "bytes": 17009
+    }
+  },
+  "minimal_v7_change": {
+    "이전_공개_launcher_SHA256": "2506a9a809d96248e4ecbc474991e415f372db5abf750dd8f9e0035fa03044b4",
+    "변경": "LAUNCHER tools/run-submission-product-v3.py → tools/run-submission-product-v4.py 한 곳",
+    "소유_claim_idle_STOP_예산_변경": false,
+    "연결_대상_최종핀": "fullpool SOURCE_READY 확인 및 현재 바이트 일치",
+    "launcher": {
+      "path": "tools/run-submission-product-v4.py",
+      "sha256": "ccf4b590d75bdbe1a673001e30a98ac719d4521305e368d633059676e9767870",
+      "bytes": 3726
+    },
+    "factory": {
+      "path": "mnc_harness/product_submission_factory_v4.py",
+      "sha256": "97cef72ebe83470f1c9edd8f5d76797478f45db82890368214913d01c290cdf7",
+      "bytes": 16999
+    }
+  }
+}

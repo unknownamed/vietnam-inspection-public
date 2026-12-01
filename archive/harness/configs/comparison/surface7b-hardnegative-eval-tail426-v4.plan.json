@@ -1,0 +1,75 @@
+{
+  "CPU_maintenance_phase_deadline_seconds": null,
+  "calibration": "동일 고정head/통계로 CAL64사진의9tile MAX 중 MAX를 strict> 규칙으로 한번 고정한 뒤 원DEV32/20bbox에 적용. 혼합old6/new3 CAL사진 포함.",
+  "finite_work": {
+    "covered_role_saved_maps": {
+      "CAL": 576,
+      "DEV": 288
+    },
+    "cumulative_actual_head_evaluations_exact": null,
+    "feature_payload_bytes_to_read": 28588376064,
+    "new_7B_loads": 0,
+    "new_backbone_forwards": 0,
+    "new_head_evaluations": 426,
+    "new_optimizer_updates": 0,
+    "new_role_head_evaluations": {
+      "CAL": 138,
+      "DEV": 288
+    },
+    "new_selection_calls": 0,
+    "original_exact_head_evaluations": null,
+    "original_prefix_feature_payload_re_read_bytes": 0,
+    "original_unique_saved_map_lower_bound": 438,
+    "original_unsaved_or_inflight_evaluations_unknown": true,
+    "reused_role_saved_maps": {
+      "CAL": 438,
+      "DEV": 0
+    },
+    "unique_saved_tile_coverage": 864
+  },
+  "head_binding": {
+    "bytes": 2112,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/head-binding-v1.json",
+    "sha256": "cb1c21a26f5b6efa7db391b5fe5d500dbe06c0bf07b39fd443286c52b17c93eb"
+  },
+  "maps": "앞438 rawmap은 원job_id/c123경로/SHA를 보존하여 필요 FD payload SHA 읽기만 검증한다. 새426은 새job_id로 분리하고 전체864 images를 원순서대로 조합한다.",
+  "new_forward_or_training_started": false,
+  "no_generic_resume_scheduler": true,
+  "normal_total_wall_deadline_seconds": null,
+  "one_technical_correction": "CPU 전용 phase의 Worker/Guardian 180초 상한만 None 지원으로 해제한다. 다른 GPU scope와 원 protocol 파일은 변경하지 않는다.",
+  "original_failed_parent": {
+    "bytes": 102302,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/00000000-0000-4000-8000-f745fbca0ea0.json",
+    "sha256": "8ae6a6dc523673872c1c37fbcb5a7ca60ec2797b4d473e593283fd244021169a"
+  },
+  "original_full_eval_plan": {
+    "bytes": 3368,
+    "path": "configs/comparison/surface7b-hardnegative-eval864-v1.plan.json",
+    "sha256": "70b0a02f250427a8b3cadd5ab6b39a424390f04a588a1cb8b7e062073f704e5e"
+  },
+  "original_full_input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "plan_id": "surface7b_local_final200_head_cached_eval_tail426_CPU_v4",
+  "policy": {
+    "bytes": 1324,
+    "path": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+    "sha256": "9a689fd034b710d0a2dcebb6f569595ac089bd8b71762d95906df2ed4829ac0d"
+  },
+  "preserved_prefix": {
+    "bytes": 1097685,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/preserved-prefix438-v1.json",
+    "sha256": "b50621dd1f0ac7f65e2aa0d67d7e44a699062d7076eb23023059d424e420b319"
+  },
+  "protection_unchanged": [
+    "CPU4/MemoryHigh=Max12GiB/hostreserve32",
+    "memoryPSI.5/CPU압력/IOsome10/정확소유·privateFD·STOP·lease·2cleanup·sourcepost·SSHclose",
+    "IO full1% own16MiB read-yield/연속30초STOP",
+    "freshresource.5초/active scheduling2초/QUIET ACK및기존초기화·release timeout"
+  ],
+  "schema_version": 1,
+  "scope": "surface7B_local_fresh200_head_cached_eval_tail426_CPU_v4",
+  "state": "pre_result_fixed"
+}

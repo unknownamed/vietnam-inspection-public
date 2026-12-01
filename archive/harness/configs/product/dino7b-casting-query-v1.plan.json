@@ -1,0 +1,57 @@
+{
+  "bank_bytes": 536870912,
+  "bank_shape": [
+    32768,
+    4096
+  ],
+  "cutoff": 0.1622229814529419,
+  "decision_rule": "strict_greater; ties_normal;no_probability_or_type",
+  "feature_grid": [
+    32,
+    32
+  ],
+  "lab_protection": "same_owned_shared_others_first_guard_as_closed_Casting128",
+  "maximum_model_forwards": 1,
+  "model_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "native_size": [
+    512,
+    512
+  ],
+  "new_CAL_forwards": 0,
+  "new_REF_forwards": 0,
+  "no_frozen_source_change_or_generic_scheduler": true,
+  "optimizer_updates": 0,
+  "pilot_qualification": "same_fixed_firstDEV_input_and_retained_prediction_consistency;not_new_model_performance",
+  "plan_id": "selected-7B-Casting512-product-query-v1",
+  "purpose": "minimum_actual_selected_model_product_query_pilot_not_new_accuracy_evaluation",
+  "query_cohort": {
+    "bytes": 615,
+    "path": "qa-output/dino-7B-casting-product-query-v1/query-cohort-v1.json",
+    "sha256": "e00c7a3639a10f5ab0d0324390ffc17e89d48474f1ab95c775a032f80814d2ff"
+  },
+  "query_inputs": {
+    "bytes": 708,
+    "path": "qa-output/dino-7B-casting-product-query-v1/query-inputs-v1.json",
+    "sha256": "cb5791ccecd7340b3e5d14d72db738e6ec10d7d939727353f9bbf8d92631da5b"
+  },
+  "resources": {
+    "CPU": 4,
+    "GPU_allocator_MiB": 20480,
+    "GPU_context_MiB": 1024,
+    "global_GPU_free_reserve_MiB": 8192,
+    "host_reserve_GiB": 32,
+    "private_RAM_GiB": 32
+  },
+  "result_scope": "one_query_score_and_native_patch_map;no_API_UI_or_accuracy_completion_claim",
+  "retained_normal_bank": {
+    "bytes": 1164,
+    "path": "qa-output/dino-7B-casting-product-query-v1/reference-bank-v1.json",
+    "sha256": "5d89f9d06e2a4e20e4782ed4604801cc14cb9977216c91b62af208935263ecc2"
+  },
+  "schema_version": 1,
+  "selection": {
+    "path": "configs/comparison/development-focus-v3.json",
+    "sha256": "79fcdcc3cfb29d68e8ef2cad5384ec1cc4d7540f09a2aaaf50d2a343ca712117"
+  },
+  "total_wall_limit_seconds": null
+}

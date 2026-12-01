@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "implementation": "mnc_harness/reviewed_development_loop_v1.py",
+  "entry_point": "ReviewedDevelopmentLoop.run",
+  "reuses": "mnc_harness/reviewed_phase_handoff_v1.py",
+  "status": "implemented_control_integration_verified_selected7b_ML_ports_not_yet_bound",
+  "documentation": "docs/reviewed-development-loop-v1.md",
+  "model_scope": "selected_DINOv3_7B_original_precision",
+  "independent_tracks": ["location", "related_TRAIN_expansion", "bounded_body_adaptation", "supported_type", "product"],
+  "project_integration": {
+    "factory_port": "prepare(completed_pinned_receipts)->Prepared(reviewed_work,concrete_blockers,finished)",
+    "resource_port": "observe(owned_reservations)->Resources(fresh_safe_TOTAL_envelope,protection,ownership,evidence)",
+    "revision_port": "revision()->bounded_queue_or_input_revision",
+    "existing_runner_port": "ReviewedWork.execute(stop)->pinned_verified_completion_receipt",
+    "readiness_port": "existing_project_owner_and_exact_source_input_guard;refuse_already_completed_or_active_work",
+    "main_integration_required": true,
+    "new_ML_started_by_this_configuration": false
+  },
+  "execution": {
+    "one_session_owner": true,
+    "same_work_claims_across_sessions_must_share_claim_root": true,
+    "maximum_reviewed_actions_per_batch": 8,
+    "maximum_parallel_actions": 4,
+    "explicit_finite_batch_budget_required": true,
+    "repeat_empty_preparation_only_after_revision_change": true,
+    "STOP": "session_directory/STOP",
+    "automatic_retry_or_lease_stealing": false,
+    "existing_inflight_guard_and_owned_cleanup_still_required": true,
+    "publication_or_UI_dependency": false
+  },
+  "helper_agents": {
+    "implementation": "mnc_harness/development_agent_policy_v1.py",
+    "inspection_model_changed": false,
+    "side_conversation_may_create_agents": false,
+    "main_must_explicitly_bind_provider": true,
+    "project_profiles": ".codex/agents",
+    "model": "gpt-6.1-sol",
+    "status_lookup": "low",
+    "bounded_implementation_tests": "medium",
+    "training_evaluation_leakage_resource_safety_nontrivial_debug": "high",
+    "unresolved_conflicting_evidence": "ultra_requires_specific_justification",
+    "full_history_effort_inheritance": false,
+    "verify_actual_turn_context_after_call": true,
+    "available_slots_must_be_observed_not_assumed": true
+  },
+  "evidence": {
+    "actual_control_proof": "qa-output/reviewed-development-loop-v1/00000000-0000-4000-8000-152f25aadb64/Root-control-integration-v1.json",
+    "new_model_forwards": 0,
+    "new_optimizer_updates": 0,
+    "new_agent_calls": 0,
+    "actual_parallel_ML_claimed": false,
+    "full_autonomous_planning_coding_next_ML_cycle_claimed": false
+  },
+  "training_policy": {
+    "frozen_backbone": "preserved_control_not_a_permanent_constraint",
+    "related_labeled_TRAIN_expansion": "stage_by_eligible_data_and_learning_curve_for_location_and_supported_types",
+    "unlabeled_industrial_adaptation": "actual_bounded_body_or_adapter_updates_then_matched_downstream_comparison",
+    "fixed_minimum_1000_30000_70000_images": false,
+    "CAL_DEV_TEST_FINAL_may_enter_training": false,
+    "preserve_original_GT_goals_best_costs_optimizer_RNG_and_exposure": true,
+    "additional_quantization": "after_development_completion"
+  }
+}

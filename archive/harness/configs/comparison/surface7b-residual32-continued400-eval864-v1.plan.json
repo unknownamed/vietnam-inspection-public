@@ -1,0 +1,84 @@
+{
+  "UI_or_publication_prerequisite": false,
+  "adopt_gate": {
+    "TP_min": 3,
+    "FP_max": 0,
+    "original_location_matches_min": 2,
+    "native_box_precision_min": 0.25,
+    "failure_action": "keep preserved200 operatingpoint; no further extension"
+  },
+  "architecture": {
+    "bytes": 963,
+    "path": "mnc_harness/surface7b_residual32_cpu_v1.py",
+    "sha256": "6e81de6ba3b0991cf81fc78d3508411c40824fbb6cf64c56b504fdc37d7a1603"
+  },
+  "automatic_execution": false,
+  "budget": {
+    "CPU_maintenance_phase_limit_seconds": null,
+    "feature_cache_loads": 864,
+    "feature_payload_bytes": 57982058496,
+    "head_eval_tiles": 864,
+    "new_backbone_forwards": 0,
+    "new_optimizer_updates": 0,
+    "official7B_model_loads": 0,
+    "total_wall_seconds": null
+  },
+  "checkpoint_qualifier": {
+    "path": "mnc_harness/surface7b_residual32_resume400_binding_v1.py",
+    "sha256": "f8e81c001752c6903a2289cdd8aeafac29d6b4dad6ef36f1556f520fb8e67b64",
+    "bytes": 10510
+  },
+  "head_or_DEV_tuning": false,
+  "input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "matched_control": {
+    "path": "qa-output/surface7b-residual-mlp32-eval864-v1/Root-R-score-v2.json",
+    "sha256": "0a41d735d3ed9131ce32862ca43563fac1f67e8ccc66b8db96f8534c0511ca2f",
+    "bytes": 121625
+  },
+  "new_7B_GPU_training_or_CAL_DEV_fit": false,
+  "plan_id": "surface7b-residual32-continued400-eval864-v1",
+  "purpose": "surface7B_residual_MLP32_continued400_cached_eval864_CPU_v1",
+  "resources": {
+    "CPU_cores": 4,
+    "MemoryHigh_and_Max_GiB": 12,
+    "host_RAM_reserve_GiB": 32,
+    "normal_wall_seconds": null,
+    "resource_policy": {
+      "bytes": 1324,
+      "path": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+      "sha256": "9a689fd034b710d0a2dcebb6f569595ac089bd8b71762d95906df2ed4829ac0d"
+    }
+  },
+  "roles": {
+    "CAL": {
+      "cut": "photoMAX normal CALMAX strict greater; ties normal; DEV unused",
+      "normal_photos": 64,
+      "tiles": 576
+    },
+    "DEV": {
+      "original_instance_bbox_GT": 20,
+      "photos": 32,
+      "tiles": 288
+    }
+  },
+  "schema_version": 1,
+  "selected_head": "same residual32 patch BCE continued CP200 to final400 only; no fresh200",
+  "single_change": "One fixed continuation200to400 with exact restored model/AdamW/CPU RNG; disclosed CPUtoCUDA training kernels. All864 maps newly scored on CPU with final400, no200map reuse.",
+  "state": "source_ready_Root_closed_final400_binding_freeze_and_fresh_admission_required",
+  "training_plan": {
+    "path": "configs/training/surface7b-residual32-resume400-CUDA-v1.plan.json",
+    "sha256": "4e7a3d9b30e5f62fe248ff18ed2db207578c90403eaa0cd7187c63d69e7be0b4",
+    "bytes": 5090
+  },
+  "preserved_linear_control": {
+    "bytes": 117321,
+    "path": "qa-output/surface7b-fullpool-paired-head-eval864-v1/Root-B-score-v1.json",
+    "sha256": "e63ae538a4422abe8a932e0a0879d0d16f0aa536be05298b20341abcc2f66730"
+  },
+  "reuse_policy": "Same immutable original864 cached7B features only. No head200 map reused. 864 new final400 head calls.",
+  "coexecution": "Root freeze closed cleanup-verified T7/cold7B locator required; fresh CPU resources and PSI admission, no coldload+CPU featureIO."
+}

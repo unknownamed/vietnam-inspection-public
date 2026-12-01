@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "reviewed_client_date": "2026-10-16",
+  "scope": "Read-only official source/config/license/release metadata research; no model download/deserialization/training/inference/lab access by this research task",
+  "sources": [
+    {
+      "id": "dfine",
+      "repository": "https://github.com/Peterande/D-FINE",
+      "commit": "956d1709314c2c6a4df6f34de232054578a7449f",
+      "files": [
+        {
+          "path": "configs/dfine/dfine_hgnetv2_x_coco.yml",
+          "url": "https://raw.githubusercontent.com/Peterande/D-FINE/956d1709314c2c6a4df6f34de232054578a7449f/configs/dfine/dfine_hgnetv2_x_coco.yml",
+          "sha256": "d412a172606c610eab73da9d30a5ae320c58a4f1bf58b8bd031fc0f3e92ba0dd",
+          "bytes": 970
+        },
+        {
+          "path": "configs/dfine/include/dfine_hgnetv2.yml",
+          "url": "https://raw.githubusercontent.com/Peterande/D-FINE/956d1709314c2c6a4df6f34de232054578a7449f/configs/dfine/include/dfine_hgnetv2.yml",
+          "sha256": "bc42ce00626127eab028eab7e827af635cdff3a627851e2373644701656d0e64",
+          "bytes": 1516
+        },
+        {
+          "path": "configs/dfine/include/optimizer.yml",
+          "url": "https://raw.githubusercontent.com/Peterande/D-FINE/956d1709314c2c6a4df6f34de232054578a7449f/configs/dfine/include/optimizer.yml",
+          "sha256": "7aa59eb7cddb22b84cbe965c99b5b21004c690417db51e248238f1c671663a43",
+          "bytes": 522
+        },
+        {
+          "path": "configs/dfine/include/dataloader.yml",
+          "url": "https://raw.githubusercontent.com/Peterande/D-FINE/956d1709314c2c6a4df6f34de232054578a7449f/configs/dfine/include/dataloader.yml",
+          "sha256": "ba5587f4f822f11fefb2dcfadbd0ec5bc315528030c64f7e071324c0a9fc9de1",
+          "bytes": 1141
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/Peterande/D-FINE/956d1709314c2c6a4df6f34de232054578a7449f/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        {
+          "path": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/Peterande/D-FINE/956d1709314c2c6a4df6f34de232054578a7449f/requirements.txt",
+          "sha256": "bbcee279e63e2d0a84f062da109173ade45b2c186894f4c7ed5861c695c8581b",
+          "bytes": 111
+        }
+      ]
+    },
+    {
+      "id": "patchcore",
+      "repository": "https://github.com/amazon-science/patchcore-inspection",
+      "commit": "fcaa92f124fb1ad74a7acf56726decd4b27cbcad",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/amazon-science/patchcore-inspection/fcaa92f124fb1ad74a7acf56726decd4b27cbcad/README.md",
+          "sha256": "b5ce522d4c9fdec9d98d7f50ea0e7fe72edf6cb767b97ce0ea82a3b6cc0651ee",
+          "bytes": 9595
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/amazon-science/patchcore-inspection/fcaa92f124fb1ad74a7acf56726decd4b27cbcad/LICENSE",
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "bytes": 10142
+        },
+        {
+          "path": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/amazon-science/patchcore-inspection/fcaa92f124fb1ad74a7acf56726decd4b27cbcad/requirements.txt",
+          "sha256": "42d51370e068ec5b7335b4dbc9fce0d2811d7df1b9d20f62a18deed6b4c351d6",
+          "bytes": 222
+        }
+      ]
+    },
+    {
+      "id": "deimv2",
+      "repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+      "commit": "1d2ca42171570c713e78fc6a766ec5104b7f4724",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/Intellindust-AI-Lab/DEIMv2/1d2ca42171570c713e78fc6a766ec5104b7f4724/LICENSE.md",
+          "sha256": "b37be47a42584f1dd7d90654a7ee1de83225a0a6e398238871cb0155a41733e6",
+          "bytes": 6748
+        }
+      ]
+    }
+  ],
+  "recommended_weight": {
+    "publisher": "Peterande/storage",
+    "release": "dfinev1.0",
+    "asset_id": 197882752,
+    "filename": "dfine_x_coco.pth",
+    "bytes": 252128986,
+    "url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_x_coco.pth",
+    "publisher_digest": null,
+    "downloaded": false,
+    "local_binary_sha256": null,
+    "required_before_model_use": "Acquire exact asset, compare byte size, compute SHA256, pin receipt; safe weights_only deserialization only after static/guard review"
+  },
+  "primary_papers": [
+    "https://arxiv.org/abs/2410.13842",
+    "https://arxiv.org/abs/2106.08265"
+  ],
+  "other_primary_sources": [
+    "https://docs.pytorch.org/vision/0.24/models.html",
+    "https://huggingface.co/datasets/AmazonScience/RobustAD",
+    "https://www.vicos.si/resources/kolektorsdd2/"
+  ]
+}

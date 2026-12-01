@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "purpose": "surface7B_original_TRAIN_residual32_resume200to400_CUDA_v1",
+  "trial": "residual_MLP32_continued400",
+  "state": "pre_result_fixed_requires_Root_freeze_owned_execution",
+  "resume_checkpoint": {
+    "path": "runtime/surface7b-residual32-local-head-v1/patch-head200.pt",
+    "sha256": "b480a119a0c1c729f493fe7d7118a8162516648e4af275b6c14fa6d97149c581",
+    "bytes": 1669982
+  },
+  "closed200_binding": {
+    "path": "qa-output/surface7b-residual32-local-head-v1/head-binding-v1.json",
+    "sha256": "58544c2ba4743c2ad5b81616811e890470ba2197d1746073fe95d01835092173",
+    "bytes": 2562
+  },
+  "trigger_actual_score": {
+    "path": "qa-output/surface7b-residual-mlp32-eval864-v1/Root-R-score-v2.json",
+    "sha256": "0a41d735d3ed9131ce32862ca43563fac1f67e8ccc66b8db96f8534c0511ca2f",
+    "bytes": 121625
+  },
+  "trigger_gate_observed": {
+    "tp": 3,
+    "fn": 9,
+    "fp": 0,
+    "tn": 20,
+    "original_bbox_matches": 1,
+    "predicted_boxes": 4,
+    "native_box_precision": 0.25
+  },
+  "architecture_source": "mnc_harness/surface7b_residual32_cpu_v1.py",
+  "architecture_source_sha256": "6e81de6ba3b0991cf81fc78d3508411c40824fbb6cf64c56b504fdc37d7a1603",
+  "parameters": 135233,
+  "input_manifest": "qa-output/surface7b-TRAIN-margin-summary-v1/inputs-v1.json",
+  "input_manifest_sha256": "309e4a5ab3698a8ffbb71af4b7e88fde3f34072b4bf88089ce341256409a55b2",
+  "selected_rows": 33259,
+  "positive_rows": 2795,
+  "negative_rows": 30464,
+  "TRAIN_positive_photos": 43,
+  "original_TRAIN_GT_boxes": 56,
+  "negative_roles": "32 REFnormalphotos plus selectedoutsideGT patches of43positiveTRAINphotos; weakbboxlabels unchanged",
+  "feature_read_bytes_one_pass": 544915456,
+  "statistics_SHA": "9263ae8c83a5e90201d7b9ca79e6a26f965d9d344bb8b065677f09c307ead7b3",
+  "start_step": 200,
+  "final_step": 400,
+  "new_optimizer_updates": 200,
+  "checkpoint_steps": [
+    250,
+    300,
+    400
+  ],
+  "optimizer": "AdamW",
+  "AdamW": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "amsgrad": false,
+    "maximize": false,
+    "capturable": false,
+    "differentiable": false,
+    "foreach": false,
+    "fused": false
+  },
+  "optimizer_implementation_note": "CPU200 group foreach/fused None means defaultCPU nonforeach/nonfused; CUDA continuation fixes False explicitly, full moment tensors and scalarstep200 restored. Device/kernelschange disclosed.",
+  "loss": "0.5*(mean positive patchBCE target1 +mean negative patchBCE target0), same full33259pool every update",
+  "new_row_forward_exposures": 6651800,
+  "cumulative_row_forward_exposures": 13303600,
+  "new_positive_row_exposures": 559000,
+  "new_negative_row_exposures": 6092800,
+  "no_CAL_DEV_fit_or_interim_eval": true,
+  "only_final400_evaluation": true,
+  "predeclared_final400_gate": {
+    "TP_at_least": 3,
+    "FP_exactly": 0,
+    "original20_GT_matches_IoU05_at_least": 2,
+    "native_box_precision_at_least": 0.25,
+    "if_not_met": "keep preserved200 operatingpoint; no further extension",
+    "extra_optimizer_budget": 0
+  },
+  "targets_unchanged": "95% image recall/2%FPR, originalbboxrecall90%/precision90%; gatepass is limiteddevelopment only",
+  "evaluation": "Same cached864 CAL64normal strictphotoMAX cut +exposedDEV32/original20GT; nocut/morphology/checkpointtuning",
+  "resource_profile": {
+    "path": "local_CUDA_only_one_path_no_fallback_autorun",
+    "GPU_UUID": "GPU-00000000-0000-4000-8000-755f55d0b2f8",
+    "GPU_name": "NVIDIA GeForce RTX4070Ti",
+    "allocator_budget_bytes": 4294967296,
+    "display_free_reserve_bytes": 3221225472,
+    "admission_free_MiB": 7168,
+    "CPU_threads": 4,
+    "private_WindowsJob_memory_MiB": 8192,
+    "RAM_admission_bytes": 10737418240,
+    "natural_wall_limit_seconds": null,
+    "STOP_and_source_checks": true,
+    "no_app_or_foreign_process_kill": true,
+    "measured_GPU_metadata_before_source_only": {
+      "total_MiB": 12282,
+      "free_MiB": 10502,
+      "utilization_percent": 0
+    },
+    "estimated_data_bytes": 544915456,
+    "estimate_not_actual_peak": "Allocator4GiB is fixedcap; actualallocated/reserved/freepeak measured insideownedchild beforeupdates and throughout. No claim actualheadpeak is4GiB."
+  },
+  "determinism": {
+    "TF32": false,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "deterministic_algorithms": true,
+    "CPU_RNG": "restore exactcp200",
+    "CUDA_RNG": "no priorGPU_RNG exists; initialize seed20261017 afterdeviceinit and save newGPUstate, noCUDAresumeclaim",
+    "fullpool_no_sampling_dropouts_or_augmentation": true
+  },
+  "device_change": "original200CPU_FP32 ->new200CUDA_FP32; numericalkernelschange means not pureCPUcapacitycausal comparison",
+  "resume_semantics": "Exact200 model/moments/perparameterCPUscalarsteps/RNG/stats retained. Exclusiveconsumptionclaim preventsduplicatecontinuation. No fresh200, no optimizer reset/backbone/7B load.",
+  "publication_or_UI_dependency": false,
+  "automatic_execution": false
+}

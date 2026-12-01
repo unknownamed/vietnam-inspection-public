@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "plan_id": "dinov3-7b-lastnorm-ssl-B-v1",
+  "state": "draft_review_required_no_model_execution",
+  "parent_plan": "configs/training/data-expansion-downstream-v1.plan.json",
+  "official_model_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "official_revision": "b80367753773648a6793235ab9c65cdbb029506f",
+  "implementation": "retained_transformers_4.56.0_DINOv3ViTModel_and_original_offline_BF16_loader;no_dependency_install",
+  "objective_status": "custom_unlabeled_feature_consistency_using_official_backbone_not_official_full_DINO_pretraining_recipe",
+  "adaptation_inputs": {
+    "source": "A512_frozen_eligible_original_TRAIN_membership_only",
+    "cohort_path": "qa-output/casting-data-expansion-A512-v1/cohort-v1.json",
+    "cohort_sha256": "18eb405615b37b967cb2a4240e516068926efd6cdd49ca11a5c7816eca82af59",
+    "selection": "first32_unique_TRAIN_photos_by_ascending_SHA256_of_original_JPEG_bytes;tiebreak_source_sample_id;labels_not_read",
+    "label_free_manifest_sha256": "e18a39405928ed236001fe26b9a9e2e1493fc2111fc39d1bd17a7fd13ecd164e",
+    "teacher_targets": "reuse_original_7B_native512_FP32_L2_each_final1024_patch_then_mean_then_L2_4096_vectors_with_closed_source_image_model_preprocessing_pins",
+    "teacher_target_manifest_sha256": null,
+    "new_teacher_forwards": 0,
+    "teacher_model_copies": 0,
+    "excluded_roles": [
+      "REF",
+      "CAL",
+      "DEV",
+      "TEST",
+      "FINAL"
+    ],
+    "labels_used": false,
+    "normality_assumed": false
+  },
+  "changed_backbone_parameters": [
+    "layer.39.norm1.weight",
+    "layer.39.norm1.bias",
+    "layer.39.norm2.weight",
+    "layer.39.norm2.bias"
+  ],
+  "changed_parameter_count": 16384,
+  "parameter_update_method": "original_BF16_parameters_receive_actual_backward_gradients;four_FP32_master_tensors_AdamW_update_and_copy_back_to_same_BF16_parameters_each_step;all_other_backbone_parameters_frozen",
+  "zero_step_precision": "original_BF16_forward_and_weights_unchanged;no_FP32_LayerNorm_replacement",
+  "forward": "official_embeddings_and_rope_then_layers0_to38_no_grad;layer39_and_final_norm_with_autograd;official_code_unmodified",
+  "preprocessing": "native_RGB512;fixed_ImageNet_mean_std_and_patch16;geometry_unchanged",
+  "student_view": "clamp(RGB01*brightness,0,1);brightness=0.85+0.30*u_SHA256(seed,B_BRIGHTNESS,step,sample_id);no_geometry_augmentation",
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "loss": "1-dot(student_meanL2,stopgrad(original_clean_meanL2))+0.001*mean_over_4_tensors(mean((FP32master-initial_FP32master)^2))",
+  "optimizer": {
+    "name": "AdamW",
+    "updates": 50,
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "clip_gradient_norm": 0.1,
+    "fresh_seed": 20261017,
+    "resume": false
+  },
+  "finite_budget": {
+    "adaptation_student_forwards": 50,
+    "backbone_partial_optimizer_updates": 50,
+    "head_updates_during_adaptation": 0,
+    "adaptation_images": 32,
+    "draws": "ordered32_then_first18_again",
+    "downstream_feature_photos": 800,
+    "maximum_total_new_backbone_forwards": 850,
+    "downstream_head_budget": "exact_same_as_A512_final_head_recipe;bind_before_execute",
+    "normal_wall_cutoff_seconds": null
+  },
+  "checkpoint_selection": "final50_only;no_DEV_selection_of_intermediate_updates",
+  "resource_feasibility": {
+    "header_verified_model_parameters": 6716035072,
+    "BF16_model_bytes": 13432070144,
+    "selected_BF16_parameter_bytes": 32768,
+    "selected_BF16_gradient_bytes": 32768,
+    "FP32_master_gradient_two_Adam_state_bytes": 262144,
+    "initial_FP32_anchor_bytes": 65536,
+    "prior_actual_inference_own_GPU_MiB": 13754,
+    "planning_additional_GPU_allowance_GiB": 4,
+    "planning_allowance_is_not_measured_training_peak": true,
+    "first_actual_update_part_of_50_budget": true,
+    "actual_training_VRAM_verified": false,
+    "admission": "main_fresh_actual_GPU_CPU_RAM_disk_and_aggregate_shared_lab_guard;global_PSI_threshold_unchanged;exact_UID_start_cwd_PGID_cgroup;no_other_process_mutation",
+    "no_full_7B_teacher_copy": true,
+    "no_full_backbone_optimizer_state": true
+  },
+  "downstream_pair": "A512_original_backbone_vs_B50_adapted_backbone;identical_TRAIN512_CAL128_DEV160_membership_head_method_steps_seed_preprocessing_and_image_scoring;changed_representation_requires_new_features_not_old_feature_reuse",
+  "downstream_counts": {
+    "TRAIN": 512,
+    "CAL": 128,
+    "DEV": 160
+  },
+  "calibration": "normal_CAL128_MAX_signed_head_logit_and_strict_greater_than;no_DEV_threshold_fit;numeric_cut_can_change_with_new_representation_and_must_be_reported",
+  "location_and_type": "unmeasured_on_Casting_image_GT;do_not_invent_boxes_types_or_zeros",
+  "pre_result_rules": {
+    "stop": [
+      "resource_or_ownership_guard_failure",
+      "nonfinite_loss_gradient_or_parameter",
+      "unfrozen_parameter_change",
+      "input_or_model_source_identity_change"
+    ],
+    "extension": "no_automatic_extension_beyond50;consider_one_new_profile_only_if_same_DEV_image_FN_improves_without_FP_increase_or_FP_improves_without_FN_increase_and_original_goals_not_relaxed",
+    "failure_is_not_performance_zero": true,
+    "adoption_is_not_automatic_product_replacement": true
+  },
+  "required_actual_receipt": [
+    "original_asset_lease_source_before_after",
+    "exact_32_source_and_teacher_feature_pins",
+    "50_attempts_and_completed_forwards_separately",
+    "50_actual_backbone_gradients_and_AdamW_steps",
+    "selected_tensor_before_after_SHA_and_bit_change",
+    "all_other_model_parameter_versions_unchanged",
+    "optimizer_and_CPU_CUDA_RNG_state",
+    "per_photo_exposure_ledger",
+    "actual_allocated_reserved_peak_GPU_and_host_pressure",
+    "same_downstream_features_and_final_head200_receipts",
+    "sourcepost_two_owned_cleanup_audits_and_SSH_close"
+  ],
+  "concrete_remaining_blocker": "owning_worker_parent_and_audited_A_cohort_teacher_binding_not_yet_materialized;helper_and_this_plan_are_not_an_executable_job",
+  "minimal_next_action": "main_bind_A512_32photo_teacher_pins_and_wrap_existing_offline_loader_ownership_lease_guard_around_adapt50_in_new_scope;review_freeze_then_one_owned_run",
+  "actual_ML_updates_by_this_preparation": 0
+}

@@ -1,0 +1,62 @@
+{
+  "CLS_exported": false,
+  "REF_CAL_forwards": 0,
+  "backbone": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "bank_distance_computed": false,
+  "classification_boundary": "separate_trusted_verifier_then_fixed_CPU_TRAIN256head200_CAL128_adapter;no_worker_head_or_normal_cut",
+  "failure": "partial_or_unmeasured_not_zero_no_automatic_retry",
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "fullframe_ROI_only": true,
+  "input": "existing_server_owned_native512_crop_query_v2_binding_five_frozen_files",
+  "native_size": [
+    512,
+    512
+  ],
+  "new_model_forwards": 1,
+  "new_optimizer_updates": 0,
+  "output": {
+    "byte_order": "little",
+    "bytes": 16384,
+    "defect_type": null,
+    "dtype": "float32",
+    "head_Cal_cut_not_loaded": true,
+    "location": null,
+    "mean_features_shape": [
+      1,
+      4096
+    ],
+    "probability": null
+  },
+  "preprocessing": "RGB_native512_div255_ImageNetmeanstd_BF16_TF32off_no_resize",
+  "purpose": "selected7B_Casting512_server_owned_mean_QUERY1_for_fixed_head200_CAL128_adapter",
+  "reference_bank_recomputed": false,
+  "remaining": [
+    "Root review/freeze",
+    "actual owned QUERY1 pilot",
+    "concrete verifier/server/API/UI connection qualification"
+  ],
+  "resources": {
+    "CPU": 4,
+    "GPU": 2,
+    "GPU_UUID": "GPU-00000000-0000-4000-8000-0e268598bb1e",
+    "MemoryHigh_bytes": 42949672960,
+    "MemoryMax_bytes": 42949672960,
+    "PSI_full_avg10_stop": 0.5,
+    "exact_ownership_quiet_lease_STOP_two_cleanup_sourcepost": true,
+    "host_reserve_bytes": 34359738368,
+    "initial_MemAvailable_minimum_bytes": 77309411328,
+    "normal_wall_limit_seconds": null,
+    "single_CPU_7B_loader": true
+  },
+  "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+  "role_counts": {
+    "QUERY": 1
+  },
+  "schema_version": 1,
+  "scope": "dinov3_7B_Casting_native512_head200_CAL128_image_query_v1",
+  "source_freeze": "Root reviewed new static sources and exact server binding/crop/request/cohort/inputs before prepare;active Surface sources immutable",
+  "state": "Root_review_pending_not_API_UI_qualified",
+  "supported_product": "CASTING512-DEV",
+  "view": "front",
+  "weights_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45"
+}

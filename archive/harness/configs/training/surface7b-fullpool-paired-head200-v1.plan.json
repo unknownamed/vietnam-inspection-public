@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "purpose": "surface7B_original_TRAIN_matched_fullpool_pair_fresh200_v1",
+  "state": "fixed_before_results_Root_review_required",
+  "selected_backbone": "same fixed DINOv3-7B saved normalized patch vectors; zero backbone loads/forwards",
+  "single_protocol_change": "Within new matched pair, only patch versus original-GT/photo-role grouped-MAX aggregation changes. Both full-pool200 exposure identical; historical minibatch checkpoint remains a reference with exposure confound.",
+  "input_manifest": "qa-output/surface7b-TRAIN-margin-summary-v1/inputs-v1.json",
+  "input_manifest_sha256": "309e4a5ab3698a8ffbb71af4b7e88fde3f34072b4bf88089ce341256409a55b2",
+  "original_rows": 33259,
+  "positive_rows": 2795,
+  "negative_rows": 30464,
+  "positive_bags": 56,
+  "positive_bag_key": "original TRAIN source_sample_id + original_GT_index",
+  "negative_bags": 75,
+  "negative_bag_key": "original_role + source_sample_id: REF32 + TRAIN43",
+  "labels": "Original bbox-derived patch labels/GT indices unchanged; no semantic mask inferred.",
+  "tie_rule": "torch.max(...,dim=0): first maximum in original manifest row order",
+  "architecture": "CPU FP32 Linear(4096,1,bias=True)",
+  "statistics_sha256": "9263ae8c83a5e90201d7b9ca79e6a26f965d9d344bb8b065677f09c307ead7b3",
+  "seed": 20261017,
+  "fresh_initializer_state_SHA": "1b9f733243ccff359c60353e63241c9ada593b04eeabd3b4444514f77b4fd23a",
+  "AdamW": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "amsgrad": false
+  },
+  "updates": 200,
+  "positive_forward_row_exposures": 559000,
+  "negative_forward_row_exposures": 6092800,
+  "prior_sampled_exposure_each_class": 51200,
+  "checkpoints": [
+    50,
+    100,
+    200
+  ],
+  "checkpoint_policy": "Independent fresh seed/AdamW/RNG and50/100/200 weights/stats/exposure per trial. Evaluate only each final200 with same finite paired864 cache pass; no intermediate DEV selection.",
+  "resource_profile": {
+    "CPU_threads": 4,
+    "private_WindowsJob_memory_MiB": 4096,
+    "normal_wall_limit_seconds": null,
+    "application_feature_read_bytes_one_pass": 544915456,
+    "physical_storage_IO_bytes": "not measured",
+    "GPU": false,
+    "SSH": false
+  },
+  "roles": "Only original TRAIN and previously registered REF normal adaptation vectors fit the head; CAL64 normal only fixes strict cut after final200; exposed DEV32/original20GT used only for unchanged scoring.",
+  "evaluation": {
+    "cached_feature_loads": 864,
+    "new_7B_forwards": 0,
+    "CAL_normal_images": 64,
+    "DEV_images": 32,
+    "original_DEV_positive_images": 12,
+    "original_DEV_normal_images": 20,
+    "original_GT_boxes": 20,
+    "same_original_GT_and_score_math": true,
+    "cut": "strict > max CAL64 normal image maximum",
+    "no_DEV_cut_or_morphology_tuning": true,
+    "new_version_binding_required": true,
+    "head_evaluation_tiles": 1728
+  },
+  "predeclared_gate": {
+    "TP_at_least": 2,
+    "FN_at_most": 10,
+    "FP_exactly": 0,
+    "original_bbox_matches_at_least": 1,
+    "GT_IoU_threshold": 0.5,
+    "if_not_met": "No extension of this grouped-MAX experiment.",
+    "comparison": "Report both against preserved original baseline and each other; no post-result selection of cutoff/morphology. Extension candidate must satisfy all gate fields; if neither qualifies no extension."
+  },
+  "automatic_execution": false,
+  "trials": [
+    "FULLPOOL_patchBCE",
+    "FULLPOOL_groupMAXBCE"
+  ],
+  "control_objective": "0.5 * (mean positive patch BCEWithLogits(logit,1) + mean negative patch BCEWithLogits(logit,0))",
+  "grouped_objective": "0.5 * (mean BCEWithLogits(max patch logit per positive GT bag,1) + mean BCEWithLogits(max patch logit per negative photo/role bag,0))",
+  "forward_row_exposures_per_head": 6651800,
+  "total_forward_row_exposures": 13303600,
+  "total_optimizer_updates": 400,
+  "updates_per_head": 200,
+  "same_shared_standardized_data": true,
+  "independent_head_optimizer_RNG_checkpoints": true
+}

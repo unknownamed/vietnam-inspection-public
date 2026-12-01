@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M&amp;C · 사진 등록</title>
+<style>
+:root{color:#231F20;background:#F5F4F3;font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.6}*{box-sizing:border-box}body{margin:0}.app-header{border-top:4px solid #E35929;background:white;padding:18px max(20px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:14px}.brand-name{font-weight:700}main{max-width:1120px;margin:auto;padding:24px 20px 48px}h1{font-size:26px;margin:0 0 8px}h2{font-size:19px;margin:0 0 16px}.panel{background:white;border:1px solid #E6E1DE;border-radius:8px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}label{display:block;font-weight:600}input,select,button,.button{font:inherit;min-height:46px;border:1px solid #CEC6C1;border-radius:5px;padding:9px 12px}input,select{display:block;width:100%;background:white;color:inherit;margin-top:6px}button,.button{cursor:pointer;background:white;color:#231F20;white-space:normal;text-decoration:none;display:inline-block}button.primary,.button.primary{background:#B94014;border-color:#B94014;color:white}button:disabled{cursor:default;opacity:.5}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hint{color:#635D5A;font-size:14px}#message{border-left:4px solid #E35929;padding:14px 18px;background:#FFF0E9;white-space:pre-line}#message:empty{display:none}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.photos img{width:100%;max-height:460px;object-fit:contain;background:#ECE9E7}.roi-row{padding:12px;border-left:3px solid #2764A5;margin:12px 0;background:#F4F8FD}.roi-fields{display:grid;grid-template-columns:repeat(4,minmax(65px,1fr));gap:8px}.roi-row label{font-size:14px}.roi-row button{margin-top:10px}#continue{margin-top:16px}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2764A5;outline-offset:3px}@media(max-width:550px){.app-header{align-items:flex-start;padding:14px}main{padding:18px 12px}.panel{padding:16px}.actions>*{width:100%}.roi-fields{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="brand"><span class="brand-name">M&amp;C · <span data-t="brand">품질검사</span></span></div><label><span data-t="language">언어</span><select id="language"><option value="ko">한국어</option><option value="vi">Tiếng Việt</option></select></label></header>
+<main>
+<h1 data-t="title">검사 사진 등록</h1><p data-t="intro">품목과 사진을 등록하고 기준 버전과 검사 영역을 확인하세요.</p>
+<section class="panel"><h2 data-t="step1">1. 품목 · 사진</h2>
+<div class="grid">
+<label><span data-t="product">품목</span><select id="product"><option value="" data-t="chooseProduct">품목 선택</option><option value="AMF">AMF</option><option value="ANMF">ANMF</option></select></label>
+<label><span data-t="view">촬영면</span><select id="view"><option value="front" data-t="front">정면</option></select></label>
+<label><span data-t="process">공정 (선택)</span><input id="process" maxlength="240"></label>
+<label><span data-t="operator">등록 작업자 (선택)</span><input id="operator" maxlength="120" autocomplete="off"></label>
+</div>
+<p class="hint" data-t="capture">등록된 AMF/ANMF 촬영 조건의 원본 PNG를 선택하세요. 서버에서 품목별 원본 사진 조건을 확인합니다.</p>
+<label><span data-t="photo">사진 파일</span><input id="file" type="file" accept=".png,image/png"></label>
+<button id="upload" class="primary" type="button" data-t="upload">사진 등록</button>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="registered" class="panel" hidden><h2 data-t="photos">등록 사진 · 선택 기준</h2><div class="photos"><div><p data-t="original">현재 등록 사진</p><img id="photo" alt=""></div><div id="referencePhotoBox" hidden><p id="referenceName"></p><img id="referencePhoto" alt=""><p id="referenceScope" class="hint"></p></div></div><div class="actions"><button id="recover" type="button" data-t="recover">등록 사진의 상태 확인 · 계속</button></div></section>
+<section id="referenceSection" class="panel" hidden><h2 data-t="step2">2. 기존 기준 버전 선택</h2><div class="grid"><label><span data-t="customer">거래처</span><input id="customer" maxlength="120"></label><label><span data-t="actor">검토 · 확정 작업자</span><input id="actor" maxlength="100" autocomplete="off"></label></div><div class="actions"><button id="loadReferences" type="button" data-t="loadReferences">기존 기준 조회</button></div><label><span data-t="reference">기준명 · 버전</span><select id="reference"></select></label><p id="referenceNote" class="hint"></p><button id="selectReference" type="button" data-t="selectReference">이 기준 버전 선택</button><p class="hint" data-t="selectionNote">기준을 선택하면 현재 사진의 영역과 확정이 초기화됩니다. 현재 사진에서 영역을 직접 저장하고 확정하세요.</p></section>
+<section id="roiSection" class="panel" hidden><h2 data-t="step3">3. 원 검사 · 사진 전체 영역 검토</h2><p class="hint" data-t="roiNote">원 검사는 정면 원본 사진 전체를 한 영역으로 사용합니다. 영역 이름과 전체 범위를 저장한 뒤 별도로 확정하세요. 여러 부위의 ROI는 다음 부위별 화면에서 지정합니다.</p><div class="actions"><button id="fullframe" type="button" data-t="fullframe">사진 전체를 검사 영역으로 지정</button></div><div id="regions"></div><div class="actions"><button id="saveRegions" type="button" data-t="saveRegions">현재 사진의 영역 저장</button><button id="confirm" class="primary" type="button" data-t="confirm">검사 영역 명시적 확정</button></div><a id="continue" class="button primary" hidden data-t="continue">부위별 ROI · 검사 화면으로 이동</a></section>
+</main>
+<script src="/product-capture-advisory-v1.js" defer></script>
+<script src="/Team-photo-registration-v3.js" defer></script>
+</body></html>

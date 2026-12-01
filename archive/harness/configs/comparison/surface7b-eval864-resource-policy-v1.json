@@ -1,0 +1,34 @@
+{
+  "CPU_cores": 4,
+  "IO_full_avg10_warning_percent": 1.0,
+  "IO_full_is_instant_guard_stop": false,
+  "IO_warning_resume_is_same_FD_not_scheduler": true,
+  "MemoryHigh_GiB": 12,
+  "MemoryMax_GiB": 12,
+  "PSI_risk_interpretation": "global_pressure_risk_only_not_proof_of_impact_on_other_users;preserve_actual_values_and_stop_ours_first",
+  "admission_RAM_available_GiB": 44,
+  "host_RAM_reserve_GiB": 32,
+  "io_cpu_PSI_avg10_stop": {
+    "cpu_psi_full_avg10": 5.0,
+    "cpu_psi_some_avg10": 20.0,
+    "io_psi_full_avg10": 1.0,
+    "io_psi_some_avg10": 10.0
+  },
+  "maximum_continuous_IO_warning_seconds": 30.0,
+  "memory_PSI_full_avg10_stop": 0.5,
+  "new_benchmark_or_full_environment_check": false,
+  "normal_work_wall_limit_seconds": null,
+  "planning_current_resources": {
+    "path": "qa-output/surface7b-hardnegative-head-v1/Root-current-resource-planning-read-v1.json",
+    "sha256": "fee03bf8c17281578eb4da0ad083ea377b00e41f31cf611d4acc46ca60597afd"
+  },
+  "prediction_CPU_memory_peak_GiB": [
+    6,
+    8
+  ],
+  "prediction_is_measurement": false,
+  "purpose": "surface7B_local_head_eval864_CPU4_RAM12_IO_warning_yield_v1",
+  "schema_version": 1,
+  "scope": "CPU-only_cgroup_GPGPU_telemetry_QUIET_compatibility_no_CUDA_initialization",
+  "worker_16MiB_boundary_read_yield": true
+}

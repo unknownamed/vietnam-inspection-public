@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "id": "industrial-visual",
+  "version": "2026-10-15.1",
+  "product_families": [
+    {
+      "id": "bracket",
+      "labels": {
+        "ko": "브래킷",
+        "vi": "Giá đỡ"
+      }
+    },
+    {
+      "id": "housing",
+      "labels": {
+        "ko": "하우징",
+        "vi": "Vỏ chi tiết"
+      }
+    },
+    {
+      "id": "cover",
+      "labels": {
+        "ko": "커버",
+        "vi": "Nắp"
+      }
+    },
+    {
+      "id": "frame",
+      "labels": {
+        "ko": "프레임",
+        "vi": "Khung"
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "mild_steel_sheet",
+      "labels": {
+        "ko": "연강판",
+        "vi": "Thép tấm cacbon thấp"
+      }
+    },
+    {
+      "id": "ahss_sheet",
+      "labels": {
+        "ko": "첨단 고강도 강판",
+        "vi": "Thép tấm cường độ cao tiên tiến"
+      }
+    },
+    {
+      "id": "metal_weldment",
+      "labels": {
+        "ko": "금속 용접 대상품",
+        "vi": "Chi tiết kim loại cần hàn"
+      }
+    }
+  ],
+  "processes": [
+    {
+      "id": "cold_stamping",
+      "labels": {
+        "ko": "냉간 프레스 성형",
+        "vi": "Dập nguội"
+      }
+    },
+    {
+      "id": "mechanical_shearing",
+      "labels": {
+        "ko": "기계 전단",
+        "vi": "Cắt cơ học"
+      }
+    },
+    {
+      "id": "blanking",
+      "labels": {
+        "ko": "블랭킹",
+        "vi": "Đột phôi"
+      }
+    },
+    {
+      "id": "punching",
+      "labels": {
+        "ko": "펀칭",
+        "vi": "Đột lỗ"
+      }
+    },
+    {
+      "id": "weld_preparation",
+      "labels": {
+        "ko": "용접 전 표면 준비",
+        "vi": "Chuẩn bị bề mặt trước khi hàn"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "worldautosteel-tooling",
+      "publisher": "WorldAutoSteel",
+      "title": "Tooling and Die Wear",
+      "display_title": {
+        "ko": "금형과 금형 마모",
+        "vi": "Khuôn và mài mòn khuôn"
+      },
+      "source_url": "https://ahssinsights.org/forming/tooling/tooling-and-die-wear/",
+      "supporting_section": "Stamping Tool Failure Modes",
+      "accessed_on": "2026-10-15",
+      "original_language": "en",
+      "summary": {
+        "ko": "강판과 금형 사이의 재료 부착·마모는 표면 긁힘과 관련됩니다. 금형 표면과 윤활 조건은 마모에 영향을 줍니다.",
+        "vi": "Vật liệu bám và mài mòn giữa tấm thép với khuôn có thể gây xước. Bề mặt khuôn và bôi trơn ảnh hưởng đến mài mòn."
+      },
+      "snapshot": {
+        "path": "sources/worldautosteel-tooling.json",
+        "sha256": "c061d7c871f9c25a20784218b468c4872b437ac3fac64ec2285f22702a7a0db0",
+        "kind": "curated_primary_source_paraphrase"
+      }
+    },
+    {
+      "id": "worldautosteel-cutting",
+      "publisher": "WorldAutoSteel",
+      "title": "Cutting, Blanking, Shearing & Trimming",
+      "display_title": {
+        "ko": "절단·블랭킹·전단·트리밍",
+        "vi": "Cắt, đột phôi, cắt cơ học và xén mép"
+      },
+      "source_url": "https://ahssinsights.org/forming/cutting/cutting-blanking-shearing-trimming/",
+      "supporting_section": "Cut Edge Quality; Cutting Clearances: Burr Height and Tool Wear",
+      "accessed_on": "2026-10-15",
+      "original_language": "en",
+      "summary": {
+        "ko": "연강판에서는 금형 마모와 간극 증가에 따라 버 높이가 증가할 수 있습니다. 고강도 강판은 버 높이만으로 절단면 품질을 판단하기 어렵습니다.",
+        "vi": "Ở thép cacbon thấp, mài mòn và khe hở khuôn tăng có thể làm ba via cao hơn. Với AHSS, cần đánh giá cả chất lượng mép cắt."
+      },
+      "snapshot": {
+        "path": "sources/worldautosteel-cutting.json",
+        "sha256": "e0d2f6ae570101286faf0be4560407402993686c8587b042b5e9d7d0de0885cc",
+        "kind": "curated_primary_source_paraphrase"
+      }
+    },
+    {
+      "id": "twi-weld-cleaning",
+      "publisher": "TWI",
+      "title": "Porosity in Welding - Defects / Imperfections in Welds",
+      "display_title": {
+        "ko": "용접 기공의 원인과 예방",
+        "vi": "Nguyên nhân và phòng ngừa rỗ khí mối hàn"
+      },
+      "source_url": "https://www.twi-global.com/technical-knowledge/job-knowledge/defects-imperfections-in-welds-porosity-042",
+      "supporting_section": "Prevention; Wormholes — Prevention",
+      "accessed_on": "2026-10-15",
+      "original_language": "en",
+      "summary": {
+        "ko": "용접 전 오일·그리스·녹 등 표면 오염을 제거하는 것은 기공 예방 조치입니다. 이 자료로 사진 속 오염물의 성분이나 발생 경로를 확정할 수는 없습니다.",
+        "vi": "Loại bỏ dầu, mỡ, gỉ và chất bẩn trước khi hàn giúp phòng ngừa rỗ khí. Tài liệu không xác định thành phần hay nguồn chất bẩn trong ảnh."
+      },
+      "snapshot": {
+        "path": "sources/twi-weld-cleaning.json",
+        "sha256": "25e747b981110dea3e3864ca6eace389d63a5df6d689b5ea70eaea476ac2db1c",
+        "kind": "curated_primary_source_paraphrase"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "ahss-stamping-scratch",
+      "title": {
+        "ko": "고강도 강판 프레스의 스크래치 점검",
+        "vi": "Kiểm tra vết xước khi dập AHSS"
+      },
+      "scope": {
+        "product_families": [
+          "bracket",
+          "housing",
+          "cover",
+          "frame"
+        ],
+        "materials": [
+          "ahss_sheet"
+        ],
+        "processes": [
+          "cold_stamping"
+        ],
+        "defect_types": [
+          "scratch"
+        ],
+        "description": {
+          "ko": "첨단 고강도 강판의 냉간 프레스 성형",
+          "vi": "Dập nguội thép tấm AHSS"
+        }
+      },
+      "cause_candidates": [
+        {
+          "text": {
+            "ko": "금형의 재료 부착·마모가 스크래치의 원인일 수 있습니다. 접촉 흔적을 확인해야 합니다.",
+            "vi": "Vật liệu bám hoặc mài mòn khuôn có thể gây xước; cần kiểm tra dấu tiếp xúc."
+          },
+          "source_ids": [
+            "worldautosteel-tooling"
+          ]
+        }
+      ],
+      "recommended_actions": [
+        {
+          "text": {
+            "ko": "금형 접촉면의 마모·재료 부착과 윤활 상태를 점검하십시오.",
+            "vi": "Kiểm tra mài mòn, vật liệu bám trên bề mặt khuôn và tình trạng bôi trơn."
+          },
+          "source_ids": [
+            "worldautosteel-tooling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mild-steel-cut-edge-burr",
+      "title": {
+        "ko": "연강판 전단의 버 점검",
+        "vi": "Kiểm tra ba via khi cắt thép cacbon thấp"
+      },
+      "scope": {
+        "product_families": [
+          "bracket",
+          "housing",
+          "cover",
+          "frame"
+        ],
+        "materials": [
+          "mild_steel_sheet"
+        ],
+        "processes": [
+          "mechanical_shearing",
+          "blanking",
+          "punching"
+        ],
+        "defect_types": [
+          "burr"
+        ],
+        "description": {
+          "ko": "연강판의 기계 전단·블랭킹·펀칭",
+          "vi": "Cắt cơ học, đột phôi hoặc đột lỗ thép tấm cacbon thấp"
+        }
+      },
+      "cause_candidates": [
+        {
+          "text": {
+            "ko": "절삭날 마모나 큰 금형 간극이 버와 관련될 수 있습니다.",
+            "vi": "Mài mòn lưỡi cắt hoặc khe hở khuôn lớn có thể liên quan đến ba via."
+          },
+          "source_ids": [
+            "worldautosteel-cutting"
+          ]
+        }
+      ],
+      "recommended_actions": [
+        {
+          "text": {
+            "ko": "절삭날 상태와 금형 간극을 점검하고 버 높이를 측정하십시오.",
+            "vi": "Kiểm tra lưỡi cắt, khe hở khuôn và đo chiều cao ba via."
+          },
+          "source_ids": [
+            "worldautosteel-cutting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ahss-cut-edge-burr",
+      "title": {
+        "ko": "고강도 강판 절단면 점검",
+        "vi": "Kiểm tra mép cắt AHSS"
+      },
+      "scope": {
+        "product_families": [
+          "bracket",
+          "housing",
+          "cover",
+          "frame"
+        ],
+        "materials": [
+          "ahss_sheet"
+        ],
+        "processes": [
+          "mechanical_shearing",
+          "blanking",
+          "punching"
+        ],
+        "defect_types": [
+          "burr"
+        ],
+        "description": {
+          "ko": "첨단 고강도 강판의 기계 전단·블랭킹·펀칭",
+          "vi": "Cắt cơ học, đột phôi hoặc đột lỗ thép tấm AHSS"
+        }
+      },
+      "cause_candidates": [],
+      "recommended_actions": [
+        {
+          "text": {
+            "ko": "버 높이와 함께 절단면의 균일성·손상·2차 전단 흔적을 확인하십시오.",
+            "vi": "Kiểm tra độ đồng đều, hư hại và dấu cắt thứ cấp của mép, cùng chiều cao ba via."
+          },
+          "source_ids": [
+            "worldautosteel-cutting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-weld-contamination",
+      "title": {
+        "ko": "용접 전 표면 오염 점검",
+        "vi": "Kiểm tra bẩn bề mặt trước khi hàn"
+      },
+      "scope": {
+        "product_families": [
+          "bracket",
+          "housing",
+          "cover",
+          "frame"
+        ],
+        "materials": [
+          "metal_weldment"
+        ],
+        "processes": [
+          "weld_preparation"
+        ],
+        "defect_types": [
+          "contamination"
+        ],
+        "description": {
+          "ko": "금속 용접 대상품의 용접 전 표면 준비",
+          "vi": "Chuẩn bị bề mặt chi tiết kim loại trước khi hàn"
+        }
+      },
+      "cause_candidates": [],
+      "recommended_actions": [
+        {
+          "text": {
+            "ko": "용접 전 접합부와 인접 표면의 오염을 확인하고 해당 소재의 세척 절차에 따라 제거하십시오.",
+            "vi": "Trước khi hàn, kiểm tra và loại bỏ chất bẩn ở vùng nối và lân cận theo quy trình làm sạch phù hợp với vật liệu."
+          },
+          "source_ids": [
+            "twi-weld-cleaning"
+          ]
+        }
+      ]
+    }
+  ]
+}

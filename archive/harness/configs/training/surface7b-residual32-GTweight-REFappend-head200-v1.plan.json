@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "purpose": "surface7B_original_TRAIN_residual32_GT_equalweight_REFappend_fresh200_v1",
+  "state": "fixed_before_training_and_CAL_DEV_results",
+  "trial": "residual_MLP32_GT_equalweight_REFappend",
+  "single_change": "preserve original33259 rows/GTweights and append14375 disjoint oldlinear-selected REF negatives; no new mining or photos",
+  "parameters": 135233,
+  "input_manifest": {
+    "path": "qa-output/surface7b-residual32-GTweight-REFappend-local-head-v1/inputs-v1.json",
+    "sha256": "7afdda52f7f5beee07e2b134c04f261bf87d5987638ecae743f8d8d02ce48f47",
+    "bytes": 7630321
+  },
+  "row_weights": {
+    "path": "qa-output/surface7b-residual32-GTweight-REFappend-local-head-v1/row-weights-v1.json",
+    "sha256": "9c7001481f16149cff00a56516bda5a3dd20295a3998287beff85dca919ee126",
+    "bytes": 68618
+  },
+  "row_weights_FP32_SHA": "115f5c95363192e3a49e66d5db02b9b4654ff81533265f8e48f827f8043f09a9",
+  "statistics_sha256": "9263ae8c83a5e90201d7b9ca79e6a26f965d9d344bb8b065677f09c307ead7b3",
+  "seed": 20261017,
+  "base_initializer_state_SHA": "1b9f733243ccff359c60353e63241c9ada593b04eeabd3b4444514f77b4fd23a",
+  "updates": 200,
+  "forward_row_exposures": 9526800,
+  "positive_forward_row_exposures": 559000,
+  "negative_forward_row_exposures": 8967800,
+  "additional_negative_rowviews_vs_control": 2875000,
+  "positive_rows": 2795,
+  "negative_rows": 44839,
+  "GT_boxes": 56,
+  "positive_photos": 43,
+  "REF_photos": 32,
+  "original_rows": 33259,
+  "appended_unique_REF_rows": 14375,
+  "loss": ".5*((positive_BCE*wpos).sum()/2795 + ALL44839negative_BCE.mean())",
+  "AdamW": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "resources": {
+    "local_CPU_threads": 4,
+    "private_WindowsJob_cap_MiB_not_actual_use": 6144,
+    "RAM_admission_GiB": 8,
+    "RAM_floor_GiB": 2,
+    "normal_wall_seconds": null,
+    "GPU": false,
+    "network": false
+  },
+  "checkpoints": [
+    50,
+    100,
+    200
+  ],
+  "evaluation": {
+    "final_only": 200,
+    "CAL_normal_photos": 64,
+    "DEV_photos": 32,
+    "DEV_defective": 12,
+    "DEV_normal": 20,
+    "original_bbox_GT": 20,
+    "cut": "CAL_only_MAX_strict_gt_ties_normal",
+    "tiles": 864,
+    "new_7B": 0,
+    "same_native_geometry_and_original_GT": true
+  },
+  "predeclared_gate": {
+    "TP_min": 3,
+    "FP": 0,
+    "original_bbox_matches_min": 3,
+    "native_precision_min": 0.6666666666666666,
+    "fail": "retain_GTweighted200_noextension_or_cut_sweep"
+  },
+  "matched_control_score": {
+    "path": "qa-output/surface7b-residual32-GTweight-aggregate-v1/Root-GTW-score-v1.json",
+    "sha256": "ac05f5f8ac0b633980b5fc8ce7b290b70b720b81e001824f17da019bd34719a5",
+    "bytes": 124701
+  },
+  "prior_hardnegative_replacement_failure_preserved": {
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/Root-score-local-head-v6.json",
+    "sha256": "d8747218d51d6642a23a7593b1116867f17a16dfd1deb312da2777d3275268d8",
+    "bytes": 194519
+  },
+  "prior_difference": "old linear minibatch replacement vs current residual GTweighted fullpool append; no old-result reinterpretation",
+  "roles": "REF32 already original TRAIN normal adaptation, no CAL/DEV fit or selection; no new exposure class",
+  "initializer_reference_only": "preserved unweighted residual CPU200 establishes same whole model initialization; performance control is GTweighted200, never rerun",
+  "input_metadata_scope": {
+    "inherited_raw_source_bytes_one_pass": 544915456,
+    "inherited_field_scope": "original_prefix_only_copied_legacy_metadata_not_total_expanded_trial_IO",
+    "actual_trial_one_pass_feature_bytes": 780435456,
+    "no_original_source_or_materializer_bytes_modified": true
+  }
+}

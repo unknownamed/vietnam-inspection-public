@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#132b3a">
+  <title>M&C · 검사 콘솔</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">본문으로 이동</a>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="7" y="7" width="10" height="10" rx="1"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M8 8h8v8H8z"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zm0 0v5h5M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v10.5H14M10 5.5h7.5V16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a9 9 0 1 0 .4 7M20 3v5h-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 5H4v15h15v-6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <a href="#inspection" class="brand" aria-label="M&C 검사 콘솔">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/><path d="m10 17 4 4 8-10"/></svg></span>
+      <span class="brand-name">M&C<span data-i18n="brandSub">부품 검사 시스템</span></span>
+    </a>
+    <nav class="main-nav" aria-label="주 메뉴" data-i18n-aria="mainNav">
+      <button class="nav-button active" id="inspectionTab" aria-current="page" data-i18n="inspection">검사 작업</button>
+    </nav>
+    <div class="header-tools">
+      <span class="workspace-name"><span class="workspace-dot" aria-hidden="true"></span><span data-i18n="workspace">검토 작업공간</span></span>
+      <label class="language-control"><span class="sr-only" data-i18n="language">표시 언어</span><select id="language"><option value="ko">한국어</option><option value="vi">Tiếng Việt</option></select></label>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="inspectionView" class="inspection-workspace" aria-label="검사 작업" data-i18n-aria="inspection">
+      <aside class="worklist-panel">
+        <div class="worklist-heading"><div><p class="eyebrow" data-i18n="workOrder">작업 목록</p><h1 data-i18n="inspectionQueue">검사 대기열</h1></div><span class="count-badge" id="workCount">0</span></div>
+        <button class="button primary full" id="newInspection"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="newInspection">사진 등록</span></button>
+        <label class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="품번 · 파일명 검색" data-i18n-aria="searchPlaceholder" aria-label="품번 · 파일명 검색"></label>
+        <div class="worklist-label"><span data-i18n="recentInspections">최근 등록</span><button class="icon-button" id="refreshInspections" data-i18n-title="refresh" title="새로고침" data-i18n-aria="refresh" aria-label="새로고침"><svg class="icon"><use href="#i-refresh"/></svg></button></div>
+        <div id="workList" class="work-list"></div>
+        <div class="worklist-footer"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span data-i18n="originalPreserved">검사 이미지 보존</span></div>
+      </aside>
+
+      <section class="inspection-center" aria-label="검사 이미지" data-i18n-aria="inspectionImage">
+        <div class="inspection-heading"><div class="inspection-title-group"><p class="eyebrow" data-i18n="inspectionWorkspace">검사 작업</p><h2 id="inspectionTitle" data-i18n="selectImage">검사할 사진을 등록하세요</h2></div><span id="inspectionStatus" class="status-tag" hidden></span></div>
+        <dl id="inspectionMeta" class="inspection-meta" hidden></dl>
+        <div class="viewer-card">
+          <div class="viewer-toolbar"><span class="toolbar-label"><svg class="icon"><use href="#i-image"/></svg><span data-i18n="inspectionImage">검사 이미지</span></span><div class="viewer-tools"><button class="tool-button" id="drawRegion" disabled aria-pressed="false" data-i18n-title="drawHint" title="이미지 위를 드래그해 의심 영역을 지정합니다"><svg class="icon"><use href="#i-box"/></svg><span data-i18n="addRegion">영역 지정</span></button><div class="toolbar-divider"></div><button class="icon-button" id="zoomIn" disabled data-i18n-title="zoom" title="확대" data-i18n-aria="zoom" aria-label="확대"><svg class="icon"><use href="#i-zoom"/></svg></button><button class="icon-button" id="fitImage" disabled data-i18n-title="fit" title="화면 맞춤" data-i18n-aria="fit" aria-label="화면 맞춤"><svg class="icon"><use href="#i-fit"/></svg></button></div></div>
+          <div id="imageViewport" class="image-viewport">
+            <div id="emptyViewer" class="empty-viewer">
+              <div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 160 128"><path class="illustration-frame" d="M34 36V22h14m64 0h14v14m0 56v14h-14m-64 0H34V92"/><rect class="illustration-sheet" x="48" y="37" width="64" height="54" rx="4"/><circle cx="66" cy="53" r="5"/><path class="illustration-line" d="m49 80 20-19 12 11 10-9 20 17"/><path class="illustration-accent" d="M74 15h12m-6-6v12M18 64h12m100 0h12"/></svg></div>
+              <h3 data-i18n="emptyTitle">사진 한 장에서 검토를 시작합니다</h3>
+              <p data-i18n="emptyDescription">부품 사진을 등록하고 검사 영역을 확인하세요.</p>
+              <button class="button secondary" id="emptyUpload"><svg class="icon"><use href="#i-upload"/></svg><span data-i18n="selectFile">사진 선택</span></button>
+              <span class="file-format">PNG · JPG</span>
+            </div>
+            <div id="imageFrame" class="image-frame" hidden><img id="inspectionImage" alt=""><svg id="regionOverlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="group" aria-label="의심 영역" data-i18n-aria="suspectedRegions"></svg></div>
+          </div>
+          <div class="viewer-footer"><span id="viewerInfo" data-i18n="imageAwaiting">이미지 등록 대기</span><span id="regionCount"></span><span id="drawMessage" class="draw-message" hidden data-i18n="drawHint">이미지 위를 드래그해 의심 영역을 지정합니다</span></div>
+        </div>
+        <div class="inspection-actions"><div class="analysis-state" id="analysisState"><span class="state-line" aria-hidden="true"></span><div><strong data-i18n="analysisPaused">자동 분석 준비 중</strong><span id="analysisDescription" data-i18n="manualAvailable">사진 등록과 작업자 검토를 사용할 수 있습니다.</span></div></div><button class="button primary" id="analyze" disabled><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="analyze">사진 분석</span></button></div>
+        <div class="inspection-bottom"><button class="text-button" id="openFlow" disabled><svg class="icon"><use href="#i-flow"/></svg><span data-i18n="analysisFlow">분석 흐름</span></button><button class="text-button" id="openHistory" disabled><svg class="icon"><use href="#i-clock"/></svg><span data-i18n="reviewHistory">검토 이력</span></button><button class="text-button report-action" id="openReport" disabled><svg class="icon"><use href="#i-report"/></svg><span data-i18n="openReport">검사 보고서</span><svg class="icon small"><use href="#i-external"/></svg></button></div>
+      </section>
+
+      <aside class="review-panel" aria-label="검사 검토" data-i18n-aria="reviewPanel">
+        <div class="review-heading"><h2 data-i18n="reviewPanel">검사 검토</h2><span id="saveStatus" class="save-state"></span></div>
+        <div class="review-scroll">
+          <section class="finding-section"><div class="section-heading"><h3 data-i18n="suspectedRegions">의심 영역</h3><span id="findingCount" class="section-count">0</span><button id="manualRegion" class="icon-button" disabled data-i18n-title="coordinateRegion" title="좌표로 영역 지정" data-i18n-aria="coordinateRegion" aria-label="좌표로 영역 지정"><svg class="icon"><use href="#i-plus"/></svg></button></div><div id="findingList" class="finding-list"></div></section>
+          <div id="findingDetail" hidden>
+            <section class="detail-section"><div class="section-heading"><h3 data-i18n="regionReview">영역 검토</h3><button class="icon-button destructive" id="deleteRegion" data-i18n-title="deleteRegion" title="영역 삭제" data-i18n-aria="deleteRegion" aria-label="영역 삭제"><svg class="icon"><use href="#i-trash"/></svg></button></div><div class="crop-preview" id="cropPreview" role="img" aria-label="선택한 영역 확대" data-i18n-aria="regionCrop"></div><div class="field"><label for="defectType" data-i18n="defectType">결함 유형</label><select id="defectType"></select></div><div id="confidenceRow" class="confidence-row" hidden><span data-i18n="confidence">신뢰도</span><strong id="confidenceValue"></strong></div><div class="field"><label for="observation" data-i18n="observation">관찰 내용</label><textarea id="observation" rows="3" maxlength="4000" data-i18n-placeholder="observationPlaceholder" placeholder="사진에서 확인한 특징을 기록하세요."></textarea></div></section>
+            <section id="evidenceSection" class="detail-section" hidden><div class="section-heading"><h3 data-i18n="judgmentEvidence">판정 근거</h3></div><div id="evidenceList"></div></section>
+            <section id="causesSection" class="detail-section" hidden><h3 data-i18n="causeCandidates">원인 후보</h3><div id="causeList"></div></section>
+            <section id="actionsSection" class="detail-section" hidden><h3 data-i18n="recommendedActions">조치 권고</h3><div id="actionList"></div></section>
+          </div>
+          <section class="review-form"><div class="section-heading"><h3 data-i18n="operatorReview">작업자 판정</h3></div><fieldset id="reviewFields" disabled><div class="decision-grid" role="group" aria-label="검토 판정" data-i18n-aria="decision"><button type="button" data-decision="pending" class="decision-button selected" aria-pressed="true" data-i18n="decision_pending">검토 중</button><button type="button" data-decision="ok" class="decision-button" aria-pressed="false" data-i18n="decision_ok">양품</button><button type="button" data-decision="ng" class="decision-button" aria-pressed="false" data-i18n="decision_ng">부적합</button><button type="button" data-decision="hold" class="decision-button" aria-pressed="false" data-i18n="decision_hold">보류</button></div><div class="field"><label for="reviewer"><span data-i18n="reviewer">검토자</span><span class="required-mark" aria-hidden="true"> *</span></label><input id="reviewer" maxlength="100" autocomplete="name" required data-i18n-placeholder="reviewerPlaceholder" placeholder="검토자 이름"></div><div class="field"><label for="reviewNote" data-i18n="reviewNote">검토 의견</label><textarea id="reviewNote" rows="2" maxlength="4000" data-i18n-placeholder="reviewNotePlaceholder" placeholder="필요한 검토 의견을 기록하세요."></textarea></div></fieldset></section>
+        </div>
+        <div class="review-save"><button class="button primary full" id="saveReview" disabled><svg class="icon"><use href="#i-check"/></svg><span data-i18n="saveReview">검토 저장</span></button></div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer class="app-footer"><span>M&C · <span data-i18n="qualityInspection">품질 검사</span></span><span id="footerStatus" role="status" data-i18n="ready">검토 준비</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="uploadDialog" class="upload-dialog" aria-labelledby="uploadTitle"><form id="uploadForm"><div class="dialog-header"><div><p class="eyebrow" data-i18n="newInspection">사진 등록</p><h2 id="uploadTitle" data-i18n="registerInspection">검사 작업 등록</h2></div><button type="button" class="icon-button" data-close-dialog="uploadDialog" data-i18n-aria="close" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><label class="file-picker" id="filePicker"><svg class="icon"><use href="#i-upload"/></svg><strong id="selectedFilename" data-i18n="selectInspectionImage">검사 사진 선택</strong><span data-i18n="dropImage">파일을 끌어놓거나 선택하세요.</span><span class="file-format">PNG · JPG</span><input id="uploadFile" name="file" type="file" accept="image/png,image/jpeg" required></label><div class="form-grid"><div class="field"><label for="partNumber" data-i18n="partNumber">품번</label><input id="partNumber" name="part_number" maxlength="120" autocomplete="off"></div><div class="field"><label for="productFamily" data-i18n="productFamily">제품군</label><select id="productFamily" name="product_family"></select></div><div class="field"><label for="material" data-i18n="material">소재 분류</label><select id="material" name="material"></select></div><div class="field"><label for="process" data-i18n="process">공정</label><select id="process" name="process"></select></div><div class="field"><label for="operator" data-i18n="operator">등록자</label><input id="operator" name="operator" maxlength="100" autocomplete="name"></div></div><p id="uploadError" class="form-error" role="alert" hidden></p></div><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="uploadDialog" data-i18n="cancel">취소</button><button type="submit" class="button primary" id="uploadSubmit"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="register">등록</span></button></div></form></dialog>
+  <dialog id="regionDialog" aria-labelledby="regionDialogTitle"><form id="regionForm"><div class="dialog-header"><h2 id="regionDialogTitle" data-i18n="coordinateRegion">좌표로 영역 지정</h2><button type="button" class="icon-button" data-close-dialog="regionDialog" data-i18n-aria="close" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><p class="coordinate-help" data-i18n="coordinateHelp">이미지 왼쪽 위를 기준으로 위치와 크기를 입력하세요.</p><div class="form-grid"><div class="field"><label for="regionX" data-i18n="xPosition">가로 위치 (%)</label><input id="regionX" type="number" min="0" max="99.9" step="0.1" required></div><div class="field"><label for="regionY" data-i18n="yPosition">세로 위치 (%)</label><input id="regionY" type="number" min="0" max="99.9" step="0.1" required></div><div class="field"><label for="regionWidth" data-i18n="regionWidth">너비 (%)</label><input id="regionWidth" type="number" min="0.1" max="100" step="0.1" required></div><div class="field"><label for="regionHeight" data-i18n="regionHeight">높이 (%)</label><input id="regionHeight" type="number" min="0.1" max="100" step="0.1" required></div></div><p id="regionError" class="form-error" role="alert" hidden></p></div><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="regionDialog" data-i18n="cancel">취소</button><button type="submit" class="button primary" data-i18n="addRegion">영역 지정</button></div></form></dialog>
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle"><div class="dialog-header"><h2 id="detailTitle"></h2><button class="icon-button" data-close-dialog="detailDialog" data-i18n-aria="close" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="detailBody" class="dialog-body"></div></dialog>
+  <noscript><p class="noscript-message">이 화면은 JavaScript가 필요합니다. / Cần bật JavaScript để sử dụng giao diện này.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "public-demo-blocker-resolution-v6-publication-guide",
+  "review_state": "Root_reviewed_publication_metadata_not_execution_authority",
+  "local_full_execution_plan_SHA256": "b93cbaa4dd2798a24017983aca5be398dd702c2c4def5e9a9ab4718e8c762703",
+  "local_full_execution_plan_preserved": true,
+  "project_origin": "https://mnc-inspection-demo.pages.dev",
+  "project_registration": "configs/product/cloudflare-demo-project-v1.json",
+  "database_binding": "MNC_DB",
+  "actual_schema_installed_empty": true,
+  "source_pins": [
+    {
+      "path": "profiles/cloudflare-Team-outbound-v1/pages/index.html",
+      "sha256": "f7b8b4d0b7ca17e2c7442eede396ad26d229098b0780ba0bd2a99dd682840b51",
+      "bytes": 24252
+    },
+    {
+      "path": "profiles/cloudflare-Team-outbound-v1/pages/_worker_v2.js",
+      "sha256": "b5b46511aa179b0eabb3f75cf84565156205f7b05c4b9c0d02df041b64fb36fa",
+      "bytes": 20247
+    },
+    {
+      "path": "profiles/cloudflare-Team-outbound-v1/schema.sql",
+      "sha256": "f04995725eb6765a127740150db2efa0718bd5f8a63b0bfea0a3c66b0938f4fa",
+      "bytes": 1471
+    },
+    {
+      "path": "tools/product_release_Team_outbound_pull_v3.py",
+      "sha256": "c932b7905fa38b7ca7e52287c9ebb147fef7171e05299b58c39cc1037afe63c9",
+      "bytes": 22179
+    }
+  ],
+  "Worker2_exact_bytes_packaged_as": "_worker.js",
+  "public_members_only": [
+    "index.html",
+    "_worker.js"
+  ],
+  "archive_SHA256": "9d0acd53b107b330fd883a7210e31d6b901f3c637aa56e85f14eefd1e4d9cb58",
+  "archive_bytes": 19016,
+  "UPLOAD_ENABLED_default": false,
+  "INFERENCE_ENABLED_default": false,
+  "public_execution_authority": false,
+  "actual_public_deployments": 0,
+  "actual_external_inference_qualified": false,
+  "actual_uploaded_assets": 0,
+  "local_consumer_scope": "separate_Root_pinned_finite1_only_not_permanent_operational_consumer",
+  "source_model_scope": "Team_original_AMF_ANMF_S14_one_forward_per_explicit_confirmed_named_bundle_not_our7B",
+  "local_history_notice_required": "클라우드 열람은 등록 후 1시간이며 즉시 삭제를 뜻하지 않습니다. 만료된 비활성 자료는 후속 요청에서 순차 정리합니다. 실행 중이거나 종료가 확인되지 않은 요청은 확인될 때까지 보존합니다. 백업에는 최대 7일 남을 수 있습니다. 검사 장치에는 원본 사진과 검사·보고서 이력이 별도로 보존되며 자동 삭제하지 않습니다. Quyền xem trên đám mây hết hạn sau 1 giờ, không có nghĩa là xóa ngay. Dữ liệu không còn hoạt động được dọn dần khi có yêu cầu tiếp theo. Yêu cầu đang chạy hoặc chưa xác nhận kết thúc được giữ đến khi kiểm tra. Bản sao lưu có thể còn tối đa 7 ngày. Thiết bị kiểm tra lưu riêng ảnh gốc, lịch sử kiểm tra và báo cáo, không tự động xóa.",
+  "access_TTL_seconds": 3600,
+  "TTL_is_physical_deletion_deadline": false,
+  "TTL_releases_active_unknown_claim": false,
+  "no_inbound_tunnel_or_full_API_proxy": true,
+  "old_public_gateway_denial_preserved_not_retried": true,
+  "browser_upload_requires_user_extension_file_permission": true,
+  "browser_sensitive_permissions_or_credentials_action_time_confirmation_required": true,
+  "private_secrets_in_public_bundle_or_source": 0,
+  "new_secret_or_account_token_created": 0,
+  "paid_upgrade_authorized": false,
+  "R2_Queues_DO_used": false,
+  "execution_evidence": "Original private receipts remain local; source review/static CPU checks do not qualify external inference or persistent operation."
+}

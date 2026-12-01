@@ -1,0 +1,6 @@
+.reviewed-pipeline-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:22px 0}
+.reviewed-pipeline-values dt{font-size:11px;color:var(--ink-subtle)}
+.reviewed-pipeline-values dd{margin:6px 0 0;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+#reviewedPipelineRun{margin-top:7px;overflow-wrap:anywhere;font-size:11px}
+#reviewedPipelineNote{font-size:11px;line-height:1.7}
+@media(max-width:520px){.reviewed-pipeline-values{grid-template-columns:1fr;gap:16px}}

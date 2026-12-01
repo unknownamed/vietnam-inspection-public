@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "plan_id": "dinov3-7b-lastnorm-B800-comparison-v1",
+  "state": "fixed_before_B800_model_outputs",
+  "purpose": "one_final50_partial_backbone_vs_original_A512_same800_controlled_image_comparison",
+  "original_A_result": {
+    "path": "qa-output/casting-data-expansion-A512-v1/actual-CPU-head200-v1/head200/result-v1.json",
+    "sha256": "002e9b1c206f94f45f49fa42d8c30966b6610acca806ec5211b605c0458f0228"
+  },
+  "cohort": {
+    "path": "qa-output/dino7b-lastnorm-B800-feature-v1/cohort-v1.json",
+    "sha256": "1d22908d56759cffa6ff63bb4d825b980f58f0e6009f53227e44672fc3162d50"
+  },
+  "label_free_inputs": {
+    "path": "qa-output/dino7b-lastnorm-B800-feature-v1/label-free-inputs-v1.json",
+    "sha256": "5dbfcbd1632f0e0d69094c101a58a9743b41aff69587e303b538404f08fe17ad"
+  },
+  "roles": {
+    "TRAIN": 512,
+    "CAL": 128,
+    "DEV_old": 32,
+    "DEV_additional": 128
+  },
+  "order": [
+    "TRAIN512",
+    "CAL128",
+    "DEV_old32",
+    "DEV_additional128"
+  ],
+  "representation_change": "only_closed_B50_final4_norm_BF16_tensors_16384_parameters_applied_to_immutable_official7B",
+  "backbone_final50_binding": "qa-output/dino7b-lastnorm-B800-feature-v1/backbone-final50-binding-v1.json",
+  "backbone_binding_required_before_prepare": true,
+  "B50_must_be_complete_with_two_owned_exit_audits_sourcepost_SSHclosed": true,
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "native_RGB_size": [
+    512,
+    512
+  ],
+  "resize_or_geometry_change": false,
+  "feature_budget": {
+    "new_backbone_forwards": 800,
+    "new_backbone_optimizer_updates": 0,
+    "new_head_optimizer_updates": 0,
+    "prior_B50_optimizer_updates": 50,
+    "A_vectors_reused": 0,
+    "REF_bank_recomputed": 0,
+    "CLS_exported": false,
+    "mean_shape": [
+      800,
+      4096
+    ],
+    "mean_FP32_bytes": 13107200
+  },
+  "head": {
+    "recipe_source": "qa-output/casting-data-expansion-A512-v1/qualify-A512-and-train-score-once-v1.py",
+    "recipe_source_sha256": "d4720f64e783b02695b10e0f487df97bf2abcb5a8bf2f5fc69dc91fa8a1f698b",
+    "updates": 200,
+    "batch": "full_TRAIN512_each_update",
+    "seed": 20261017,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "official_Linear4096to1_bias_AdamW_betas.9_.999_eps1e-8",
+    "normalization": "TRAIN512_only_mean_population_std_floor_1e-6",
+    "checkpoints": [
+      50,
+      100,
+      200
+    ],
+    "evaluation_checkpoint": 200,
+    "resume": false
+  },
+  "evaluation": {
+    "calibration": "same128_normal_CAL_MAX_final200_signedlogit_strict_greater_ties_normal",
+    "DEV_checkpoint_or_threshold_selection": false,
+    "old_DEV32_report_separately": true,
+    "additional_DEV128_report_separately": true,
+    "type_location_probability": null,
+    "GT_and_labels_unchanged": true,
+    "already_exposed_DEV_not_unused_FINAL": true
+  },
+  "pre_result_rules": {
+    "no_automatic_product_or_API_replacement": true,
+    "primary_comparison": "report_TP_FN_FP_TN_AUROC_for_each_same_DEV_and_tradeoffs_against_actual_A512",
+    "A_has_perfect_image_counts_on_both_small_exposed_DEV": true,
+    "tie_or_worse": "preserve_simpler_original_A_best_and_no_additional_B_training_budget",
+    "additional_B_training_not_automatic": true,
+    "cannot_infer_factory_allproducts_or_localization_type_performance": true
+  },
+  "resources": {
+    "GPU": "GPU-00000000-0000-4000-8000-0e268598bb1e",
+    "CPU_cores": 4,
+    "CPU_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "MemoryHigh_GiB": 40,
+    "MemoryMax_GiB": 40,
+    "host_reserve_GiB": 32,
+    "admission_MemAvailable_GiB": 72,
+    "GPU_BURST_seconds": 4,
+    "memory_PSI_full_avg10_maximum_percent": 0.5,
+    "normal_wall_cutoff": null,
+    "Root_fresh_aggregate_admission_required": true,
+    "others_first_exact_ownership_lease_STOP_quiet_two_cleanup": true
+  },
+  "known_exposure": "same_A512_original_JPEG_RGB_membership_roles_and_knownTRAINonly168_CAL_TESTalias3_exposure_preserved",
+  "new_model_family": false,
+  "original_best_weights_A_vectors_frozen_sources_products_preserved": true,
+  "actual_model_execution_started": false
+}

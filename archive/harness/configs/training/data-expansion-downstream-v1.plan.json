@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "plan_id": "data-expansion-downstream-v1",
+  "status": "user_requested_execution_sequence_not_started_by_this_plan",
+  "priority": "dispatch_independent_A_while_current_CPU_evaluation_finishes_if_ready_and_aggregate_resources_safe",
+  "dependency_rules": {
+    "current_CPU_evaluation_blocks_A": false,
+    "current_CPU_evaluation_blocks_UI": false,
+    "A_requires": "frozen_eligible_TRAIN_membership_recipe_and_baseline_contract_not_current_Surface_score",
+    "B_requires": "A_controlled_baseline_and_adaptation_resource_feasibility",
+    "single_writer": "main_thread_owns_actual_launches;side_chat_must_not_duplicate_run",
+    "unready_work": "record_specific_blocker_and_minimal_next_action;do_not_wait_for_unrelated_score_or_UI"
+  },
+  "owner": "main_thread",
+  "source_model": "preserve_current_selected_DINOv3_7B_and_all_best_heads",
+  "steps": [
+    {
+      "id": "A_fixed_backbone_data_scaling",
+      "purpose": "measure_added_relevant_TRAIN_effect_on_same_downstream",
+      "data": "product_condition_matched_licensed_original_TRAIN_excluding_all_REF_CAL_DEV_TEST_roles_and_duplicates",
+      "scale": "actual_eligible_small_baseline_then_feasible_approximately_1000_then_thousands_only_if_gain",
+      "controls": "same_backbone_features_head_method_preprocessing_and_fixed_evaluation;hold_non_data_factors_constant",
+      "before_results_freeze": ["exact_membership_and_counts", "source_terms_and_exposure", "actual_optimizer_budget", "stopping_and_extension_rules", "baseline_pair_and_metrics"]
+    },
+    {
+      "id": "B_unlabeled_domain_adaptation",
+      "purpose": "measure_limited_self_supervised_backbone_adaptation_then_same_downstream",
+      "data": "relevant_allowed_TRAIN_images_with_labels_unused;never_relabel_unknown_as_normal",
+      "before_results_freeze": ["official_implementation_and_changed_parameters", "actual_VRAM_feasibility", "limited_optimizer_budget", "preserved_original_weights", "same_downstream_TRAIN_CAL_DEV_and_scoring", "stop_and_extension_rules"],
+      "execution_requirement": "run_prepared_minimal_trial_or_record_specific_blocker_and_minimal_next_action;do_not_claim_head_training_is_backbone_adaptation"
+    }
+  ],
+  "metrics": ["defect_image_recall", "normal_image_false_positive_rate", "original_GT_localization_recall_and_precision_where_available"],
+  "forbidden": ["evaluation_images_in_any_training_or_calibration", "fabricated_location_GT", "duplicate_active_runs", "mandatory_30000_or_70000_before_first_trial", "unbounded_new_model_search", "editing_frozen_or_active_sources"],
+  "resources": "use_available_local_and_lab_GPU_CPU_RAM_with_aggregate_checks_and_existing_shared_lab_protection",
+  "parallel_product_work": "prepared_independent_ROI_UI_reports_only_with_safe_aggregate_resources",
+  "progress_evidence": "actual_run_receipt_optimizer_updates_counts_and_same_contract_metrics;plan_is_not_execution",
+  "runtime_integration": "main_must_materialize_frozen_executable_profile_before_launch;this_is_not_an_automatic_scheduler"
+}

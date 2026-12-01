@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "MethodProposal": {
+      "additionalProperties": false,
+      "description": "A reviewable description, not executable commands or arbitrary patches.",
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "change_steps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Change Steps",
+          "type": "array"
+        },
+        "validation_steps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Validation Steps",
+          "type": "array"
+        },
+        "expected_outcome": {
+          "minLength": 1,
+          "title": "Expected Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "change_steps",
+        "validation_steps",
+        "expected_outcome"
+      ],
+      "title": "MethodProposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The complete output authority granted to a planning model.",
+  "properties": {
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "hypothesis": {
+      "minLength": 1,
+      "title": "Hypothesis",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "new_input_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "New Input Ids",
+      "type": "array"
+    },
+    "method": {
+      "$ref": "#/$defs/MethodProposal"
+    }
+  },
+  "required": [
+    "name",
+    "hypothesis",
+    "evidence_ids",
+    "new_input_ids",
+    "method"
+  ],
+  "title": "PlanProposal",
+  "type": "object"
+}

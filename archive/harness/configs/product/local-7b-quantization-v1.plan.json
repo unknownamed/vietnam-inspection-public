@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "user_authorized_trial_requested_not_executed",
+  "contract": "docs/current-user-operating-contract-2026-10-18.md",
+  "purpose": "Evaluate standalone inspection deployment on the user's RTX 4070 Ti 12GB without dependence on the laboratory server.",
+  "ownership": "Main execution owner claims and runs this independent task once; side conversation has not launched model execution.",
+  "priority": "Independent deployment track; do not interrupt current training/evaluation or displace the previously requested minimal continuation binding. Use an available safe local GPU slot; preparation can proceed independently.",
+  "baseline": "Pin the currently selected original-precision 7B checkpoint, preprocessing, heads, reference/calibration policies and evaluation cohorts from actual receipts before execution; preserve original weights and all best artifacts.",
+  "training_policy": "Keep existing original-precision development/training. Quantization is a separate post-training deployment experiment; do not restart backbone training merely to quantize.",
+  "sequence": [
+    "Inspect existing local weights and Windows/PyTorch/CUDA/backend compatibility without modifying active or frozen environments; reuse valid hashes and prior checks.",
+    "Freeze one supported INT8 weight-only backend/profile and a small paired cohort before seeing outputs; make one bounded local load/forward feasibility attempt.",
+    "If INT8 cannot fit or has a concrete backend blocker, preserve the outcome and test one supported INT4 profile. An additional INT4 comparison after successful INT8 requires a concrete memory/deployment benefit; no backend or threshold sweep.",
+    "Measure actual complete-pipeline RAM/VRAM peak, cold load, warm per-image latency and repeated inspection stability using the preserved image geometry; record CPU offload explicitly and do not call offloaded execution fully GPU resident.",
+    "Compare original versus quantized outputs on identical photos, original GT and scoring. Reuse original raw predictions only when checkpoint, preprocessing, head and evaluation contract match.",
+    "Evaluate missed defects, normal false positives, original bbox localization recall/precision where GT exists and supported end-to-end type performance where available; do not replace missing location/type measurements with image accuracy.",
+    "First record the unchanged-head/reference comparison. If feature shift needs adjustment, rebuild reference/CAL or fit the small head using permitted TRAIN/REF/CAL only as a separate adaptation run; preserve before/after and do not tune thresholds on DEV.",
+    "If promising, widen to the existing fixed validation scope and verify photo/ROI UI to real inference to KO/VI report locally. A synthetic forward or cached-feature head run is not standalone product acceptance.",
+    "Retain the original baseline, record adoption or rejection with counts and resources, and update README only with verified execution and deployment limits. Never automatically replace the product from feasibility alone."
+  ],
+  "stopping": "Stop the owned attempt on actual OOM, unsupported kernel/backend, invalid outputs, instability or ownership/resource risk; preserve evidence and do not repeat unchanged failures. No arbitrary wall cutoff of healthy finite work.",
+  "adoption": "Performance first. Predeclare comparison tolerances and finite cohort/budget before outputs; preserve 95% detection, <=2% FPR and original location/type targets. Do not invent acceptable degradation or lower goals to qualify quantization.",
+  "safety": "Separate version/environment and owned process; no changes to frozen/active sources, no app termination, no lab contention, no new cloud spending, no publication of weights or credentials.",
+  "official_reference": "https://huggingface.co/docs/transformers/model_doc/dinov3",
+  "reporting": "Keep incompatibility, resource failure, unmeasured performance and measured performance distinct. Plan creation does not mean quantization has run or works on this PC."
+}

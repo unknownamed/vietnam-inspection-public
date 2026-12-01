@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "purpose": "surface7B_original_TRAIN_residual32_GT_equalweight_nativeAug_fresh200_v1",
+  "trial": "residual_MLP32_GT_equalweight_nativeAug",
+  "state": "fixed_before_materialization_training_and_results",
+  "single_change": "Preserve all original33259 rows in order; append only1758 cached nativeL origin=new_forward positive rows; exclude80exactoldreuse; no new photos/GT/negative rows/backbone inference.",
+  "architecture": "Linear4096to1_plus_Linear32to1_no_bias_GELU_exact_Linear4096to32_v1",
+  "parameters": 135233,
+  "input_manifest": "qa-output/surface7b-residual32-GTweight-nativeAug-local-head-v1/inputs-v1.json",
+  "input_pin_policy": "Root training freeze must pin actual successfully materialized inputs/receipt before launch; trainer rechecks exactoriginalprefix+nativeidentity mappings.",
+  "row_weights": {
+    "path": "qa-output/surface7b-residual32-GTweight-nativeAug-local-head-v1/row-weights-v1.json",
+    "sha256": "728c703e9c854c81aa07f60bae3757c5bde12d0e09bf2974c5dd22146e7a22dc",
+    "bytes": 91568
+  },
+  "row_weights_FP32_SHA": "56a00d54725e83a8c421a92874c9a55d20d36ba391e426685e03a012ad2e53e8",
+  "statistics_sha256": "9263ae8c83a5e90201d7b9ca79e6a26f965d9d344bb8b065677f09c307ead7b3",
+  "seed": 20261017,
+  "base_initializer_state_SHA": "1b9f733243ccff359c60353e63241c9ada593b04eeabd3b4444514f77b4fd23a",
+  "updates": 200,
+  "forward_row_exposures": 7003400,
+  "positive_forward_row_exposures": 910600,
+  "negative_forward_row_exposures": 6092800,
+  "positive_rows": 4553,
+  "negative_rows": 30464,
+  "original_rows_preserved": 33259,
+  "original_positive_rows_preserved": 2795,
+  "appended_native_positive_rows": 1758,
+  "excluded_exact_old_reuse_rows": 80,
+  "positive_photos": 43,
+  "GT_boxes": 56,
+  "REF_photos": 32,
+  "loss": ".5*((positive_BCE*wpos).sum()/4553 + negative_BCE.mean())",
+  "positive_row_weight": "(4553/56)/n_GT using original(source_sample_id,photo-localGTindex) over combined positive rows; negativeweight1",
+  "positive_class_denominator": 4553,
+  "negative_class_denominator": 30464,
+  "class_balance": [
+    0.5,
+    0.5
+  ],
+  "AdamW": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "amsgrad": false
+  },
+  "checkpoints": [
+    50,
+    100,
+    200
+  ],
+  "evaluation_checkpoint": "final200 only; no DEVcheckpointselection",
+  "midpoint": "step100 finite loss/logits/gradients, all5 actual counters100, hidden.weight and residual_output.weight nonzero data-gradient events and parameterdelta>0; failure stops no sweep",
+  "resources": {
+    "CPU_threads": 4,
+    "private_WindowsJob_cap_MiB_not_measured_use": 6144,
+    "RAM_admission_GiB": 8,
+    "RAM_floor_GiB": 2,
+    "normal_wall_seconds": null,
+    "GPU": false,
+    "SSH": false,
+    "new_7B_loads": 0
+  },
+  "IO_scope": {
+    "materialization_source_native_pool_read_bytes": 30113792,
+    "materialization_output_native1758_bytes": 28803072,
+    "original_training_prefix_read_bytes": 544915456,
+    "training_one_pass_application_feature_bytes": 573718528,
+    "physical_device_IO_bytes": null,
+    "extra_feature_hash_passes": 0
+  },
+  "predeclared_gate": {
+    "TP_min": 3,
+    "FP": 0,
+    "original_bbox_matches_min": 3,
+    "native_precision_min": 0.6666666666666666,
+    "fail": "retain_current_GTweighted200_noextension_or_sweep"
+  },
+  "evaluation": {
+    "CAL": 64,
+    "DEV": 32,
+    "original_GT": 20,
+    "cut": "CAL64normalphotoMAX_strict_greater_tiesnormal",
+    "cached_feature_tiles": 864,
+    "original_IoU_1to1_native200_common5": true,
+    "new_backbone_forwards": 0
+  },
+  "matched_control_score": {
+    "path": "qa-output/surface7b-residual32-GTweight-aggregate-v1/Root-GTW-score-v1.json",
+    "sha256": "ac05f5f8ac0b633980b5fc8ce7b290b70b720b81e001824f17da019bd34719a5",
+    "bytes": 124701
+  },
+  "initializer_reference_only": "preserved original unweighted residual CPU200; no control retraining",
+  "prior_linear_L_failure": {
+    "path": "qa-output/surface7b-paired-head-eval864-v1/Root-L-score-v1.json",
+    "sha256": "ddc22c9f7d42b529dea9535aa8bf8fa0ed3644984c218e1400630eae66582f01",
+    "image_counts": {
+      "tp": 1,
+      "fn": 11,
+      "fp": 0,
+      "tn": 20
+    },
+    "location": 0
+  },
+  "prior_difference": "oldlinear/minibatch/replacement1838 vsresidual/GTweighted/fullpool/preserve2795+append1758; contextdistribution hypothesis not proven cause",
+  "roles": "OriginalTRAIN43/GT56+originalREF32 adaptation only; noCALDEV selection/fit/cut changes",
+  "automatic_execution": false
+}

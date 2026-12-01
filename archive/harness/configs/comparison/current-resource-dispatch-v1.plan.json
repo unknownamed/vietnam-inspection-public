@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "current_CPU679_and_type47_independent_dispatch",
+  "observer": "tools/observe-current-resource-dispatch-v1.py",
+  "observer_starts_ML": false,
+  "actual_launch_owner": "main_thread_only",
+  "fresh_observation_required_before_each_launch": true,
+  "maximum_observation_age_seconds": 30,
+  "CPU679": {
+    "preserved_maps": 185,
+    "remaining_evaluations": 679,
+    "reuse_original_frozen_head_GT_and_features": true,
+    "resource_policy": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+    "when_resource_gate_passes": "check_latest_active_owner_freeze_and_failed_attempts_then_launch_existing_ready_missingtail_once_without_waiting_for_T_UI_or_publication",
+    "when_resource_gate_fails": "preserve_185_and_partial_successors;do_independent_local_work_and_reobserve_on_existing_heartbeat;no_blind_retry"
+  },
+  "type47": {
+    "current_cap_GiB": 48,
+    "current_host_reserve_GiB": 32,
+    "current_full_budget_RAM_gate_GiB": 80,
+    "cap_is_measured_peak": false,
+    "review": "extract_actual_prior_loader_RSS_cgroup_peak_GPU_peak_and_host_pressure_timing;derive_incremental_estimate_with_margin_in_new_profile;do_not_equate_cap_with_actual_need_or_lower_from_single_pass_sample",
+    "other_shared_protection_unchanged": true,
+    "CPU679_completion_required": false,
+    "shared_IO_contention_may_require_temporarily_staggering_coldload": true
+  },
+  "local": {
+    "lab_pressure_is_not_local_admission_rule": true,
+    "before_claiming_unusable": "measure_local_RAM_VRAM_disk_and_check_exact_input_feature_locality",
+    "small_head_train_and_CPU_evaluation": "use_existing_compatible_local_runner_if_exact_inputs_and_owner_ready",
+    "remote_only_features": "record_exact_missing_bytes_and_transfer_cost;do_not_start_bulk_shared_disk_reads_during_lab_IO_pressure",
+    "full_7B_local_GPU_fit_assumed": false,
+    "no_unnecessary_training_to_fill_GPU": true
+  },
+  "new_schedulers_or_models_required": false,
+  "publication_and_UI_block_compute": false,
+  "thresholds_modified_by_this_plan": false,
+  "execution_evidence_required": "run_id_receipt_actual_progress_and_cleanup;policy_or_index_edit_is_not_execution"
+}

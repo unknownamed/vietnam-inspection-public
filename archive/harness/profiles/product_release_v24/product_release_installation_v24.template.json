@@ -1,0 +1,168 @@
+{
+  "review_state": "TEMPLATE_NOT_EXECUTABLE",
+  "required_review_state": "Root_reviewed_local_candidate_release_installation_v24",
+  "entry_mode": "attach_only_keep_existing_owner",
+  "release_id": null,
+  "package_manifest_sha256": null,
+  "automatic_query": false,
+  "automatic_preload": false,
+  "automatic_install": false,
+  "automatic_restart": false,
+  "automatic_tunnel": false,
+  "borrowed_service_signals_allowed": false,
+  "products": {
+    "thread": null,
+    "surface": null,
+    "team-named": null,
+    "team-warm": null
+  },
+  "service_entry_contract": {
+    "host": "127.0.0.1",
+    "port": "Explicit integer from the actual reviewed owner and attach qualification; no default port",
+    "paths": {
+      "thread": "/",
+      "surface": "/",
+      "team-named": "/product-start",
+      "team-warm": "/"
+    },
+    "team_warm_engine": "Supply exact engine_module and engine_source pin from the current qualified registered source graph",
+    "fresh_folder_readonly_check": "product_release_launcher_v24.ps1 -Action Validate -InstallationRegistration <private-reviewed-registration>",
+    "team_named_home": "Fixed127.0.0.1:8908/product-start GET; Rootreviewed typedv12+exact ordered source count/digest+same original engine; no fifth product"
+  },
+  "note": "CANDIDATE template only. Root must bind exact existing4 owners/Job/source/rights/privacy and package manifest. Unfinished local functionality/R1/PDF/content does not block candidate attach; this grants no query/model/control authority. Public HTTPS remains later.",
+  "candidate_mode": true,
+  "release_stage": "candidate_for_new_folder_local_frontend_testing",
+  "all_four_actual_functional_qualifications_complete": false,
+  "local_functional_acceptance_complete": false,
+  "stable_final": false,
+  "full33_qualified": false,
+  "fixed_public_HTTPS_qualified": false,
+  "pdf_direct_export_verified": false,
+  "concise_type_cause_action_verified": false,
+  "candidate_grants_manual_query_authority": false,
+  "remaining_local_cases": [
+    {
+      "case_id": "S01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "S02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "S03",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "S04",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "S05",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "S06",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "E01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "E02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "E03",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "R01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "R02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "R03",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "V01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "V02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "P01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "P02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "P03",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "U01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "U02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "U03",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "X01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "X02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "X03",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "B01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "B02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "Q01",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "Q02",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "Q03",
+      "status": "NOT_RUN"
+    }
+  ],
+  "default_product_alias": {
+    "home": "team-named"
+  }
+}

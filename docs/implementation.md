@@ -32,7 +32,7 @@ python -m unittest discover -s tests
 | [vietnam-inspection-agent](../prototype) | 초기 앱, 기획서, 개발 명세, 데이터 출처, 테스트를 포함한 기본 브랜치 전체 68개 파일과 커밋 이력 |
 | [mnc-inspection-showcase](../archive/showcase) | 최종 제출 코드·다국어 안내·샘플·녹화 영상·평가 자료를 포함한 기본 브랜치 전체 334개 파일과 커밋 이력 |
 | [mnc-inspection-release](../archive/release) | 사용 안내, 화면 녹화, 자료 출처를 포함한 기본 브랜치 전체 25개 파일 |
-| [mnc-inspection-harness](../archive/harness) | 발표·배포·초기 앱 자료와 파일 내용이 일치하는 186개 원본 파일. 영역 계산 코드와 테스트는 [geometry](../geometry)에도 수록 |
+| [mnc-inspection-harness](../archive/harness) | 검사 코드·후보 모델 설정·테스트·개발 문서 2,008개. [기능별 개발 자료 안내](../archive/harness/README.md). 영역 계산 코드와 테스트는 [geometry](../geometry)에도 수록 |
 
 팀 실험은 [공개 데이터 분류 결과](../README.md#무엇을-실험했나요)에서, 검수 흐름은 [한국어 시연](demo/inspection-ko.mp4)과 [시연 보고서](demo/report-ko.pdf)에서 확인할 수 있습니다. 팀 비공개 소스와 모델 가중치는 공개 배포 범위에서 제외했습니다. 아래 발표 자료는 공개 샘플을 사용한 대회 시연입니다.
 

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "policy_id": "local-7b-quantization-finalization-v2",
+  "phase": "after_model_performance_and_product_development_complete",
+  "current_execution": "deferred_no_additional_quantization_run",
+  "supersedes_execution_order_of": "configs/product/local-7b-quantization-v1.plan.json",
+  "preserve_original_v1_and_frozen_execution_sources": true,
+  "current_priority": [
+    "original_precision_model_performance_improvement",
+    "product_ROI_actual_inspection_KO_VI_reports_and_delivery"
+  ],
+  "post_development": {
+    "input": "final_qualified_original_precision_checkpoint_and_all_downstream_heads_preprocessing_and_policy",
+    "quantization": ["8bit_inference_copy", "4bit_inference_copy"],
+    "INT8_loading_failure": "reuse_preserved_PID_matched_Windows_crash_evidence_then_review_minimal_fix_and_one_retest_before_full_evaluation",
+    "comparison": "same_original_photos_GT_preprocessing_training_and_adaptation_roles_and_scoring_contract",
+    "reuse_previous_valid_measurements": true,
+    "remeasure_only_changed_inputs_sources_environment_or_unmeasured_scope": true,
+    "pre_result_contract": "fix_acceptable_performance_loss_and_stability_budget_before_final_comparison_outputs",
+    "measure": [
+      "defective_image_misses",
+      "normal_image_false_alarms",
+      "original_instance_location_recall_and_bbox_precision_where_GT_exists",
+      "supported_type_metrics_separating_oracle_ROI_and_end_to_end",
+      "cold_load_and_warm_processing_time",
+      "peak_GPU_allocation_reservation_and_total_GPU_usage",
+      "host_RAM_and_private_commit",
+      "repeated_actual_local_ROI_inspection_and_KO_VI_report_stability"
+    ],
+    "deploy_RTX4070Ti_locally_only_if": "small_measured_performance_loss_and_stable_actual_product_path",
+    "otherwise": "retain_original_precision_and_existing_execution_method",
+    "automatic_product_replacement": false
+  },
+  "preservation": {
+    "original_models_and_best_checkpoints": true,
+    "active_work_and_source_freezes": true,
+    "all_prior_success_failure_cost_and_exposure_records": true,
+    "measured_INT8_failure_and_NF4_fixedcut_and_normal_CAL_adaptation_results": true,
+    "no_DEV_threshold_sweep_or_role_relabeling": true,
+    "no_new_automation": true
+  }
+}

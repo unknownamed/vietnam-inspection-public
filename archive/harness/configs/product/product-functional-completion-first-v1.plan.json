@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "product-functional-completion-first-v1",
+  "authority": "direct_user_main_message_2026-10-18_and_current_operating_contract",
+  "phase": "product_functional_completion",
+  "priority": [
+    "finish_already_started_safely",
+    "product_functional_completion_and_actual_run",
+    "resume_performance_improvement",
+    "final_model_quantization_deployment_choice"
+  ],
+  "performance_experiments_held": true,
+  "original_models_and_goals_preserved": true,
+  "new_training_CAL_policy_ablation_quantization_allowed": false,
+  "fixed_registered_model_queries_for_missing_functional_branches_allowed": true,
+  "functional_query_rule": "Freeze exact source/input/finite query budget/ownership before execution; no TRAIN/CAL/threshold fitting or GT metric reselection; reuse completed checks",
+  "completed_evidence_to_reuse": [
+    "API14_actual_registration_and_retained_replay_KO_VI_ROI_history",
+    "Surface_native9_HTTP_same_map_result_report_and_logo",
+    "Thread_conditional_ROI_actual_query_and_history"
+  ],
+  "required_actual_acceptance": [
+    "supported_scope_install_and_launch_with_external_model_assets",
+    "photo_registration_and_ROI_reference_version_edit_confirm",
+    "confirmed_ROI_actual_inspection_and_bound_result_evidence",
+    "KO_and_VI_report_save_and_source_links",
+    "ROI_change_invalidates_current_result_and_preserves_old_revision",
+    "input_and_transport_error_recovery_without_automatic_inspection_POST_retry",
+    "cancel_safely_then_reinspect",
+    "stop_restart_preserves_records",
+    "continuous_distinct_photo_or_revision_inspections"
+  ],
+  "current_implementation_tracks": {
+    "main": "phase_contract_queue_existing_automation_and_actual_owned_integration",
+    "product_roi_followup": "display_only_network_error_recovery_overlay_new_version",
+    "fullpool_objective_cpu_review": "single_product_entry_profile_preflight_and_existing_launcher_exec",
+    "ref_append_cpu200": "independent_scope_and_actual_run_acceptance_review"
+  },
+  "product_scope_limits": [
+    "Casting_native512_fullframe_image_development",
+    "Surface_native2448x2048_fullframe_location_development",
+    "Thread_confirmed_suspect_ROI_conditional_type_development",
+    "existing_R18_retained_no_default_replacement"
+  ],
+  "no_claims": [
+    "original_quality_targets_passed",
+    "factory_or_all_products_qualified",
+    "unknown_type_or_probability_filled",
+    "generic_orchestrator_finished"
+  ],
+  "resume_performance_after": "Root_actual_product_acceptance_receipts_cover_required_scope_and_flows_not_plan_or_unit_tests_only",
+  "final_quantization_after": "functional_completion_then_performance_improvement_and_final_model_selection",
+  "no_new_platform_or_full_refactor": true
+}

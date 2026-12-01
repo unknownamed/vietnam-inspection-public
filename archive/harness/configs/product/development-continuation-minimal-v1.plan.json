@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "user_requested_minimal_connection_not_implemented_or_running_by_this_plan",
+  "scope": "reuse_existing_reviewed_execution_and_scoring_paths_only",
+  "implementation_priority": "first_followup_after_current_active_job_naturally_closes_and_existing_score_or_failure_cleanup_finishes;immediate_next_if_no_active_job",
+  "completion_requires_actual_code_and_transition_receipts": true,
+  "instructions_or_plan_edit_alone_is_not_completion": true,
+  "contract": "docs/current-user-operating-contract-2026-10-18.md",
+  "must_not_block_current_prepared_performance_experiments": true,
+  "normal_path": ["claim_exact_ready_job_once", "fresh_aggregate_resources_and_ownership", "execute_existing_reviewed_runner", "verify_natural_completion_sources_and_ownership_cleanup", "score_same_fixed_contract", "append_ledger_and_update_short_index", "dispatch_next_independent_ready_job_without_waiting_next_heartbeat"],
+  "not_ready": "record_specific_prerequisite_and_do_other_independent_ready_work",
+  "risk_or_failure": "stop_ours_first_preserve_partial_work_and_original_failure;no_same_cause_blind_retry;request_main_adjustment_for_unresolved_cause",
+  "agent_calls": "reuse_existing_approved_planning_coding_transport_only_where_needed;respect_effort_policy_and_generated_code_OS_isolation",
+  "heartbeat_transition": "keep_existing_automation_active_until_continuous_path_verified;then_use_it_for_observation_and_recovery;no_duplicate_schedule",
+  "main_role": "implement_minimum_binding_review_changes_and_adjust_unresolved_stops;not_manual_dispatch_for_every_success",
+  "full_development_cycle": ["evaluate_fixed_contract", "diagnose_actual_errors", "freeze_one_grounded_change_and_budget", "request_needed_planning_or_code_via_existing_agent_transport", "validate_changes_and_isolate_generated_candidates", "train_or_infer_with_protected_existing_runner", "reevaluate_same_contract", "adopt_or_reject_without_overwriting_best", "record_artifacts_cost_exposure_and_dispatch_next_ready_work"],
+  "no_ready_recipe_behavior": "reuse_existing_analysis_and_planning_path_to_prepare_one_bounded_recipe;escalate_unresolved_safety_or_same_cause_failures;never_execute_unvalidated_generated_code",
+  "does_not_mean_unbounded_self_modification": true,
+  "acceptance": ["existing_job_finishes_and_is_scored", "subsequent_prepared_independent_job_starts_without_main_turn_or_heartbeat", "single_owner_prevents_duplicate_run", "STOP_and_resource_risk_stop_only_owned_work", "completed_and_partial_artifacts_are_reused", "receipts_prove_actual_transition_not_plan_only"],
+  "prohibited": ["new_generic_scheduler_platform", "restart_active_jobs_to_add_connection", "change_frozen_sources", "reopen_completed_candidate_search", "claim_independent_running_from_automation_ACTIVE_or_this_JSON"]
+}

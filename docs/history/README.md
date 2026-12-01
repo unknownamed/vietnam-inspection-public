@@ -19,4 +19,4 @@
 
 **시연이 된 범위는 어디까지였나?** 기존 모델이 실행 중인 환경에서의 검수 흐름과 새 PC의 최초 설치·기동을 구분했습니다. 새 보고서 생성 시 세션 기록을 찾지 못한 사례도 배포 기록에 남아 있습니다. [당시 검증 범위와 남은 문제](../../archive/release/docs/guide/installation-status.md)
 
-[날짜순으로 전체 110개 변경 보기](commits.md) · [공개한 코드와 자료의 범위](../implementation.md#원본별-통합-범위)
+[개인 검사 하네스의 코드와 테스트](../../archive/harness/README.md) · [날짜순으로 전체 110개 변경 보기](commits.md) · [공개한 코드와 자료의 범위](../implementation.md#원본별-통합-범위)

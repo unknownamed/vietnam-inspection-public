@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "id": "product-functional-completion-first-v8",
+  "authority": "direct_user_side_request_align_main_harness_existing_automation_after_public_demo_polish_before_model_improvement",
+  "phase": "unified_product_release_and_persistent_public_demo_before_performance",
+  "priority": [
+    "finish_already_started_safely",
+    "unified_existing7B_and_team_AMF_ANMF_product_actual_acceptance",
+    "fresh_folder_downloadable_stable_release_verification_and_preservation",
+    "fixed_HTTPS_external_actual_inspection_report_and_persistent_service_qualification",
+    "post_demo_bounded_operator_evidence_report_polish_actual_acceptance",
+    "resume_our_and_team_performance_in_separate_development_copies_keep_demo_up",
+    "final_model_quantization_and_final_deployment_choice"
+  ],
+  "performance_experiments_held": true,
+  "original_models_and_goals_preserved": true,
+  "new_training_CAL_policy_ablation_quantization_allowed": false,
+  "fixed_registered_model_queries_for_missing_functional_branches_allowed": true,
+  "functional_query_rule": "Freeze exact source/input/finite query budget/ownership before execution; no TRAIN/CAL/threshold fitting or GT metric reselection; reuse completed checks",
+  "completed_evidence_to_reuse": [
+    "API14_actual_registration_and_retained_replay_KO_VI_ROI_history",
+    "Surface_native9_HTTP_same_map_result_report_and_logo",
+    "Thread_conditional_ROI_actual_query_and_history"
+  ],
+  "required_actual_acceptance": [
+    "supported_scope_install_and_launch_with_external_model_assets",
+    "photo_registration_and_ROI_reference_version_edit_confirm",
+    "confirmed_ROI_actual_inspection_and_bound_result_evidence",
+    "KO_and_VI_report_save_and_source_links",
+    "ROI_change_invalidates_current_result_and_preserves_old_revision",
+    "input_and_transport_error_recovery_without_automatic_inspection_POST_retry",
+    "cancel_safely_then_reinspect",
+    "stop_restart_preserves_records",
+    "continuous_distinct_photo_or_revision_inspections",
+    "mouse_touch_draw_add_move_resize_delete_ROI_and_original_pixel_numeric_sync_with_zoom_bounds",
+    "operator_report_edit_revision_save_reopen_preview_print_PDF_original_analysis_immutable",
+    "KO_VI_final_industrial_layout_alignment_spacing_touch_targets_long_labels_and_recovery_usability",
+    "permitted_samples_terms_expected_behavior_and_fresh_folder_download_extract_launcher_stop_restart",
+    "stable_release_tag_artifact_model_policy_runtime_sample_identity_preserved_separate_from_future_development",
+    "team_AMF_ANMF_reviewed_adapter_exact_asset_policy_scope_in_same_operator_flow",
+    "AMF_ANMF_actual_inspection_ROI_gate_result_KO_VI_editable_report_cancel_history_ownership",
+    "external_fixed_HTTPS_browser_actual_inspection_and_bound_report_using_release",
+    "persistent_web_API_inference_service_boot_recovery_continuous_requests_and_explicit_STOP_protection_not_bypassed",
+    "multiple_named_numbered_ROIs_same_photo_actual_model_result_region_detail_and_report",
+    "multi_ROI_edit_delete_invalidation_history_restart_and_no_false_pass_for_unprocessed_scope"
+  ],
+  "current_implementation_tracks": {
+    "main": "actual_scope_acceptance_integration_finite_metadata_and_stable_release",
+    "product_roi_followup": "required_multiple_ROI_actual_inspection_region_result_overview_detail_and_report_flow_not_optional",
+    "fullpool_objective_cpu_review": "new_optional_editable_report_revision_and_print_layer",
+    "ref_append_cpu200": "independent_scope_source_ownership_runtime_and_resource_closure_review",
+    "post_demo_product_polish": "main_future_bounded_stage_after_external_acceptance_before_performance_no_new_dispatch_now"
+  },
+  "product_scope_limits": [
+    "Casting_native512_fullframe_image_development",
+    "Surface_native2448x2048_fullframe_location_development",
+    "Thread_confirmed_suspect_ROI_conditional_type_development",
+    "existing_R18_retained_no_default_replacement"
+  ],
+  "no_claims": [
+    "original_quality_targets_passed",
+    "factory_or_all_products_qualified",
+    "unknown_type_or_probability_filled",
+    "generic_orchestrator_finished"
+  ],
+  "resume_performance_after": "Actual unified our/team multi-ROI functional acceptance AND fresh-folder stable release preserved AND fixed HTTPS external real inspection/report and persistent-service qualification AND bounded post-demo operator/evidence/report polish accepted in a separate version; plans/tests/messages alone are insufficient. Keep original models/policies and the stable live service.",
+  "final_quantization_after": "unified_release_then_persistent_demo_then_bounded_product_polish_then_separate_model_improvement_final_model_selection",
+  "no_new_platform_or_full_refactor": true,
+  "previous_plan_preserved": {
+    "path": "configs/product/product-functional-completion-first-v7.plan.json",
+    "sha256": "6028c591f5e1dfe6c3c59b2a16511c237d835091272ab599cfef36e85770823d",
+    "bytes": 10001
+  },
+  "latest_user_handoff": {
+    "path": "qa-output/post-demo-product-polish-alignment-v1/20261018T142420Z-13392c02/request-v1.json",
+    "main_received": false,
+    "runtime_complete": false
+  },
+  "version": 8,
+  "release_documentation": {
+    "destination": "release_root_README_and_needed_subguides",
+    "GitHub_README_does_not_replace_release_README": true,
+    "include_actual_service_flow_model_method_measured_scope_and_architecture": true,
+    "only_required_runtime_assets": true,
+    "preserve_all_excluded_original_development_assets": true,
+    "no_model_policy_coordinate_protection_regression": true
+  },
+  "evidence_skill": "registered_skill:mnc-inspection-evidence",
+  "operator_display": {
+    "internal_hash_UUID_private_path_raw_logits": "backend_only",
+    "unsupported_probability_cause_empty_sections": "omit",
+    "operator_authored_fields": "separate_preserved_revisions"
+  },
+  "initial_public_demo_requires_final_quantization": false,
+  "team_specialist": {
+    "required_in_current_release": true,
+    "parts": [
+      "AMF",
+      "ANMF"
+    ],
+    "comparison_reuse": {
+      "path": "qa-output/team-AMF-ANMF-user-trial-reuse-v1/decision-v2.json",
+      "sha256": "19d32a114e76e685aa7fab2f6019a1b8f7e46eddcda397d788b315503b845714",
+      "bytes": 8621
+    },
+    "whole_engine_qualified": false,
+    "actual_product_integration_qualified": false,
+    "no_performance_gate_before_integration": true,
+    "same_operator_flow": true,
+    "no_all_aluminum_claim": true,
+    "no_2039_2497_repeat": true
+  },
+  "persistent_public_demo": {
+    "required_before_new_performance": true,
+    "deployment_after_stable_release_verification": true,
+    "fixed_HTTPS_url": true,
+    "dedicated_PC_identity_and_capacity_verified_before_deploy": true,
+    "service_stays_up_between_visits_phases_and_heartbeats": true,
+    "do_not_restart_each_schedule": true,
+    "OS_service_boot_and_fault_recovery_verified": true,
+    "keep_stop_and_lab_protection_authoritative": true,
+    "no_public_service_started_by_this_policy_change": true,
+    "architecture": {
+      "public_frontend": "Cloudflare_Pages_fixed_project_pages_dev_HTTPS",
+      "own_domain_required": false,
+      "inference_location": "existing_qualified_PC_or_lab_host_current_precision_assets",
+      "cloud_hosted_model_weights_required": false,
+      "preferred_transport": "visitor_scoped_minimal_HTTPS_request_result_relay_with_private_worker_outbound_pull",
+      "PC_loopback_API_or_SSH_public_exposure_required": false,
+      "browser_visitor_localhost_is_not_our_inference_host": true,
+      "reuse_existing_job_claim_ROI_revision_cancel_result_report_contracts": true,
+      "relay_redelivery_must_not_automatically_duplicate_model_execution": true,
+      "account_deployment_permissions_capacity_cost_and_retention_must_be_checked_before_deploy": true,
+      "no_paid_service_purchase_or_account_change_by_this_alignment": true,
+      "models_heads_and_reference_cache_stay_resident_in_healthy_authorized_service": true,
+      "all_duplicate_candidates_or_both_hosts_need_not_load_simultaneously": true,
+      "load_on_service_start_not_every_visit_poll_or_inspection": true,
+      "do_not_retire_for_idle_heartbeat_phase_or_normal_elapsed_time": true,
+      "exact_owner_aggregate_resources_STOP_lab_protection_and_fault_handling_authoritative": true,
+      "unsafe_or_unobservable_service_must_be_stopped_not_forced_alive": true,
+      "policy_denied_gateway_is_not_retried_via_another_tool_or_tunnel": true,
+      "new_narrower_public_boundary_requires_review_and_permitted_execution": true,
+      "implemented": false,
+      "deployed": false,
+      "public_actual_inference_qualified": false
+    },
+    "fixed_address_is_frontend_not_PC_public_IP": true,
+    "necessary_inference_services_must_remain_warm_and_reused": true,
+    "host_is_existing_PC_or_lab_not_new_purchase_requirement": true,
+    "specification": {
+      "path": "docs/cloudflare-frontend-resident-inference-2026-10-18.md",
+      "sha256": "cad09643afaed18f48ad97aa8c4d94ff34868cde085790c90549e6b69e648c1b",
+      "bytes": 5922
+    }
+  },
+  "post_release_improvement": {
+    "our_and_team_models": true,
+    "on_separate_copies": true,
+    "keep_stable_release_and_live_demo": true,
+    "team_upstream_originals_readonly": true,
+    "original_goals_splits_exposure_preserved": true,
+    "requires_post_demo_product_polish_actual_acceptance": true
+  },
+  "policy_only_not_runtime_acceptance": true,
+  "multi_ROI_current_release": {
+    "required": true,
+    "workflow": {
+      "path": "configs/product/roi-review-workflow-v2.json",
+      "sha256": "f95c32ce07d9483072140e90e9242bfadfa03402f8055187eee15f13caad1820",
+      "bytes": 3657
+    },
+    "human_specification": {
+      "path": "docs/roi-review-workflow-v2.md",
+      "sha256": "e10185baedf582e7722a1cd71d9c7b71888e66fc0c8a134e1a9ecdd267f45625",
+      "bytes": 6200
+    },
+    "prior_single_ROI_scope_is_not_permanent_limit": true,
+    "actual_two_or_more_ROI_full_flow_acceptance_required": true,
+    "no_image_score_copied_as_ROI_predictions": true,
+    "reuse_existing_engine_precision_model_cache_and_completed_receipts": true,
+    "policy_record_is_not_implementation": true
+  },
+  "product_scope_limits_meaning": "Preserved historical engine qualification; multi-ROI implementation must explicitly bind real supported outputs and cannot inherit unmeasured cropped-input performance. These scopes are not a permanent one-ROI product restriction.",
+  "post_demo_product_polish": {
+    "required_before_new_model_performance_experiments": true,
+    "starts_after": [
+      "finish_already_started_safely",
+      "unified_existing7B_and_team_AMF_ANMF_product_actual_acceptance",
+      "fresh_folder_downloadable_stable_release_verification_and_preservation",
+      "fixed_HTTPS_external_actual_inspection_report_and_persistent_service_qualification"
+    ],
+    "current_state": "queued_after_actual_release_and_persistent_external_demo_not_started",
+    "same_operator_flow": "part/reference -> photo -> ROI edit/explicit confirm -> inspect -> result/evidence/editable KO-VI report",
+    "bounded_scope": [
+      "Photo-stage capture advisory for demonstrable severe blur/overexposure; fixed predeclared functional checks; no defect verdict or threshold change",
+      "Reuse required pre-release ROI enlargement/result binding and add concise evidence detail/source links where reviewed applicable evidence exists",
+      "Reuse existing report validation and close missing photo/ROI-revision/verdict/operator-revision and KO-VI consistency checks"
+    ],
+    "preserve_pre_release_mandatory_features": true,
+    "do_not_defer_existing_multi_ROI_evidence_report_requirements_to_this_stage": true,
+    "reuse_completed_receipts_only_verify_changed_branches": true,
+    "no_new_training_CAL_threshold_policy_search_quantization": true,
+    "capture_advisory_is_separate_from_model_defect_decision": true,
+    "no_new_mandatory_operator_steps_or_duplicate_app": true,
+    "unsupported_cause_probability_empty_sections_omitted": true,
+    "fixed_model_functional_queries_only_if_missing_branch_predeclared_and_owned": true,
+    "acceptance": [
+      "Actual mouse/touch/keyboard KO-VI photo-ROI-inspection-evidence-report flow for changed branches",
+      "Unchanged model/policy/decision/ROI coordinate meaning; matching machine fields in KO-VI and saved report revisions",
+      "ROI invalidation/history/cancel-recovery and untreated-or-failed-region status preserved",
+      "Measured added latency/resource use acceptable; stable release/demo remains available and recoverable"
+    ],
+    "not_required_for_this_bounded_stage": [
+      "similar-case retrieval",
+      "new_RAG_or_LLM_agent",
+      "automated_cause_generation",
+      "new_model_family_or_dataset_expansion",
+      "full_refactor"
+    ],
+    "reference_repositories_are_design_reference_not_auto_install_or_copy_permission": true,
+    "implemented": false,
+    "actual_acceptance_complete": false
+  }
+}

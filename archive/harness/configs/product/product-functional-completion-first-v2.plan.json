@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "product-functional-completion-first-v2",
+  "authority": "direct_user_main_message_2026-10-18_and_current_operating_contract",
+  "phase": "product_functional_completion",
+  "priority": [
+    "finish_already_started_safely",
+    "product_functional_completion_and_actual_run",
+    "fresh_folder_downloadable_stable_release_verification_and_preservation",
+    "resume_performance_in_separate_development_version",
+    "final_model_quantization_deployment_choice"
+  ],
+  "performance_experiments_held": true,
+  "original_models_and_goals_preserved": true,
+  "new_training_CAL_policy_ablation_quantization_allowed": false,
+  "fixed_registered_model_queries_for_missing_functional_branches_allowed": true,
+  "functional_query_rule": "Freeze exact source/input/finite query budget/ownership before execution; no TRAIN/CAL/threshold fitting or GT metric reselection; reuse completed checks",
+  "completed_evidence_to_reuse": [
+    "API14_actual_registration_and_retained_replay_KO_VI_ROI_history",
+    "Surface_native9_HTTP_same_map_result_report_and_logo",
+    "Thread_conditional_ROI_actual_query_and_history"
+  ],
+  "required_actual_acceptance": [
+    "supported_scope_install_and_launch_with_external_model_assets",
+    "photo_registration_and_ROI_reference_version_edit_confirm",
+    "confirmed_ROI_actual_inspection_and_bound_result_evidence",
+    "KO_and_VI_report_save_and_source_links",
+    "ROI_change_invalidates_current_result_and_preserves_old_revision",
+    "input_and_transport_error_recovery_without_automatic_inspection_POST_retry",
+    "cancel_safely_then_reinspect",
+    "stop_restart_preserves_records",
+    "continuous_distinct_photo_or_revision_inspections",
+    "mouse_touch_draw_add_move_resize_delete_ROI_and_original_pixel_numeric_sync_with_zoom_bounds",
+    "operator_report_edit_revision_save_reopen_preview_print_PDF_original_analysis_immutable",
+    "KO_VI_final_industrial_layout_alignment_spacing_touch_targets_long_labels_and_recovery_usability",
+    "permitted_samples_terms_expected_behavior_and_fresh_folder_download_extract_launcher_stop_restart",
+    "stable_release_tag_artifact_model_policy_runtime_sample_identity_preserved_separate_from_future_development"
+  ],
+  "current_implementation_tracks": {
+    "main": "actual_scope_acceptance_integration_finite_metadata_and_stable_release",
+    "product_roi_followup": "new_optional_ROI_mouse_touch_numeric_display_and_usability_layer",
+    "fullpool_objective_cpu_review": "new_optional_editable_report_revision_and_print_layer",
+    "ref_append_cpu200": "independent_scope_source_ownership_runtime_and_resource_closure_review"
+  },
+  "product_scope_limits": [
+    "Casting_native512_fullframe_image_development",
+    "Surface_native2448x2048_fullframe_location_development",
+    "Thread_confirmed_suspect_ROI_conditional_type_development",
+    "existing_R18_retained_no_default_replacement"
+  ],
+  "no_claims": [
+    "original_quality_targets_passed",
+    "factory_or_all_products_qualified",
+    "unknown_type_or_probability_filled",
+    "generic_orchestrator_finished"
+  ],
+  "resume_performance_after": "Root_actual_product_functional_and_downloadable_release_acceptance_receipts;stable_release_preserved;not_plan_tests_or_messages",
+  "final_quantization_after": "functional_completion_then_performance_improvement_and_final_model_selection",
+  "no_new_platform_or_full_refactor": true,
+  "previous_plan_preserved": {
+    "path": "configs/product/product-functional-completion-first-v1.plan.json",
+    "sha256": "0299a176a8bef227880848c9cb4647d7cd0f24200585de41969aec0b945d6c12",
+    "bytes": 2796
+  },
+  "latest_user_handoff": {
+    "path": "qa-output/product-release-demo-user-handoff-v1/request-v4.json",
+    "sha256": "0d3edccda3c933b8bedb359b7234c597d256a0a670165c0e1855e53a1b531c49",
+    "bytes": 9055
+  }
+}

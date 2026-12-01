@@ -1,0 +1,340 @@
+"""Score a closed native SoliDAIR DINO-L normal-bank run without model execution.
+
+CAL64 alone sets the strict image/patch cut. Prediction components are retained
+before independent native200/common5 caps and original class0 bbox matching.
+There are no supplier semantic masks or semantic pixel accuracy metrics here.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+import datetime
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+QA = ROOT / 'qa-output/dino-L-surface-normal-reference-v1'
+PLAN_SHA = '1947bf949d071454e05c711456921be7a7c5dcfde4a5eb4f6a99882326b60f69'
+WORKER_SHA = 'ee8a9560abbdd558d81c475dd094faacb3c5db3a0346b9c8a39c8dde27d7b9eb'
+RECORDS_SHA = '00492fb2bb9308dc045f54cbae68e93cc5478e939104b1f381421d15c9b2dc95'
+SCREEN_SHA = 'e9446e985626e17d003b1920ce0179c1fb5fefd43aef44fd2472729c162d4a6e'
+MEMBERSHIP_SHA = '341d464d9b8c6b4bcf59410dc986be522ec44b872bded8cee051854bd57f7bb2'
+COUNTS = {'REF': 32, 'CAL': 64, 'DEV': 32}
+TILES = {'REF': 288, 'CAL': 576, 'DEV': 288}
+PIXEL_KIND = 'RGB_colon2448x2048_colon_prefixed_SHA256'
+CHILD_FIELDS = {'role', 'sample_id', 'image_path', 'image_sha256', 'decoded_pixel_sha256', 'width', 'height'}
+
+
+def require(ok, code):
+    if not ok:
+        raise ValueError('surface_DINO_L_score_' + code)
+
+
+def identity(stat):
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def read_artifact(path, expected=None, limit=16*1024**2, *, as_json=True):
+    """Read each closed JSON once; hash the closed bank as a bounded stream."""
+    path = Path(path).resolve(strict=True)
+    require(path.is_file() and not path.is_symlink(), 'plain_file_required')
+    before = path.stat()
+    require(0 < before.st_size <= limit, 'bounded_closed_artifact_required')
+    digest, blocks = hashlib.sha256(), []
+    with path.open('rb') as handle:
+        fd_before = identity(handle_stat := __import__('os').fstat(handle.fileno()))
+        for block in iter(lambda: handle.read(4*1024**2), b''):
+            digest.update(block)
+            if as_json:
+                blocks.append(block)
+        require(identity(__import__('os').fstat(handle.fileno())) == fd_before, 'closed_FD_changed')
+    require(identity(path.stat()) == identity(before), 'closed_artifact_changed')
+    pin = {'path': str(path), 'sha256': digest.hexdigest(), 'bytes': before.st_size}
+    if expected is not None:
+        require(pin == {key: expected[key] for key in ('path', 'sha256', 'bytes')}, 'artifact_pin_changed')
+    if not as_json:
+        return pin, pin
+    document = json.loads(b''.join(blocks), parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite_JSON')))
+    return document, pin
+
+
+def pinned(pin, limit=16*1024**2, *, as_json=True):
+    return read_artifact(pin['path'], pin, limit, as_json=as_json)[0]
+
+
+def is_sha(value):
+    return type(value) is str and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
+
+
+def finite_distance(value):
+    return type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 2
+
+
+def write_new(path, value):
+    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False, ensure_ascii=False) + '\n').encode('utf-8')
+    with path.open('xb') as stream:
+        stream.write(raw)
+    return {'path': str(path), 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+
+
+def score(report_path, output_path):
+    report_path, output_path = Path(report_path).resolve(strict=True), Path(output_path).resolve()
+    components_path = output_path.parent / 'raw-components-v1.json'
+    require(report_path.is_relative_to(QA) and output_path.parent == QA
+            and not output_path.exists() and not components_path.exists(), 'new_owned_QA_outputs_required')
+    report, report_pin = read_artifact(report_path)
+    require(report['state'] == 'worker_ended_pending_result_qualification' and report['exit_code'] == 0
+            and report['cleanup_verified'] is True and report['remaining_processes'] == 0
+            and report['gpu_cleanup_verified'] is True and report['source_pins_after_unchanged'] is True,
+            'closed_owned_job_cleanup_and_source_postcheck_required_before_GT')
+    freeze = pinned(report['source_freeze'])
+    require(report['plan'] == freeze['plan'] and report['worker'] == freeze['worker']
+            and freeze['plan']['sha256'] == PLAN_SHA and freeze['worker']['sha256'] == WORKER_SHA,
+            'same_predeclared_frozen_run_required')
+    source_pins = dict(freeze['source_pins'])
+    for path, digest in freeze['postprocess_source_pins'].items():
+        require(path not in source_pins or source_pins[path] == digest, 'source_pin_collision')
+        source_pins[path] = digest
+    math_sources = [Path(__file__).resolve(), ROOT/'mnc_harness/dino_surface_geometry_v1.py',
+                    ROOT/'mnc_harness/development_data.py', ROOT/'mnc_harness/evaluation.py',
+                    ROOT/'mnc_harness/contracts.py']
+    math_pins = []
+    for path in math_sources:
+        require(str(path) in source_pins, 'scorer_math_GT_sources_must_be_frozen_before_outputs')
+        _, pin = read_artifact(path, as_json=False)
+        require(pin['sha256'] == source_pins[str(path)], 'frozen_postprocessor_source_changed')
+        math_pins.append(pin)
+    plan = pinned(freeze['plan'])
+    local = plan['localization']
+    require(plan['plan_id'] == 'surface-normal-reference-v1' and plan['new_optimizer_updates'] == 0
+            and plan['comparison_and_stopping']['role_tile_counts'] == TILES
+            and plan['DINO_L']['maximum_model_forwards'] == 1152
+            and plan['data']['pixel_digest_kind'] == PIXEL_KIND
+            and local['IoU'] == .5 and local['native_scoring_cap'] == 200 and local['common_scoring_cap'] == 5
+            and local['all_raw_components_retained'] is True and local['GT_or_policy_changed_by_outputs'] is False
+            and local['morphology_smoothing_min_area_or_NMS'] is False
+            and plan['calibration']['evaluation_labels_or_error_examples_used_to_fit_cutoff'] is False,
+            'predeclared_geometry_cut_and_bbox_policy_required')
+    cohort, inputs, raw = pinned(freeze['cohort']), pinned(freeze['inputs']), pinned(report['result.json'])
+    require(Path(freeze['cohort']['path']).resolve() == QA/'cohort.json'
+            and Path(freeze['inputs']['path']).resolve() == QA/'label-free-inputs-v1.json', 'same_registered_role_documents')
+    require(raw['state'] == 'complete' and raw['source_pre_post_verified'] is True and raw['performance_qualified'] is True
+            and raw['new_optimizer_updates'] == 0 and raw['model_class'] == 'DINOv3ViTModel'
+            and raw['all_parameters_frozen'] is True and raw['prior_detection_head_loaded'] is False
+            and raw['role_photo_attempts'] == raw['role_photos_completed'] == COUNTS
+            and raw['role_tile_attempts'] == raw['role_model_forwards_completed'] == raw['role_features_completed'] == TILES
+            and raw['active_photo'] is None and raw['input_pixel_digest_kind'] == PIXEL_KIND,
+            'complete_frozen_128photo_1152tile_coverage_required')
+    require(raw['run_id'] == report['run_id'] and raw['plan_sha256'] == freeze['plan']['sha256']
+            and raw['worker_sha256'] == freeze['worker']['sha256']
+            and raw['inputs_sha256'] == freeze['inputs']['sha256']
+            and raw['cohort_sha256'] == inputs['cohort_sha256'] == freeze['cohort']['sha256'], 'same_closed_result_source_identity')
+    roles = cohort['members_by_role']
+    require(set(roles) == set(COUNTS) and {role: len(roles[role]) for role in COUNTS} == COUNTS,
+            'exact_common_role_counts')
+    require(set(inputs) == {'schema_version', 'cohort_sha256', 'samples'} and inputs['schema_version'] == 1,
+            'exact_label_free_document_contract')
+    registry = {row['sample_id']: (role, row) for role in COUNTS for row in roles[role]}
+    input_rows = inputs['samples']
+    require(len(registry) == len(input_rows) == 128 and Counter(row['role'] for row in input_rows) == COUNTS
+            and len({row['sample_id'] for row in input_rows}) == 128
+            and len({row['decoded_pixel_sha256'] for row in input_rows}) == 128, 'disjoint_128photo_input_contract')
+    by_input = {row['sample_id']: row for row in input_rows}
+    for sid, (role, row) in registry.items():
+        model_input = by_input[sid]
+        require(set(model_input) == CHILD_FIELDS and model_input['role'] == role
+                and all(model_input[key] == row[key] for key in CHILD_FIELDS)
+                and (model_input['width'], model_input['height']) == (2448, 2048), 'same_native_cached_input_identity')
+        if role != 'DEV':
+            require(row['image_defective'] is False and row['historical_effective_role'] == 'TRAIN'
+                    and row['original_boxes'] == [], 'normal_only_TRAIN_reference_and_CAL')
+    references, observed = raw['reference_images'], raw['scored_images']
+    require(len(references) == 32 and len(observed) == 96
+            and len({row['sample_id'] for row in references+observed}) == 128
+            and {row['sample_id'] for row in references+observed} == set(registry), 'each_role_photo_observed_once')
+    for row in references+observed:
+        expected = by_input[row['sample_id']]
+        require(all(row[key] == expected[key] for key in ('role', 'image_sha256', 'decoded_pixel_sha256')),
+                'actual_feature_source_identity_changed')
+    require(all(row['role'] == 'REF' for row in references)
+            and Counter(row['role'] for row in observed) == {'CAL': 64, 'DEV': 32}, 'observed_role_coverage')
+    cwd = Path(report['cwd']).resolve(strict=True)
+    require(cwd.is_relative_to(ROOT/'runtime'), 'owned_closed_runtime_required')
+    bank = raw['bank']
+    require(bank['shape'] == [131072, 1024] and Path(bank['path']).resolve().is_relative_to(cwd), 'closed_full_reference_bank')
+    pinned(bank, 600*1024**2, as_json=False)
+    require(Path(raw['reference_selection']['path']).resolve().is_relative_to(cwd), 'owned_selection_metadata')
+    selection = pinned(raw['reference_selection'], 512*1024)
+    sys.path.insert(0, str(ROOT))
+    from mnc_harness.dino_surface_geometry_v1 import tile_grid, reference_token_indices, components_from_maps
+    from mnc_harness.development_data import SourceBox
+    from mnc_harness.evaluation import NormalizedBox, match_boxes
+    crops = [list(crop) for crop in tile_grid()]
+    indices = list(reference_token_indices())
+    require(selection['plan_sha256'] == PLAN_SHA and selection['cohort_sha256'] == freeze['cohort']['sha256']
+            and selection['crop_xyxy'] == crops and selection['indices'] == indices
+            and selection['bank_shape'] == [131072, 1024] and selection['feature_values_used_for_selection'] is False
+            and selection['per_photo_full_shape'] == [36864, 1024]
+            and selection['per_photo_selected_shape'] == [4096, 1024]
+            and selection['per_tile_counts'] == [sum(index//4096 == tile for index in indices) for tile in range(9)],
+            'fixed_value_independent_all_nine_tile_reference_selection')
+    for row in references:
+        require(len(row['tiles']) == 9 and row['reference_selection'] == raw['reference_selection']
+                and is_sha(row['selected_normalized_features_sha256']), 'complete_selected_REF_features')
+        for index, tile in enumerate(row['tiles']):
+            require(tile['tile_index'] == index and tile['crop_xyxy'] == crops[index]
+                    and is_sha(tile['tile_decoded_RGB_sha256']) and is_sha(tile['normalized_features_sha256']),
+                    'ordered_native_reference_tile_evidence')
+    maps = {}
+    map_count = 0
+    for row in observed:
+        require(len(row['tile_maps']) == 9 and finite_distance(row['image_score']), 'nine_scored_tile_maps_per_photo')
+        grids = []
+        for index, tile in enumerate(row['tile_maps']):
+            require(tile['tile_index'] == index and tile['crop_xyxy'] == crops[index]
+                    and Path(tile['patch_map']['path']).resolve().is_relative_to(cwd), 'owned_ordered_native_tile_map')
+            patch = pinned(tile['patch_map'], 512*1024)
+            require(patch['patch_map_shape'] == [64, 64]
+                    and all(patch[key] == row[key] for key in ('role', 'sample_id', 'image_sha256', 'decoded_pixel_sha256'))
+                    and all(patch[key] == tile[key] for key in ('tile_index', 'crop_xyxy', 'tile_decoded_RGB_sha256', 'normalized_features_sha256', 'image_score'))
+                    and is_sha(tile['tile_decoded_RGB_sha256']) and is_sha(tile['normalized_features_sha256']),
+                    'same_pinned_feature_score_map')
+            grid = patch['patch_map']
+            require(len(grid) == 64 and all(len(line) == 64 for line in grid), 'exact64x64_raw_patch_map')
+            values = [value for line in grid for value in line]
+            require(all(finite_distance(value) for value in values) and max(values) == tile['image_score'],
+                    'finite_tile_maximum_cosine_distance')
+            grids.append(grid)
+            map_count += 1
+        require(max(tile['image_score'] for tile in row['tile_maps']) == row['image_score'], 'photo_score_is_nine_tile_MAX')
+        maps[row['sample_id']] = grids
+    require(map_count == 864, 'all_CAL_DEV_maps_qualified')
+    calibration = [row for row in observed if row['role'] == 'CAL']
+    dev = [row for row in observed if row['role'] == 'DEV']
+    cut = max(row['image_score'] for row in calibration)
+    require(raw['cutoff'] == cut and raw['cutoff_rule'] == 'CAL64_photo9tile_maximum_strict_greater_ties_normal'
+            and all(row['is_defect'] is None for row in calibration)
+            and plan['calibration']['cutoff'] == 'maximum_of64_calibration_normal_image_scores'
+            and plan['calibration']['positive_rule'] == 'image_score_strictly_greater_than_cutoff'
+            and plan['calibration']['tie_rule'] == 'normal', 'CAL64_only_max_cut_strict_positive_ties_normal')
+    # This branch is reached only after closed run, every raw map and CAL-only cut qualification.
+    screen, screen_pin = read_artifact(ROOT/'configs/comparison/dinov3-screen32-v1.json')
+    records, records_pin = read_artifact(ROOT/'configs/data/solidair-surface-v1.records.json')
+    require(screen_pin['sha256'] == SCREEN_SHA and records_pin['sha256'] == RECORDS_SHA
+            and screen['membership_sha256'] == MEMBERSHIP_SHA
+            and [row['sample_id'] for row in roles['DEV']] == screen['sample_ids']
+            and {row['sample_id'] for row in dev} == set(screen['sample_ids']), 'immutable_original_screen32_membership')
+    original = {row['sample_id']: row for row in records}
+    require(len(original) == 717, 'pinned_original_GT_records')
+    @dataclass(frozen=True)
+    class OriginalTarget:
+        box: NormalizedBox
+        source_class: int
+        source_index: int
+    counts = {'tp': 0, 'fn': 0, 'fp': 0, 'tn': 0}
+    totals = {name: {'matched': 0, 'predicted': 0, 'truncated': 0} for name in ('native200', 'common5')}
+    per_image, all_components = [], []
+    gt_total = 0
+    for observation in dev:
+        sid = observation['sample_id']
+        truth = registry[sid][1]
+        source = original[truth['original_source_record_id']]
+        require(source['effective_role'] == truth['historical_effective_role'] == 'DEV'
+                and source['source_sample_id'] == truth['original_source_sample_id']
+                and source['is_defect'] is truth['image_defective']
+                and source['image_sha256'] == truth['original_image_sha256'] == truth['image_sha256']
+                and source['decoded_pixel_sha256'] == truth['decoded_pixel_sha256']
+                and source['boxes'] == truth['original_boxes'] and source['annotation'] == truth['original_annotation'],
+                'original_image_GT_bbox_and_annotation_pins_unchanged')
+        targets = tuple(OriginalTarget(SourceBox.model_validate(box).normalized_box(), box['source_class'], index)
+                        for index, box in enumerate(source['boxes']))
+        require(all(target.source_class == 0 for target in targets)
+                and bool(targets) is truth['image_defective'], 'original_class0_instance_GT_not_remapped')
+        gt_total += len(targets)
+        positive = observation['image_score'] > cut
+        require(observation['is_defect'] is positive, 'worker_image_cut_decision_changed')
+        counts[('tp' if positive else 'fn') if truth['image_defective'] else ('fp' if positive else 'tn')] += 1
+        components = components_from_maps(maps[sid], cut)
+        require(bool(components) is positive, 'raw_components_and_strict_image_MAX_disagree')
+        all_components.append({'sample_id': sid, 'image_score': observation['image_score'],
+                               'component_count': len(components), 'components': components})
+        row = {'sample_id': sid, 'GT_defective': truth['image_defective'], 'image_defective': positive,
+               'image_score': observation['image_score'], 'original_GT_bbox_count': len(targets),
+               'raw_component_count': len(components), 'tile_maps': observation['tile_maps']}
+        for name, cap in (('native200', 200), ('common5', 5)):
+            chosen = components[:cap]
+            predicted = tuple(NormalizedBox(x=item['bbox'][0]/2448, y=item['bbox'][1]/2048,
+                              width=(item['bbox'][2]-item['bbox'][0])/2448,
+                              height=(item['bbox'][3]-item['bbox'][1])/2048) for item in chosen)
+            matches = match_boxes(predicted, targets, .5)
+            truncated = len(components)-len(chosen)
+            row[name] = {'predicted': len(chosen), 'matched': len(matches), 'truncated': truncated,
+                         'matches_prediction_index_to_original_GT_index': [list(pair) for pair in matches]}
+            totals[name]['matched'] += len(matches)
+            totals[name]['predicted'] += len(chosen)
+            totals[name]['truncated'] += truncated
+        per_image.append(row)
+    require(gt_total == 20 and counts['tp']+counts['fn'] == 12 and counts['fp']+counts['tn'] == 20,
+            'fixed12positive20normal20_original_bbox_denominators')
+    for values in totals.values():
+        values.update(GT_instances=20, unmatched_GT=20-values['matched'], unmatched_predictions=values['predicted']-values['matched'],
+                      GT_location_recall=values['matched']/20,
+                      native_box_precision=values['matched']/values['predicted'] if values['predicted'] else None)
+    for pin in math_pins:
+        pinned(pin, as_json=False)
+    raw_count = sum(row['component_count'] for row in all_components)
+    components_pin = write_new(components_path, {'schema_version': 1, 'state': 'all_raw_components_after_closed_map_qualification',
+        'report': report_pin, 'raw_result': report['result.json'], 'source_freeze': report['source_freeze'],
+        'cohort': freeze['cohort'], 'image_cut': cut, 'prediction_only': True, 'GT_used_to_form_components': False,
+        'native_size': [2448, 2048], 'coordinate_system': 'native_half_open_xyxy',
+        'sort': local['sort'], 'threshold': 'patch_distance_strictly_greater_than_CAL64_photo_MAX_cut',
+        'raw_component_total': raw_count, 'before_native200_or_common5_truncation': True, 'per_image': all_components})
+    output = {'schema_version': 1, 'state': 'qualified_scored_after_owned_cleanup',
+        'scorer': next(pin for pin in math_pins if pin['path'] == str(Path(__file__).resolve())), 'postprocess_source_pins': math_pins,
+        'role': 'TRAIN_normal_REF32_CAL64_adaptation_and_previously_exposed_DEV_not_unused_FINAL',
+        'report': report_pin, 'raw_result': report['result.json'], 'source_freeze': report['source_freeze'],
+        'plan': freeze['plan'], 'cohort': freeze['cohort'], 'inputs': freeze['inputs'], 'original_screen32_cohort': screen_pin,
+        'original_GT_records': records_pin, 'bank': bank, 'reference_selection': raw['reference_selection'],
+        'raw_components': components_pin, 'raw_component_total': raw_count,
+        'image_counts': counts, 'positive_denominator': 12, 'normal_denominator': 20,
+        'image_recall': counts['tp']/12, 'normal_image_FPR': counts['fp']/20, 'image_cut': cut,
+        'cut_rule': raw['cutoff_rule'], 'DEV_GT_used_for_cut': False,
+        'location': {'representation': 'prediction_only_8connected_MAX_union_of_strict_positive_native16x16_patch_rectangles',
+                     'native_size': [2448, 2048], 'GT': 'original20_class0_instance_bboxes_unchanged',
+                     'scoring': 'maximum_cardinality_one_to_one_class_agnostic_IoU0.5',
+                     'native200': totals['native200'], 'common5': totals['common5'],
+                     'no_semantic_pixel_GT_or_metrics': True, 'raw_components_retained_before_each_independent_cap': True},
+        'REF_normal_photos': 32, 'CAL_normal_photos': 64, 'DEV_photos': 32, 'model_forwards': 1152,
+        'role_photo_counts': raw['role_photos_completed'], 'role_model_forwards': raw['role_model_forwards_completed'],
+        'new_optimizer_updates': 0, 'worker_elapsed_seconds': raw['elapsed_seconds'],
+        'wall_seconds': report['elapsed_wall_seconds'], 'cuda_peak_allocated_bytes': raw['cuda_peak_allocated_bytes'],
+        'cuda_peak_reserved_bytes': raw['cuda_peak_reserved_bytes'],
+        'original95recall2FPR_image_target_counts_met': counts['tp'] == 12 and counts['fp'] == 0,
+        'target_miss': {'missed_positive_images': counts['fn'], 'false_positive_normal_images': counts['fp'],
+                        'recall95_met_on_this_DEV32': counts['tp']/12 >= .95, 'FPR2_met_on_this_DEV32': counts['fp']/20 <= .02},
+        'population_FPR_certified_by_CAL64_or_DEV20': False, 'scores_are_probabilities': False,
+        'factory_or_allproducts_qualified': False, 'physical_or_session_independence_verified': False,
+        'no_threshold_retuning_or_sweep': True, 'existing_R18_DFINE_results_recomputed_or_merged': False,
+        'prior_DINO_L483_detection_head_resumed_or_overwritten': False, 'per_image': per_image,
+        'scored_UTC': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    output_pin = write_new(output_path, output)
+    return {'score': output_pin, 'raw_components': components_pin, 'image_counts': counts, 'image_cut': cut,
+            'native_location_matched': totals['native200']['matched'], 'native_predicted_boxes': totals['native200']['predicted'],
+            'common5_location_matched': totals['common5']['matched'], 'raw_component_total': raw_count}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args(argv)
+    print(json.dumps(score(args.report, args.output), allow_nan=False))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,20 @@
+{
+  "review_state": "TEMPLATE_NOT_EXECUTABLE",
+  "required_review_state": "Root_reviewed_retained_named_ROI_release_installation_v15",
+  "entry_mode": "attach_only_keep_existing_owner",
+  "release_id": null,
+  "package_manifest_sha256": null,
+  "automatic_query": false,
+  "automatic_preload": false,
+  "automatic_install": false,
+  "automatic_restart": false,
+  "automatic_tunnel": false,
+  "borrowed_service_signals_allowed": false,
+  "products": {
+    "thread": null,
+    "surface": null,
+    "team-named": null,
+    "team-warm": null
+  },
+  "note": "Private Root-reviewed local installation only; never include completed registration/settings in public ZIP. All four current owners and actual functional qualifications must be bound before Setup."
+}

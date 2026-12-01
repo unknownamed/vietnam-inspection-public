@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "purpose": "surface7B_residual32_exact_missing_tail_CPU_v1",
+  "plan_id": "surface7b-residual32-missing-tail-v1",
+  "state": "static_sources_Root_exact_inventory_manifest_freeze_and_stable_admission_required",
+  "automatic_execution": false,
+  "normal_wall_limit_seconds": null,
+  "CPU_cores": 4,
+  "new_7B_loads": 0,
+  "new_backbone_forwards": 0,
+  "new_optimizer_updates": 0,
+  "original_failed_job_id": "00000000-0000-4000-8000-7ee4c5c03ae1",
+  "original_failed_report": {
+    "path": "qa-output/surface7b-residual-mlp32-eval864-v1/00000000-0000-4000-8000-7ee4c5c03ae1.json",
+    "sha256": "c1048fd5d0198ee2a6b39a3d5d7d75f9022c214867477ab1455cf7db531b6d2c",
+    "bytes": 103767
+  },
+  "original_input_manifest": {
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23",
+    "bytes": 875156
+  },
+  "architecture": {
+    "path": "mnc_harness/surface7b_residual32_cpu_v1.py",
+    "sha256": "6e81de6ba3b0991cf81fc78d3508411c40824fbb6cf64c56b504fdc37d7a1603",
+    "bytes": 963
+  },
+  "checkpoint_qualifier": {
+    "path": "mnc_harness/surface7b_residual32_binding_v1.py",
+    "sha256": "7c4fafbd38d72c0b85f8ffd9d9762dee4ea6b2f2ecf4df24fde4d2df79552922",
+    "bytes": 10658
+  },
+  "resource_policy": {
+    "path": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+    "sha256": "9a689fd034b710d0a2dcebb6f569595ac089bd8b71762d95906df2ed4829ac0d",
+    "bytes": 1324
+  },
+  "IO_helper": {
+    "path": "mnc_harness/surface7b_eval864_io_v2.py",
+    "sha256": "89eceaaf45742d153d451bcafd44b23df5781aaed22cf7ab72e030638264e3c6",
+    "bytes": 5788
+  },
+  "new_budget": "Derived only from Root-qualified reused map IDs: one feature/head call per exact missing original index. No guesses from candidate filenames or repeated completed work.",
+  "thresholds_changed": false,
+  "CAL_cut_or_GT_scored_by_tail": false,
+  "roles": "Only missing original CAL/DEV rows, unchanged metadata/FP32 old.score. No TRAIN reads or fitting.",
+  "closed_tail_is_not_complete864_score": true,
+  "aggregate_required": "Independently qualify original plus tail to864 unique maps, same final200 head, CAL64MAXstrict cut then originalDEV32/20GT; do not rewrite failed report.",
+  "original_attempted_feature_or_head_calls": "unknown beyond qualified saved maps, preserve all failure costs",
+  "fresh_stable_RAM_and_PSI_admission_required": true,
+  "UI_publication_or_training_dependency": false
+}

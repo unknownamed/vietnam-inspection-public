@@ -1,0 +1,99 @@
+{
+  "all_R18_DFINE_PatchCore_L483_7B78_assets_costs_failures_exposures_preserved": true,
+  "decision_UTC": "2026-10-17T03:50:50.893156+00:00",
+  "decision_reasons": [
+    "Same Casting32 with sameCAL64: DINO-L TP12/FN4/FP0/TN16 versus current R18product1000 TP8/FN8/FP0/TN16; a complete-package improvement, not an architecture-controlled experiment.",
+    "MPDD same exposed32: DINO-L TP10/FN6/FP0/TN16 and semantic meanpositiveIoU0.1586075; original R18CPU3600 TP16/FN0/FP16/TN0 and box-derived semantic IoU0.00781628. Different adaptation and representations are explicit; DINO does not dominate every metric.",
+    "Cached image ranking: Casting DINO0.92578125 versus currentR18product1000 0.88671875; MPDD DINO0.9765625 versus originalR18CPU3600 0.79296875. Diagnostic only; no thresholds were selected with DEV labels.",
+    "Several bounded R18 continuations and one fresh-COCO600 recipe did not improve its best1000 product. This is not the RT-DETR architecture ceiling; stop its routine additional experiments and concentrate one development effort."
+  ],
+  "evidence": {
+    "Casting_DINO": {
+      "bytes": 20161,
+      "path": "qa-output\\dinov3-L-casting-normal-reference-v2\\Root-score-v1.json",
+      "sha256": "4ac9a83a3b86ca9a388c5bcedf7a1db9d4600c99344a53931bf7cde6c63f2a2a"
+    },
+    "Casting_decision": {
+      "bytes": 3353,
+      "path": "qa-output\\casting-normal-reference-comparison-decision-v1.json",
+      "sha256": "c63a58c86cc6f213efa78d1876b6fb1ec5688cd39227d5c6322d0cae151e0f0b"
+    },
+    "MPDD_DINO": {
+      "bytes": 32603,
+      "path": "qa-output\\dinov3-L-mpdd-normal-reference-v1\\Root-score-v1.json",
+      "sha256": "ffd06286f6db8e8d2b45cd6c1451a63f8b6c62707fa8e6542cfcf8ee3d311370"
+    },
+    "MPDD_predeclared": {
+      "bytes": 6570,
+      "path": "configs\\comparison\\mpdd-normal-reference-v1.plan.json",
+      "sha256": "ca36f119418279232e70a7f656f3c476c6fe85e7e64ed7e86cd3a109dba0a1e1"
+    },
+    "cached_ranking_diagnostic": {
+      "bytes": 4264,
+      "path": "qa-output\\dinov3-L-mpdd-normal-reference-v1\\cached-ranking-diagnostic-v1.json",
+      "sha256": "8fe8b57654e8e9ec46b2809eeb3bacc05169d41304eb2e57b87632d4088fffb1"
+    }
+  },
+  "known_gaps": [
+    "DINO-L SoliDAIR surface image and original-instance location metrics remain unmeasured for this normal-reference package; not failure or zero.",
+    "Casting misses4/16 and MPDD misses6/16; MPDD painting and scratch each misses3/8; all image recall targets missed.",
+    "MPDD DINO semantic GT pixel recall0.23854 and precision0.48220 remain weak. Semantic metrics are not instance bbox metrics.",
+    "Normal16 DEV and normal64CAL do not certify population FPR, probability, physical independence or factory accuracy."
+  ],
+  "new_ML_for_this_decision": 0,
+  "next_one_focused_action": {
+    "after_measurement": "one_cause_based_bounded_DINO_improvement_and_product_connection;retain_all_previous_results",
+    "before_any_outputs": "inspect existing dimension metadata only, then fix one native geometry/tile/reference-sampling profile, finite forward budget, CAL policy and original-GT scoring;no parallel resolution or threshold sweep",
+    "dataset": "already_fixed_SoliDAIR_screen32_same12_positive20_normal_original_GT",
+    "model": "DINOv3-L normal-reference only",
+    "not_a_requirement_for_all_candidates_all_datasets_long_training_or_OOF": true,
+    "reference_and_calibration": "only_original_TRAIN_normals;explicit_new_product_bank_no_DEV_into_TRAIN"
+  },
+  "original_v1_config_bytes_and_evidence_preserved": true,
+  "other_candidate_routine_training_or_new_model_family": false,
+  "purpose": "one_development_focus_resource_allocation_not_universal_winner_or_operational_promotion",
+  "qualification": {
+    "all_original_selection_targets_unchanged": true,
+    "development_targets_met": false,
+    "factory_or_all_product_qualified": false,
+    "maximum_normal_FPR": 0.02,
+    "minimum_image_recall": 0.95,
+    "probability_calibration_qualified": false,
+    "runtime_or_deployment_automatically_changed": false,
+    "universal_model_winner_claimed": false
+  },
+  "reconsideration": "only new measured material evidence after a bounded focused step; no blind alternation between model families",
+  "retained_existing_product": {
+    "SoliDAIR_clean157": {
+      "bbox_GT": 59,
+      "bbox_matched": 41,
+      "fn": 0,
+      "fp": 23,
+      "tn": 99,
+      "tp": 35
+    },
+    "model": "R18product1000",
+    "more_R18_training_automatically_started": false,
+    "role": "preserved_working_UI_ROI_reports_distribution_and_regression_reference;not_an_operating_target_pass",
+    "source_checkpoint_sha256": "35bdcda122e0d332d4cf641239d3c3c43e13c48fc01a413734238f3fdc444f42"
+  },
+  "review_state": "Root_reviewed_closed_actual_measurements_and_independent_static_advice",
+  "schema_version": 2,
+  "selected": {
+    "CAL_normal_only_maximum_positive_strictly_greater_ties_normal": true,
+    "candidate_id": "dinov3-L-normal-reference-development-v2",
+    "display_name": "DINOv3-L normal-reference",
+    "model_mode": "frozen_BF16_official_backbone_FP32_normalized_patch_features_exact_cosine_nearest_normal_reference",
+    "normal_registration_is_product_specific_adaptation": true,
+    "official_model_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "one_backbone_with_separate_product_normal_banks_not_multiple_parallel_model_families": true,
+    "prior_L483_detection_head_or_7B_or_PatchCore_used": false,
+    "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+    "weights_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+  },
+  "supersedes_development_focus_only": {
+    "bytes": 20337,
+    "path": "configs\\comparison\\development-focus-v1.json",
+    "sha256": "aeda759fa88fd00b9f2bb9c57991634692ac5346c906ef736e67071adc12de83"
+  }
+}

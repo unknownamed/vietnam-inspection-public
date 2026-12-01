@@ -1,0 +1,51 @@
+{
+  "functional_completion": [
+    "actual_Korean_and_Vietnamese_inspection_UI",
+    "ROI_scope_and_suspected_region_distinct",
+    "traceable_detailed_evidence",
+    "report_matches_saved_inspection_and_review",
+    "usable_versioned_distribution_verified_in_declared_environment"
+  ],
+  "image_targets_unchanged": {
+    "normal_false_positive_rate_maximum": 0.02,
+    "recall_minimum": 0.95
+  },
+  "instance_bbox_targets": {
+    "GT": "original_instance_bboxes_only",
+    "IoU_minimum": 0.5,
+    "displayed_bbox_precision_minimum": 0.9,
+    "location_recall_minimum": 0.9,
+    "matching": "unchanged_maximum_cardinality_one_to_one_class_agnostic",
+    "no_instance_GT_from_semantic_components_or_company_ROI": true,
+    "prediction_scope": "frozen_display_policy_of_each_evaluation_version;report_native_and_common5_separately"
+  },
+  "model_selection_does_not_require_all_targets_already_passed": true,
+  "overall_status": "not_qualified_targets_not_all_met_or_measured",
+  "prior_qualification_score_GT_split_or_thresholds_rewritten": false,
+  "quality_targets": {
+    "observation_and_cause_inference_mixed": 0,
+    "report_source_result_mismatches": 0,
+    "uncalibrated_probability_displays": 0,
+    "unsupported_claims": 0
+  },
+  "recorded_UTC": "2026-10-17T05:24:44.409977+00:00",
+  "reporting": {
+    "GT_and_prediction_box_denominators_required": true,
+    "factory_or_allproducts_accuracy_claimed": false,
+    "integer_TP_FN_FP_TN_required": true,
+    "missing_or_undefined_metric_is_not_zero_or_pass": true,
+    "per_product_and_supported_type_results_not_only_average": true,
+    "small_sample_and_physical_dependence_limits_required": true
+  },
+  "role": "development_objectives_not_factory_or_industry_acceptance",
+  "schema_version": 1,
+  "set_after_existing_DEV_exposure": true,
+  "supported_type_targets": {
+    "macro_F1_minimum": 0.9,
+    "scope": "original_GT_verified_supported_types_with_explicit_common_code_mapping_and_denominators",
+    "status_without_verified_GT_or_mapping": "unmeasured_not_zero_or_pass",
+    "typed_location_result_reported_separately": true,
+    "unclassified_or_unsupported_is_not_normal": true
+  },
+  "target_version": "product-development-targets-v2"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Casting 전용 private Root registration 필드 안내; 실행 등록 자체가 아님",
+  "review_state": "Root_reviewed_owned_product_session_v1",
+  "scope": "casting-api14",
+  "CPU_processors": 2,
+  "private_Job_MiB": 8192,
+  "automatic_query": false,
+  "automatic_install": false,
+  "parent_SSH": false,
+  "source_pins": "이 공개 후보/ownership/process_runner/전용 launcher/원 Casting verifier를 포함한 실제 검토 closure 3핀 목록",
+  "base_freeze": "원 API14 Root-source-freeze-v14-v2.json 36fcfe73.../16895B 정확3핀",
+  "supplement": "Root_reviewed_product_submission_composition_v1·scope casting-api14·cancellation_enabled true·functional_engine_registration 필수",
+  "query_registration": "Root_reviewed_frozen·finite_Casting_API14_functional_cancel_and_distinct_photo_v1·원84source prefix+새4source·원API12 history 유지",
+  "functional_budget": "기존 Root 기능 예산: max_new_query_attempts=2/max_new_backbone_forwards=2/no_automatic_retry=true; parent가 추가 권한을 주지 않음",
+  "external_assets_metadata": "private 실제 자산 준비 영수증 3핀; scope casting-api14/ready_for_reviewed_scope true; 현재 원격 자원 입장을 대체하지 않음",
+  "remote_owner": "원 고정 UID1015/cwd prefix/GPU를 실제 verifier pin과 대조",
+  "data_dir": "runtime/casting-head512-image-api-v12/<기존 또는 새 저장소>",
+  "out_dir": "runtime/product-owned-sessions-v1/<새 canonical UUID>",
+  "port": "Root가 지정한 사용하지 않는 loopback 포트"
+}

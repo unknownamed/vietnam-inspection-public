@@ -1,0 +1,17 @@
+{
+  "id": "worldautosteel-cutting",
+  "publisher": "WorldAutoSteel",
+  "title": "Cutting, Blanking, Shearing & Trimming",
+  "display_title": {
+    "ko": "절단·블랭킹·전단·트리밍",
+    "vi": "Cắt, đột phôi, cắt cơ học và xén mép"
+  },
+  "source_url": "https://ahssinsights.org/forming/cutting/cutting-blanking-shearing-trimming/",
+  "supporting_section": "Cut Edge Quality; Cutting Clearances: Burr Height and Tool Wear",
+  "accessed_on": "2026-10-15",
+  "original_language": "en",
+  "summary": {
+    "ko": "연강판에서는 금형 마모와 간극 증가에 따라 버 높이가 증가할 수 있습니다. 고강도 강판은 버 높이만으로 절단면 품질을 판단하기 어렵습니다.",
+    "vi": "Ở thép cacbon thấp, mài mòn và khe hở khuôn tăng có thể làm ba via cao hơn. Với AHSS, cần đánh giá cả chất lượng mép cắt."
+  }
+}

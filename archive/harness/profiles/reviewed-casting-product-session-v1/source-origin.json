@@ -1,0 +1,32 @@
+{
+  "scope": "source-only provenance; originals never imported by public launcher",
+  "source_origins": [
+    {
+      "source": "qa-output/product-roi-followup-2026-10-18-v1/run-owned-api14-display-session-v3.py",
+      "sha256": "605750611cb42655e38e7762f032eb94272aa86c0fed69003924cf0ec37e4a9e"
+    },
+    {
+      "source": "qa-output/wait-surface-patch-head-tail380-and-score-once-v2.py",
+      "sha256": "aa6a60670c5ee672f643580c0a044e8c59d593e436a60e257d1f441ce343cc54"
+    }
+  ],
+  "exact_function_source_SHA256": {
+    "closed": "1df56728c52389aacf148dfd548f42ccb20c112e6d6c13399091be6b76292b96",
+    "listener_pids": "4164526270c2c2556615e5a33c84ebb644b372383f71a675685f1e7931dbe07b",
+    "original_pid_absent": "74f4a69110674d2b0a21bb695a2eabcd8d1352bc1e8d88205f39508f7260c1e2",
+    "owned_listener_identity": "921130df2720be89fc99ac2520c84d468633fff93c08adc9408a0eddba9e4425",
+    "bind_owned_CPU_two_processors": "752aa9e4d0a745d408e0cb7ec85cabf1cca06179d7d9acb5f28bc6b6ffbe7833"
+  },
+  "복사_공개_소유_경계": {
+    "path": "profiles/reviewed-product-session-v7/run-owned-product-session-v1.py",
+    "sha256": "140100675f4e10a6ed69239dd3096727952078f78e96e690a84e7a3ddd6c06b6"
+  },
+  "Casting_변경": [
+    "단일 Casting scope와 전용 launcher만 허용",
+    "원 manual_roi_identity/inspections document와 store/images/id.png SHA로 묶음",
+    "원 Casting broker/server_binding/server_cohort/operator_request/prepared spec 검증",
+    "원2audit UID/start/cwd/PGID/cgroup·snapshotGPU 잔여없음 확인; runtime 원flag분리",
+    "Thread 전용 preentry ghost 및 Thread 등록/예산/history를 사용하지 않음",
+    "실행된 최초 후보 SQLite close 실패는 보존, v2에서 contextlib.closing 명시"
+  ]
+}

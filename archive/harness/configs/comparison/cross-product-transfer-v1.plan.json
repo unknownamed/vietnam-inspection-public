@@ -1,0 +1,47 @@
+{
+  "GT_contract": {
+    "bbox_proxy_if_used": "explicitly_derived_proxy_separate_from_native_bbox_or_instance_claims",
+    "company_ROI_not_GT": true,
+    "do_not_pool_mask_metrics_with_SoliDAIR_bbox_GT": true,
+    "image_FN_normalFP_separate_from_localization": true,
+    "localization_primary": "native_semantic_mask_metrics; box detections may be rasterized with an explicitly fixed original-coordinate rule and identified as box-derived masks",
+    "no_implicit_connected_component_instance_labels": true,
+    "official_image_normal_abnormal_labels_preserved": true,
+    "official_masks_are_semantic_masks_not_instance_bbox_GT": true
+  },
+  "actual_inference_or_training_started": false,
+  "already_exposed_public_paper_examples_and_legacy_3CAD_TEST_must_be_separately_recorded": true,
+  "datasets_under_source_and_terms_review": [
+    "MPDD_bracket_categories",
+    "3CAD_Aluminum_Middle_Frame",
+    "3CAD_Camera_Cover"
+  ],
+  "execution_preconditions": [
+    "official terms verified",
+    "fixed per-cohort membership and label mapping before TEST pixels",
+    "existing model bundle and policy pinned",
+    "fresh independent resource admission without disturbing SoliDAIR",
+    "owned process and cleanup protections"
+  ],
+  "factory_or_all_product_qualification": false,
+  "first_stage_additional_TRAIN_updates": 0,
+  "first_stage_models": "available_valid_frozen_candidates_with_unchanged_weights_preprocessing_native_policy_and_class_agnostic_defect_interpretation",
+  "fixed_cohort_before_predictions": "per_dataset_product stratified normal/abnormal sampled by salted opaque file-ID order, with category counts and image/label SHA pinned after metadata-only inventory",
+  "inference_limit_first_stage_per_dataset": 48,
+  "may_inspect_official_TEST_after_per_cohort_membership_and_source_role_are_pinned": true,
+  "model_pretraining_global_contamination": "unknown unless specific provenance is available",
+  "model_specific_TRAIN_and_prior_exposure_overlap_must_be_recorded": true,
+  "never_promote_observed_TEST_or_results_to_unused_FINAL": true,
+  "no_new_model_family": true,
+  "normal_registration_for_anomaly_models_is_adaptation_not_zero_shot": true,
+  "original_SoliDAIR_TRAIN_DEV_and_all_active_jobs_preserved": true,
+  "post_stage_adaptation": "only promising needed candidates on original TRAIN or explicitly separated adaptation portion; pre/post and evaluation layer separate",
+  "purpose": "predeclare_new_product_transfer_development_role_before_TEST_pixels_and_model_outputs",
+  "recorded_at_UTC": "2026-10-16T22:17:20.007160+00:00",
+  "role": "exposed_cross_product_development_transfer",
+  "same_dataset_same_photo_GT_score_contract_for_all_compared_models": true,
+  "sampling_salt": "mnc-cross-product-transfer-screen-v1",
+  "schema_version": 1,
+  "selection_basis": "reference geometry inspection-area and acquisition conditions only; not model outcomes",
+  "source_licenses_and_official_splits_must_be_verified_before_registration": true
+}

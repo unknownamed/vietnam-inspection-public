@@ -1,0 +1,254 @@
+{
+  "bbox_target90percent_on_MPDD_or_Casting": "unmeasured_no_native_instance_GT",
+  "candidate_search": {
+    "bounded_existing_candidate_comparison_closed": true,
+    "next": "selected_7B_actual_normal_bank_query_product_connection_and_one_cause_at_a_time_bounded_improvement",
+    "no_additional_comparison_trial_is_selection_prerequisite": true,
+    "no_routine_new_family_or_all_candidate_retraining": true,
+    "reconsider_only_on": "new_substantive_team_source_or_qualified_performance_limit_evidence"
+  },
+  "current_product": {
+    "DINO7B_UI_or_API_connected": false,
+    "DINO_L_metadata_and_new_query_adapter_drafts": "preserved_not_claimed_actual_execution",
+    "KO_VI_ROI_reports_bundle": "preserved",
+    "changed": false,
+    "model": "RT-DETR-R18_product1000"
+  },
+  "exposure_scope": "already_exposed_public_DEV_and_normal_per_product_adaptation_not_unused_FINAL_or_factory_data",
+  "factory_or_all_products_qualified": false,
+  "goals": {
+    "bytes": 2205,
+    "path": "configs/evaluation/product-development-targets-v2.json",
+    "sha256": "f66e3f416595bfe60eb0c8748d6dd74a1801c2240269322cbcc9d51b78efb7d4"
+  },
+  "goals_met": false,
+  "image_target_counts_Casting": false,
+  "image_target_counts_MPDD": false,
+  "precision": "BF16_backbone_FP32_L2_features_and_exact_similarity_TF32_disabled",
+  "previous_selection": {
+    "bytes": 5901,
+    "path": "configs/comparison/development-focus-v2.json",
+    "sha256": "7c9b608e28f64c64fcba8926580e342ea131c092e99fa0e1d82f20bda4107ad5"
+  },
+  "previous_selections_and_all_assets_preserved": true,
+  "qualified_profiles": {
+    "Casting": {
+      "DEV": 32,
+      "bank": {
+        "byte_order": "little",
+        "bytes": 536870912,
+        "dtype": "float32",
+        "format": "raw_FP32_little_endian_row_major",
+        "sha256": "710a02aebbca4efe5a0f3ea8a0635ef4879a5768d2acc86065763f5dda3f3644",
+        "shape": [
+          32768,
+          4096
+        ]
+      },
+      "cut_rule": "CAL64_maximum_positive_strictly_greater_ties_normal",
+      "factory_qualified": false,
+      "image_AUROC": 0.98046875,
+      "image_counts": {
+        "fn": 2,
+        "fp": 0,
+        "tn": 16,
+        "tp": 14
+      },
+      "image_cut": 0.1622229814529419,
+      "location_GT": "not_provided",
+      "native_size": [
+        512,
+        512
+      ],
+      "normal_CAL": 64,
+      "normal_REF": 32,
+      "normal_cohort": {
+        "bytes": 131347,
+        "path": "qa-output/r18-casting-normal-adaptation-v1/cohort.json",
+        "sha256": "442b899ae568f73e85d22ebe95336d1e1f5afa4ddd373dd623d70d4175240fce"
+      },
+      "normal_denominator": 16,
+      "patch_grid": [
+        32,
+        32
+      ],
+      "positive_denominator": 16,
+      "result": {
+        "bytes": 21459,
+        "path": "qa-output/dino-7B-casting-normal-reference-v1/Root-score-v1.json",
+        "sha256": "ff64ed80a7f76dfb818d6a4cf635b3682d434f7922663d542fb56750196b65e7"
+      },
+      "semantic_localization": null,
+      "type_metrics": null,
+      "wall_seconds": 240.89100000000326
+    },
+    "MPDD": {
+      "DEV": 32,
+      "bank": {
+        "byte_order": "little",
+        "bytes": 2147483648,
+        "dtype": "float32",
+        "format": "raw_FP32_little_endian_row_major",
+        "sha256": "f816e726a32f9febd9d0d301bf913a9ad7fb76b7692ca4c14f616b2f1ae583c5",
+        "shape": [
+          131072,
+          4096
+        ]
+      },
+      "cut_rule": "CAL64_maximum_positive_strictly_greater_ties_normal",
+      "factory_qualified": false,
+      "image_AUROC": 0.96875,
+      "image_counts": {
+        "fn": 6,
+        "fp": 0,
+        "tn": 16,
+        "tp": 10
+      },
+      "image_cut": 0.3078162670135498,
+      "location_GT": "original_semantic_mask_only",
+      "native_size": [
+        1024,
+        1024
+      ],
+      "normal_CAL": 64,
+      "normal_REF": 32,
+      "normal_cohort": {
+        "bytes": 165215,
+        "path": "qa-output/dino-L-mpdd-normal-reference-v1/cohort.json",
+        "sha256": "dfce4000229147b6bd29e93074e5a43cb089cd03b2b72966108c2804416271cd"
+      },
+      "normal_denominator": 16,
+      "patch_grid": [
+        64,
+        64
+      ],
+      "positive_denominator": 16,
+      "result": {
+        "bytes": 32594,
+        "path": "qa-output/dino-7B-mpdd-normal-reference-v1/Root-score-v1.json",
+        "sha256": "4a20a027f2df93dcb73281964de3bd898b2d67e4233f06945d1751c69f1118d0"
+      },
+      "semantic_localization": {
+        "GT_pixel_recall": 0.2629092860976919,
+        "GT_rule": "supplier_nonzero_pixels;normal_empty_mask",
+        "bbox_instance_GT_or_connected_component_metrics_claimed": false,
+        "defect_type_accuracy_measured": false,
+        "mean_positive_mask_IoU": 0.20010494634428225,
+        "native_grid": [
+          1024,
+          1024
+        ],
+        "native_pixels_per_patch": [
+          16,
+          16
+        ],
+        "normal_pixel_area": 16777216,
+        "normal_positive_pixel_fraction": 0.0,
+        "normal_positive_pixels": 0,
+        "pixel_counts": {
+          "fn": 6866,
+          "fp": 1903,
+          "tp": 2449
+        },
+        "pixel_precision": 0.5627297794117647,
+        "positive_images": 16,
+        "raw_grid": [
+          64,
+          64
+        ],
+        "representation": "thresholded_raw_DINO_distance_patch_map_nearest_binary_to_native_supplier_mask",
+        "rule": "raw_patch_distance_strictly_above_same_CAL64_image_cut_then_nearest_binary_to_native1024"
+      },
+      "type_metrics": null,
+      "wall_seconds": 740.7960000000021
+    }
+  },
+  "resource_scope": {
+    "20GiB_allocator_context1GiB_global_reserve8GiB": "current_profile_not_user_universal_limit",
+    "current_qualified": "lab_GPU3_shared_others_first_CPU4_privateRAM32GiB",
+    "local_GPU_12GiB_direct_7B_not_qualified": true,
+    "metadata_or_plan_is_not_actual_inference": true,
+    "owned_lifecycle_and_cleanup_required": true
+  },
+  "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+  "schema_version": 1,
+  "selected_at_UTC": "2026-10-17T07:19:35.920756+00:00",
+  "selected_family": "DINOv3",
+  "selected_method": "frozen_official_backbone_normal_reference_exact_cosine_nearest_patch",
+  "selected_model_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "selection_basis": {
+    "Casting_same_REF_CAL_DEV": {
+      "7B": {
+        "fn": 2,
+        "fp": 0,
+        "tn": 16,
+        "tp": 14
+      },
+      "L": {
+        "fn": 4,
+        "fp": 0,
+        "tn": 16,
+        "tp": 12
+      },
+      "PatchCore": {
+        "fn": 15,
+        "fp": 0,
+        "tn": 16,
+        "tp": 1
+      },
+      "R18product1000": {
+        "fn": 8,
+        "fp": 0,
+        "tn": 16,
+        "tp": 8
+      },
+      "S2b": {
+        "fn": 8,
+        "fp": 0,
+        "tn": 16,
+        "tp": 8
+      }
+    },
+    "MPDD_same_REF_CAL_DEV_raw_semantic_geometry": {
+      "7B": {
+        "GT_pixel_recall": 0.2629092860976919,
+        "fn": 6,
+        "fp": 0,
+        "mIoU": 0.20010494634428225,
+        "pixel_precision": 0.5627297794117647,
+        "tn": 16,
+        "tp": 10
+      },
+      "L": {
+        "GT_pixel_recall": 0.23853998926462694,
+        "fn": 6,
+        "fp": 0,
+        "mIoU": 0.15860750976042484,
+        "pixel_precision": 0.4822048611111111,
+        "tn": 16,
+        "tp": 10
+      }
+    },
+    "SoliDAIR": {
+      "7B_normal_reference": "unmeasured",
+      "L_normal_reference_and_S2b_same32": "TP0_FN12_FP0_TN20_bbox0of20",
+      "no_universal_all_products_winner_claimed": true,
+      "retained_R18product1000_same32": {
+        "bbox_matched": 13,
+        "displayed_boxes": 55,
+        "fn": 0,
+        "fp": 4,
+        "original_bbox_GT": 20,
+        "tn": 16,
+        "tp": 12
+      }
+    },
+    "existing_DFINE_FRCNN_PatchCore_R18_autonomous_results": "retained_valid_comparison_documents_reused_no_retraining_or_raw_result_recalculation",
+    "not_an_arbitrary_average_across_products": true,
+    "performance_priority": "better_Casting_detection_and_all_three_same_MPDD_semantic_location_metrics;not_processing_time_priority"
+  },
+  "selection_id": "development-focus-v3",
+  "state": "selected_development_focus_not_operational_qualification",
+  "type_macroF1": "unmeasured",
+  "weight_bundle_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45"
+}

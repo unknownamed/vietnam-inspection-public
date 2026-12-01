@@ -1,0 +1,1384 @@
+{
+  "schema_version": 2,
+  "profile": "r18-portable-development-v1",
+  "state": "SOURCE_PREPARED_PENDING_ROOT_REVIEW_NOT_FROZEN",
+  "derived_from": {
+    "path": "configs/distribution/r18-development-bundle-v1.plan.json",
+    "sha256": "f5aef7a7200c747de76afdae3e3ba3a84c3bd6aaed722771013745b6f0043a29"
+  },
+  "source_roots": {
+    "project": ".",
+    "original_project": "../하네스 베트남",
+    "official_source": "../하네스 베트남/runtime-models/rtdetr-v2-r18-candidate-2026-10-14/official-source"
+  },
+  "files": [
+    {
+      "source_root": "project",
+      "source": "mnc_harness/__init__.py",
+      "source_bytes": 100,
+      "source_sha256": "77372cdb1edaaf7e62ef46d5878ae7679b3c2362545fb6309cb6abc71c9ce520",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/__init__.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/catalog.py",
+      "source_bytes": 2858,
+      "source_sha256": "0aeab7fefe283bfc97b5fb1a2442567e2877ea8390c853b47385f16b606f1422",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/catalog.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/contracts.py",
+      "source_bytes": 6518,
+      "source_sha256": "b968a1eb1a70f84986d210fc3b36bf4a1a14abb8de2853c0fdd835ff5f414e5b",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/contracts.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/knowledge.py",
+      "source_bytes": 12184,
+      "source_sha256": "3623e681fbcc32fc70de11fb00bd8cd9a96afc75a5fa118469c9f58d2ac4d362",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/knowledge.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/reports.py",
+      "source_bytes": 11161,
+      "source_sha256": "7668ffa0766593d4015002ff4440e63f105f59669b32c0f2024220e11c76cf5b",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/reports.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/storage.py",
+      "source_bytes": 13283,
+      "source_sha256": "e7c7ee790618c70f57eb31ab99bbf04505f7e196a730fb9c4a7a68f86fc29a7f",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/storage.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/operator_api.py",
+      "source_bytes": 10157,
+      "source_sha256": "8cf2866b9d7a99a0ad86384b66bcfee4e817fd87fc271c08494e07baa33b3441",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/operator_api.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/manual_roi.py",
+      "source_bytes": 20240,
+      "source_sha256": "2d12d372fcd71b9c17314bc0959889b9eb4c833739e50905375c059a7864ec05",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/manual_roi.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/manual_roi_api.py",
+      "source_bytes": 7903,
+      "source_sha256": "6b42bc832f4510345262ca475ab41079ba2bc84a3b05bcd3f8b4082c7928cbe6",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/manual_roi_api.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/roi_inspection_provider.py",
+      "source_bytes": 24676,
+      "source_sha256": "213b0c77a11a96a8e4e0f35112b2f058b69f53a8e366098443319a7ca6ce270e",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/roi_inspection_provider.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/roi_inspection_api.py",
+      "source_bytes": 8670,
+      "source_sha256": "3c7e26ad23a65647ba92a8ff43689438317bdd07402e3e3d6b773e8ab63f52f0",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/roi_inspection_api.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/operator_store.py",
+      "source_bytes": 18121,
+      "source_sha256": "76b4f93783253811e76442db960acf85fc0cabbe1e92ec2c1a9b23cdf4fdff1c",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/operator_store.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/dfine_operator_contract.py",
+      "source_bytes": 6531,
+      "source_sha256": "81bf59d4bd7b48709ebccc1bcb4d17ff2adec46ab41f5d85e54a607ca45cfe59",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/dfine_operator_contract.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/model_port.py",
+      "source_bytes": 4329,
+      "source_sha256": "29c7c117c61d9e9fd9f0e2640f51bbbf85e675be25aff75d014a87938391e0a0",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/model_port.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/process_runner.py",
+      "source_bytes": 25348,
+      "source_sha256": "320e9d40174fde5062920100ad7a49206dc35ad654323da05d08a379f8d55fe6",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/process_runner.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/adapters/__init__.py",
+      "source_bytes": 81,
+      "source_sha256": "376e35761aea5a0b755d92ea959abb06afa609341ecafccf0d2e7325a122306c",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/adapters/__init__.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/adapters/rtdetr.py",
+      "source_bytes": 15813,
+      "source_sha256": "9f2c58ccdbbb60f54495fa2bc1f330abe1a2750cf08f3b92a0f0397e40b6f8dc",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/adapters/rtdetr.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/adapters/rtdetr_worker.py",
+      "source_bytes": 11981,
+      "source_sha256": "fee97c91ee47c22ad57440b5efb623550a0041e3c5fa4c09be5ed971c927e058",
+      "role": "runtime_source",
+      "bundle": "mnc_harness/adapters/rtdetr_worker.py"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/manual_roi_static/index.html",
+      "source_bytes": 5454,
+      "source_sha256": "31d397f9f263501e342f160d59c47c9fd84b1e2c24c01bc6f7e3e4ff5c5079f4",
+      "role": "KO_VI_UI",
+      "bundle": "mnc_harness/manual_roi_static/index.html"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/manual_roi_static/manual-roi.js",
+      "source_bytes": 19653,
+      "source_sha256": "cc45ecab36553cf5e852d93d8bf4325ad2a6fd504a5c3fdf326a1c10a49b6a40",
+      "role": "KO_VI_UI",
+      "bundle": "mnc_harness/manual_roi_static/manual-roi.js"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/manual_roi_static/manual-roi.css",
+      "source_bytes": 4218,
+      "source_sha256": "d1e44bef029647a6f925169343d872d354173532039600065bf472e1149302e6",
+      "role": "KO_VI_UI",
+      "bundle": "mnc_harness/manual_roi_static/manual-roi.css"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/roi_inspection_static/provider-overlay.js",
+      "source_bytes": 9657,
+      "source_sha256": "bb003b081b656d8c45981d8c2393f0142cbe7c0d553465e6397b9ed2924ee2c4",
+      "role": "KO_VI_UI",
+      "bundle": "mnc_harness/roi_inspection_static/provider-overlay.js"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/static/styles.css",
+      "source_bytes": 28958,
+      "source_sha256": "13a6cead7b5d64b97f2550fe4dbfefad0846f26ab1a12f36a58be8e60f9cd6cf",
+      "role": "KO_VI_UI",
+      "bundle": "mnc_harness/static/styles.css"
+    },
+    {
+      "source_root": "project",
+      "source": "configs/knowledge/manifest.json",
+      "source_bytes": 10619,
+      "source_sha256": "3fd2376d0fc81d07e460f6cd4364592b599f914fef4c61100d718dc3f391567e",
+      "role": "knowledge_manifest",
+      "bundle": "configs/knowledge/manifest.json"
+    },
+    {
+      "source_root": "project",
+      "source": "configs/knowledge/sources/worldautosteel-tooling.json",
+      "source_bytes": 755,
+      "source_sha256": "c061d7c871f9c25a20784218b468c4872b437ac3fac64ec2285f22702a7a0db0",
+      "role": "curated_public_reference_snapshot",
+      "bundle": "configs/knowledge/sources/worldautosteel-tooling.json"
+    },
+    {
+      "source_root": "project",
+      "source": "configs/knowledge/sources/worldautosteel-cutting.json",
+      "source_bytes": 902,
+      "source_sha256": "e0d2f6ae570101286faf0be4560407402993686c8587b042b5e9d7d0de0885cc",
+      "role": "curated_public_reference_snapshot",
+      "bundle": "configs/knowledge/sources/worldautosteel-cutting.json"
+    },
+    {
+      "source_root": "project",
+      "source": "configs/knowledge/sources/twi-weld-cleaning.json",
+      "source_bytes": 939,
+      "source_sha256": "25e747b981110dea3e3864ca6eace389d63a5df6d689b5ea70eaea476ac2db1c",
+      "role": "curated_public_reference_snapshot",
+      "bundle": "configs/knowledge/sources/twi-weld-cleaning.json"
+    },
+    {
+      "source_root": "project",
+      "source": "requirements/model-runtime-cpu.lock.txt",
+      "source_bytes": 10157,
+      "source_sha256": "2018cabf2b32783ff7ccb9772ad45c677439d5b975e9003cdacf3e5ece476964",
+      "role": "locked_official_wheel_provenance",
+      "bundle": "requirements/model-runtime-cpu.lock.txt"
+    },
+    {
+      "source_root": "original_project",
+      "source": "runtime-models/rtdetr-v2-r18-candidate-2026-10-14/source-file-manifest.json",
+      "source_bytes": 23918,
+      "source_sha256": "9ca68354d189ca472d2744038f48468ac22e265f7e048c8c8bd401214e84cf6b",
+      "role": "official_upstream_inventory",
+      "bundle": "assets/upstream/source-file-manifest.json"
+    },
+    {
+      "source_root": "official_source",
+      "source": "LICENSE",
+      "source_bytes": 11357,
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "role": "official_license",
+      "bundle": "assets/upstream/source/LICENSE"
+    },
+    {
+      "source_root": "official_source",
+      "source": "README.md",
+      "source_bytes": 8247,
+      "source_sha256": "599e90b38354c7c5cb7f7f1679454fd0537a608b5feab5703210ba79353f30c9",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/README.md"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/Dockerfile",
+      "source_bytes": 173,
+      "source_sha256": "b70f9c9f822e10e71a419f6cf11b6b820cd6498d0509f4d0021cee5dc3fc1abb",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/Dockerfile"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/README.md",
+      "source_bytes": 9072,
+      "source_sha256": "43c4b95deb8976111cf75129cb8bea38a678b82038eb3c4f7a99be1ed130ec93",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/README.md"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/dataset/coco_detection.yml",
+      "source_bytes": 933,
+      "source_sha256": "bdf466fa99c3e3e3fcdecb7ba8eba0e61df9f713c1871a84f5fd1c81b0fd8794",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/dataset/coco_detection.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/dataset/voc_detection.yml",
+      "source_bytes": 702,
+      "source_sha256": "fb21d8e20c9d7fac16852b6cddd3b71132e4970d5b368bb9b9225fd86d530be8",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/dataset/voc_detection.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/include/dataloader.yml",
+      "source_bytes": 946,
+      "source_sha256": "a0be3bdadfd51193643cc968c58e2ecad1608c1a236986eec8db38eb13d87076",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/include/dataloader.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/include/optimizer.yml",
+      "source_bytes": 611,
+      "source_sha256": "aa4a3e26c1fd9c0c3f7b9efd04c0cfd759b72863b9323bf932a24cc95ba15f36",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/include/optimizer.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/include/rtdetr_r50vd.yml",
+      "source_bytes": 1224,
+      "source_sha256": "12366cc52da8468d143dd594ed37f5bc86077b34a8193f1f3d7a478233f9d05b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/include/rtdetr_r50vd.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/readme.md",
+      "source_bytes": 5648,
+      "source_sha256": "b8eeea78be3330bd87bb5a968af3e506d67442f7ef9ac9e64559046b159e7371",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/readme.md"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/rtdetr_r101vd_6x_coco.yml",
+      "source_bytes": 621,
+      "source_sha256": "671b71559d1ddb38ab66904be55ed2c9ede47625f60e460c7eeb103a714cfad3",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r101vd_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/rtdetr_r18vd_6x_coco.yml",
+      "source_bytes": 772,
+      "source_sha256": "5d1187b7e45c4f28e6e9dc270b6e335f104bf7d569150886d81f3f694a5f0bd5",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r18vd_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/rtdetr_r34vd_6x_coco.yml",
+      "source_bytes": 772,
+      "source_sha256": "be6bdd2d34fee69424ef8f6fc0407ba155c8b4e6895c17fb34e9eb6e819dffa6",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r34vd_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/rtdetr_r50vd_6x_coco.yml",
+      "source_bytes": 211,
+      "source_sha256": "769366a19629de02d400ab7842ee9fc239e1aea859cad23a66f040a7174aca53",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r50vd_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetr/rtdetr_r50vd_m_6x_coco.yml",
+      "source_bytes": 579,
+      "source_sha256": "2c633c6747cbe47b43a62162e18e9ec18056eb6bfc809c20d2603eb16bd8696d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r50vd_m_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/include/dataloader.yml",
+      "source_bytes": 1185,
+      "source_sha256": "a3d5a204c8de2b05a29228422c4e865113ad6c87c0b4a7e6c1d21dccd884442b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/include/dataloader.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/include/optimizer.yml",
+      "source_bytes": 514,
+      "source_sha256": "30bc23da028bf8c451ad46f1800c40864e364403f6eb0ea95394d7cce465fc3a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/include/optimizer.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/include/rtdetrv2_r50vd.yml",
+      "source_bytes": 1370,
+      "source_sha256": "57b7fe0920b8c3046f66981f503045023ec68cff0148c88caf7b1e40c9b117c4",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/include/rtdetrv2_r50vd.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_h_6x_coco.yml",
+      "source_bytes": 761,
+      "source_sha256": "b36d195be0a31199aae50dac94d0cfce2e23dc7f0225dcb5bc9c8a563b69cd8d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_h_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_l_6x_coco.yml",
+      "source_bytes": 611,
+      "source_sha256": "2ad81af7064ca9abf59e384815cd7e62a5094a9af271853463a2297cc8abd966",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_l_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_x_6x_coco.yml",
+      "source_bytes": 738,
+      "source_sha256": "a970ca550e0e5114b45d323e64e626fedf7ebd6bad07d55850b9f4f7dbe570f3",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_x_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r101vd_6x_coco.yml",
+      "source_bytes": 626,
+      "source_sha256": "b16c4a1199940c0101c6f2e59cd1f39fe0503a8bae571e9611e0b3e1800e3f47",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r101vd_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_coco.yml",
+      "source_bytes": 643,
+      "source_sha256": "93182eb778c58346e31b947dec4cb7e673373d3d93210d271a10cc1c6043a1e9",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_voc.yml",
+      "source_bytes": 664,
+      "source_sha256": "e33604db25c7a2511d38373799da9ca93776e5e9e9d3abed826dc3fbc7330b26",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_voc.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_dsp_3x_coco.yml",
+      "source_bytes": 792,
+      "source_sha256": "cfe70c6e00d2b4173d1665d753768d3d2778237d59729569c39d3fcc24b80658",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_dsp_3x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_sp1_120e_coco.yml",
+      "source_bytes": 671,
+      "source_sha256": "bc83d5cd5f4ff93da89b983e8b546777d2fe75978c6c1e705490b92864e239fd",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_sp1_120e_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_sp2_120e_coco.yml",
+      "source_bytes": 671,
+      "source_sha256": "31d11a06fcf395c7363fa341ab5134e77ebb604b1e53d281b7333eb35bfc0e59",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_sp2_120e_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_sp3_120e_coco.yml",
+      "source_bytes": 671,
+      "source_sha256": "ed08462e472193aae00795b55fcefef73261785f27407bb245267416dd87e657",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_sp3_120e_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r34vd_120e_coco.yml",
+      "source_bytes": 908,
+      "source_sha256": "4e3abd582539c42f9d13144233d99409934df2b2d5379db4d15c48fc1fc63d61",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r34vd_120e_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r34vd_dsp_1x_coco.yml",
+      "source_bytes": 1037,
+      "source_sha256": "6a0c1200f28fc73679fb03f7c263392ea77e8df712cf2f806dbccca373fd9bc6",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r34vd_dsp_1x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_6x_coco.yml",
+      "source_bytes": 473,
+      "source_sha256": "f5c2f8a5fbd4748fe8b9e1cee33879b035a801726583e64c0c27dcd8d7fa1e20",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_6x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_dsp_1x_coco.yml",
+      "source_bytes": 494,
+      "source_sha256": "c7feb4f481bdc822fa89c7e8652d0024084c6bd1fa40dd024062c225c5641e32",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_dsp_1x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_m_7x_coco.yml",
+      "source_bytes": 702,
+      "source_sha256": "d3fa48a084b4bd55bb478f21d1db8e4aa3aad836e38045b511b1a7e004f3c0de",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_m_7x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_m_dsp_3x_coco.yml",
+      "source_bytes": 835,
+      "source_sha256": "a992e4d4877d739ec567f26b65a9fbb70780d02f7c100c5a56065919f59d136c",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_m_dsp_3x_coco.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/configs/runtime.yml",
+      "source_bytes": 234,
+      "source_sha256": "1b7c050257197e06f69049e0a27b9ea734e175a998a1655c9ad83ed124876e2d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/configs/runtime.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/dataset/readme.md",
+      "source_bytes": 83,
+      "source_sha256": "ae9e83e1dde81cdab03513482e2e77fee7652de63a5330c51d0efd754e57090d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/dataset/readme.md"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/docker-compose.yml",
+      "source_bytes": 496,
+      "source_sha256": "4dd0e451d7013fbe4800d3f6e3b253937da49babbf1026cb251aabb410d3f354",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/docker-compose.yml"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/references/deploy/readme.md",
+      "source_bytes": 14,
+      "source_sha256": "419063ae4ba95cc1cc315ac3779ea801367f601c71e4478d191234766f07b03e",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/references/deploy/readme.md"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/references/deploy/rtdetrv2_onnxruntime.py",
+      "source_bytes": 1549,
+      "source_sha256": "49b2be51d55203974e796bf36d612eee91b18f981050d49ef9f8e96e20487bda",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/references/deploy/rtdetrv2_onnxruntime.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/references/deploy/rtdetrv2_openvino.py",
+      "source_bytes": 124,
+      "source_sha256": "85c4667f375be74e2d87003d035fbaca13c56fedbaba13458933e9dfd6000bcc",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/references/deploy/rtdetrv2_openvino.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/references/deploy/rtdetrv2_tensorrt.py",
+      "source_bytes": 10831,
+      "source_sha256": "6916f6c0d6bded0ab76a7ee3b40b208772d1307afa204d032a80f7f372e22fa9",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/references/deploy/rtdetrv2_tensorrt.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/references/deploy/rtdetrv2_torch.py",
+      "source_bytes": 2412,
+      "source_sha256": "2c9b2a545874efa9a1830034699fae7925ea9e7428157a0157a91eaac3186568",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/references/deploy/rtdetrv2_torch.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/requirements.txt",
+      "source_bytes": 124,
+      "source_sha256": "5f0ac591ca11306ce41ad51d012ada4a27c63c627e0fc205d2375bd30f063ef6",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/requirements.txt"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/__init__.py",
+      "source_bytes": 154,
+      "source_sha256": "b2cc58fbd3d05d7f4c0b2cf2a7653ab80d72f2627eef0ba1373d2025a7e6977f",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/core/__init__.py",
+      "source_bytes": 206,
+      "source_sha256": "2c9bf5ec2d0ea54f5ff738691b60a865bfa7b4f3ead1cb0db23afbf0ee7aedf1",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/core/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/core/_config.py",
+      "source_bytes": 9123,
+      "source_sha256": "0fad282eaadb6e16e1a805987a7e629ded2e0b125a52e84d5890bcce325304a6",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/core/_config.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/core/workspace.py",
+      "source_bytes": 5529,
+      "source_sha256": "968b302b474f30561b853032081810a8d1cdd9bfd6249e2216f5def9d24e57f4",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/core/workspace.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/core/yaml_config.py",
+      "source_bytes": 6736,
+      "source_sha256": "4877886fc1e440987e19c328ca95baf5ae23540b6ff907307a9e99227f590d82",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/core/yaml_config.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/core/yaml_utils.py",
+      "source_bytes": 3085,
+      "source_sha256": "22c9808a52c1c19f8037442468d00cc289442a202368e740321b8b57063dd81a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/core/yaml_utils.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/__init__.py",
+      "source_bytes": 473,
+      "source_sha256": "f20570f96778c5e91e50d1f5b374a490dbfc8dfa9442ac303cacf33a7adf5f64",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/_misc.py",
+      "source_bytes": 2528,
+      "source_sha256": "52e7bb581057c8f65d77a26b56203c61c8789f40c9f18d9d2aafada03c69e7a6",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/_misc.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataloader.py",
+      "source_bytes": 2937,
+      "source_sha256": "3159fbb487fc3c5eede0f6773a0e981e0158d571ff4619fd86c2f58b93acc89e",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataloader.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/__init__.py",
+      "source_bytes": 460,
+      "source_sha256": "018308935b1fde2828f9aa31e9d11de41095dfb08b3d55319976f5fc83372567",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/_dataset.py",
+      "source_bytes": 650,
+      "source_sha256": "a8fc180cd47d7f6814b46f9adde14d16629a4eb7bc9c1415f1d2991407c4d31e",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/_dataset.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/cifar_dataset.py",
+      "source_bytes": 507,
+      "source_sha256": "db337b701edd46d26fd7446b2f7feaa8488e9c5aace3f4c90029ac0c6dd25a0b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/cifar_dataset.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/coco_dataset.py",
+      "source_bytes": 7820,
+      "source_sha256": "81df510b22906869bd6b9324dbdba2286d217daa292b026ec4f6950247cd9bf7",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/coco_dataset.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/coco_eval.py",
+      "source_bytes": 618,
+      "source_sha256": "418137810813aa6e2d3ff4b0c9964c181d8923e381526da7cd10ed16154fb006",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/coco_eval.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/coco_utils.py",
+      "source_bytes": 6803,
+      "source_sha256": "33e0fac3274ac254aeb05284ab473724a8b002209e9e2d38100d6cd8cfde7e66",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/coco_utils.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/voc_detection.py",
+      "source_bytes": 2855,
+      "source_sha256": "6bfa5a2b875a6bebb05541ec568df5c9b236335bcd3253cb19bd65a42342287b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/voc_detection.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/dataset/voc_eval.py",
+      "source_bytes": 163,
+      "source_sha256": "86badc1a8d805811ea553c7c0ab1322b8441ace26cf6b2924c79d14d471efc97",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/dataset/voc_eval.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/transforms/__init__.py",
+      "source_bytes": 384,
+      "source_sha256": "2583fd076e3531c4c2baae0d06ec4e8ef5c5ff7e284f610a49c518dfa1d09a83",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/transforms/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/transforms/_transforms.py",
+      "source_bytes": 4725,
+      "source_sha256": "64a2a28e5653b0f8f2f6c94ebed36f679199103680c2e2f45c0f2b80243c9428",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/transforms/_transforms.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/transforms/container.py",
+      "source_bytes": 2778,
+      "source_sha256": "1b7e8a6215423bbd7580cc93e361685945b24667b56524bc8e39657cd96ee8fd",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/transforms/container.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/transforms/functional.py",
+      "source_bytes": 5792,
+      "source_sha256": "ca64c65a7c9d4888afc1a3cf534176562f2223ce3b98704b20591dcf60aa365d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/transforms/functional.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/transforms/mosaic.py",
+      "source_bytes": 2449,
+      "source_sha256": "555c2593ed43e57827d2dea71fe047d653b427be8750b23b18d95f6224cbc17a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/transforms/mosaic.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/data/transforms/presets.py",
+      "source_bytes": 57,
+      "source_sha256": "86b01d70b4f4a941ab262e230f3eacb395034c91905c70a7d6b4de95b69208f0",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/data/transforms/presets.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/__init__.py",
+      "source_bytes": 187,
+      "source_sha256": "21cfb511e77e56640aa669e867251bcc6306b2f5d0f1e2cf90b8fe711c057c64",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/box_ops.py",
+      "source_bytes": 2850,
+      "source_sha256": "a733c55f71300b2dc5ac8ceffd1bd03d398bdf6948a914cf9381775666e90a6d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/box_ops.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/dist_utils.py",
+      "source_bytes": 7154,
+      "source_sha256": "772746c92aeec58b74903c4ff8c6b73665dd27b7bb545c10c705e9df70f73aae",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/dist_utils.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/lazy_loader.py",
+      "source_bytes": 2211,
+      "source_sha256": "6cd831c6aa1eb13866933a21d42fa0fac3d772319120786362877b523bdf7c7d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/lazy_loader.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/logger.py",
+      "source_bytes": 7731,
+      "source_sha256": "63d5f91f1f20286d1b79a3b14eb45ef0313918d257a7458d5c13a96578ce85da",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/logger.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/profiler_utils.py",
+      "source_bytes": 1780,
+      "source_sha256": "aff51e6ccd495f5ff735e7b29cc888741fe9f6e9169920c4abca2ee357362baa",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/profiler_utils.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/misc/visualizer.py",
+      "source_bytes": 876,
+      "source_sha256": "50f9fc4d8307ffea4f854647fa7ef1ab725fad8669cb777daf65da78e2afb137",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/misc/visualizer.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/__init__.py",
+      "source_bytes": 256,
+      "source_sha256": "02c2f3587f3120f131fb0bfeeccf4f5a312d19d6824ceee4f16f1c778ea3686d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/arch/__init__.py",
+      "source_bytes": 134,
+      "source_sha256": "534787ef4341ea282b60f19dc9188733bef72326a6197e6f2b6f50d23b379492",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/arch/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/arch/classification.py",
+      "source_bytes": 969,
+      "source_sha256": "85cd129dd00203c748f0580ec4345bc0e7d2a0f2c97171e60b58349b7ea22be2",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/arch/classification.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/arch/yolo.py",
+      "source_bytes": 725,
+      "source_sha256": "1e9aff75928f1cd73f7ae77dcaf3f8841557c7ceffdb5db5cba9831bb2b3e92a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/arch/yolo.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/__init__.py",
+      "source_bytes": 403,
+      "source_sha256": "3146ee953e04576d2040db04ef45e2b0ad2c5385ec3fdf4ae1f34141cb79cc15",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/common.py",
+      "source_bytes": 2940,
+      "source_sha256": "c4721e8ace22bfd522a39fe0cf259ef528d303c49898e3ecb96fc55b88569dd4",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/common.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/csp_darknet.py",
+      "source_bytes": 6281,
+      "source_sha256": "ab3361169bb92955869c33e19a149e72728c9e77c981f0e3896170555ce761ee",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/csp_darknet.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/csp_resnet.py",
+      "source_bytes": 9120,
+      "source_sha256": "6cdcfe8646c75e317ee6436f0ce6b231be4a898c68ef0a306947faf0eb4d5eb8",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/csp_resnet.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/hgnetv2.py",
+      "source_bytes": 13541,
+      "source_sha256": "92c530ccee060f0e240ff5081336e4f7639e53f2eabe3386cd0b2a76525a279b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/hgnetv2.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/presnet.py",
+      "source_bytes": 7431,
+      "source_sha256": "7b07405d6c3e79ebb50b7940b4b235a8aacea71f1e38018f2d0ffd5b7a10afc8",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/presnet.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/test_resnet.py",
+      "source_bytes": 2697,
+      "source_sha256": "53caeaa7c74848b0dcd9d363e2f560c423ad4443d0d6a9d01462a87b1878c0a8",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/test_resnet.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/timm_model.py",
+      "source_bytes": 2112,
+      "source_sha256": "f2e8c123723898988bf9f13255ba395d339b8419e5a3046c131fb401670fe66c",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/timm_model.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/torchvision_model.py",
+      "source_bytes": 1214,
+      "source_sha256": "4aedc9442ccad8a99c0bbfefa1c75cd2e06a05e8737708a5557ea5e5f937ee99",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/torchvision_model.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/backbone/utils.py",
+      "source_bytes": 1786,
+      "source_sha256": "aba7306d02d955bd081677d1bdf90de462724b9fc1fb7a50f1cfa6830d659735",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/backbone/utils.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/criterion/__init__.py",
+      "source_bytes": 203,
+      "source_sha256": "f1588cee5218c0861dadf4a4cb68c2b956d1fb0ee00dedcdb8ce81dd328e264f",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/criterion/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/criterion/det_criterion.py",
+      "source_bytes": 7565,
+      "source_sha256": "665b01b5f3ff6172975c531e390fba92a2ea39b548f1e1cd2cad63913e57f618",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/criterion/det_criterion.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/postprocessor/__init__.py",
+      "source_bytes": 108,
+      "source_sha256": "b6c8f1a02067c0bb8468de16dc3289a0268f0ed9f53316510d791ae2316b2113",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/postprocessor/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/postprocessor/box_revert.py",
+      "source_bytes": 1777,
+      "source_sha256": "83732aff52886dced562857283a6fa53242942c9681e9e76c2448639fa6f34b0",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/postprocessor/box_revert.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/postprocessor/detr_postprocessor.py",
+      "source_bytes": 2621,
+      "source_sha256": "23b1890621b35f2f200c415bfe1a0c356a9cb06aac12716744b401a84f7befd1",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/postprocessor/detr_postprocessor.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/nn/postprocessor/nms_postprocessor.py",
+      "source_bytes": 2386,
+      "source_sha256": "db8be4d654f91fe07a1e25a03f8a02a74982494272a6284708f089903564a13c",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/nn/postprocessor/nms_postprocessor.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/optim/__init__.py",
+      "source_bytes": 137,
+      "source_sha256": "099e80bbb73915bbd6772f5f2e56a1c8e5f1d399773cf31d4bbe1c5d8d42f560",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/optim/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/optim/amp.py",
+      "source_bytes": 196,
+      "source_sha256": "e3086cdd3ddee8547ed909f9c9d0901a82e2fad73044f697d0c33a59069e088b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/optim/amp.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/optim/ema.py",
+      "source_bytes": 3221,
+      "source_sha256": "5e3a9cf725adf2557992d5002083a354d0704dec91ab7ea06dde2b54189e3d7d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/optim/ema.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/optim/optim.py",
+      "source_bytes": 565,
+      "source_sha256": "041e0a002e962a9e9c6ab3635e433549e2aabf5464995484a28051bdd1e75da7",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/optim/optim.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/optim/warmup.py",
+      "source_bytes": 1515,
+      "source_sha256": "78fdc26d44d3be3758a30b97f859270c3373755b6a325f93676846e30443be4b",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/optim/warmup.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/solver/__init__.py",
+      "source_bytes": 284,
+      "source_sha256": "95048daababeb274472ccf472824e5e8bec87fc54d8a3139a3009998d6250a6d",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/solver/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/solver/_solver.py",
+      "source_bytes": 5797,
+      "source_sha256": "71985b05f05a8052bc7e15a25341fa547bc831c5de4abfd7324ff4610101f5bd",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/solver/_solver.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/solver/clas_engine.py",
+      "source_bytes": 2400,
+      "source_sha256": "a1aaf34e271531ea6ac4b4693d97d7b1b59fab94ab097c9d2ea0005b9c400b73",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/solver/clas_engine.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/solver/clas_solver.py",
+      "source_bytes": 2608,
+      "source_sha256": "8f28be1d56a738dca44d50acc83050ae727d3fbbc2f926149a359e605e6c1c81",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/solver/clas_solver.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/solver/det_engine.py",
+      "source_bytes": 5825,
+      "source_sha256": "615bc2d5e1f8b35813230d6d00838c37a9addb64226ef6a9702ad00a03ea8915",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/solver/det_engine.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/solver/det_solver.py",
+      "source_bytes": 4880,
+      "source_sha256": "d9b70dd5012d38ff96a4be16703b8ca70e00d320f987ac55ef05c50b532697c2",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/solver/det_solver.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/__init__.py",
+      "source_bytes": 79,
+      "source_sha256": "53702f1e51e92b0c8da696bef44a2c6c1bfb825ff62d003f5f3813c696b41e70",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/__init__.py",
+      "source_bytes": 416,
+      "source_sha256": "44003b6e216de69bef6e4bd12edfa7d991b03d1c0f2ee9ff29604a0bc104c0d9",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/__init__.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/box_ops.py",
+      "source_bytes": 2655,
+      "source_sha256": "5f24d21f5e252287eb6d6de302f5840f4e120446bc858933a2dd5523a8f0aa91",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/box_ops.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/conver_params.py",
+      "source_bytes": 2659,
+      "source_sha256": "fd2b1f8cdda786ddea00af55a23de29efe160a9093a49df78c0d6e37eef77cb0",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/conver_params.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/denoising.py",
+      "source_bytes": 5794,
+      "source_sha256": "764a1e926876ba05176e6cf785edd45842dc4a68649b3b14502faf883f95da74",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/denoising.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/hybrid_encoder.py",
+      "source_bytes": 12564,
+      "source_sha256": "355d36099bc511807a00c8c80bf561a8cc0e769f6aa33017543474ea7cab287e",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/hybrid_encoder.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/matcher.py",
+      "source_bytes": 5010,
+      "source_sha256": "11a221ea7a2ad4e728a008ead7f73d1cba3649066f795b2076200c0d41738ad1",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/matcher.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr.py",
+      "source_bytes": 937,
+      "source_sha256": "9a827fc91ed2f45a534c71655d71c72eeddee6f5840612a6888b9d23826ca76e",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr_criterion.py",
+      "source_bytes": 12791,
+      "source_sha256": "ab73b070381be17c579197c8bdbe6384ebb31aaab239b0a648cef84cc443b46c",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr_criterion.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr_decoder.py",
+      "source_bytes": 23044,
+      "source_sha256": "e0e7a24c75fa92bb1323cba6b6289e5a803bed15c157c41a5f81c07f73d0a65a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr_decoder.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr_postprocessor.py",
+      "source_bytes": 3104,
+      "source_sha256": "c37e19aa2f22c6136ba212cd84864d0a3f0304afe90bb10cea99b64c1a76275a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/rtdetr_postprocessor.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/rtdetrv2_criterion.py",
+      "source_bytes": 12656,
+      "source_sha256": "df149c47e8054831334355b05e03a98cbbd974ba51e0ed08f476ca64b2944b4e",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/rtdetrv2_criterion.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/rtdetrv2_decoder.py",
+      "source_bytes": 24541,
+      "source_sha256": "8ae7800da2b5b5bb2a28a6eedf5217dfaa6a7d2829dc1a92ad950e875da0721c",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/rtdetrv2_decoder.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/src/zoo/rtdetr/utils.py",
+      "source_bytes": 5971,
+      "source_sha256": "0de3857351de6e0fd675c0b22410cefa46e1ef7f1330ad8727c242160529cdf0",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/src/zoo/rtdetr/utils.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/tools/README.md",
+      "source_bytes": 4117,
+      "source_sha256": "7a5af541d841ff52322b3e76bc1d6ba80edd47231802b2b730a0549a663ce170",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/tools/README.md"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/tools/export_onnx.py",
+      "source_bytes": 3340,
+      "source_sha256": "a4b327444134907d005fb1a9d90b89157c71a6ab94258af4427d32b7f58c8ed6",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/tools/export_onnx.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/tools/export_trt.py",
+      "source_bytes": 3567,
+      "source_sha256": "5e4696df4f2135eb715bf53b08f19d9696b658f3a823adb4b433586761e6f4d3",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/tools/export_trt.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/tools/onnx2trt.sh",
+      "source_bytes": 1098,
+      "source_sha256": "e40ff5c918d266069e64be4b65aa843c255bf51470d0f8ce56e90eb4b62cb26c",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/tools/onnx2trt.sh"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/tools/run_profile.py",
+      "source_bytes": 3323,
+      "source_sha256": "9d2d88762e9eaccf8b0d878c5fad3db9acf947644bc1106ce13d2ad9f74f9cae",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/tools/run_profile.py"
+    },
+    {
+      "source_root": "official_source",
+      "source": "rtdetrv2_pytorch/tools/train.py",
+      "source_bytes": 2140,
+      "source_sha256": "fa6866bac963e38840098864db03be8f8c51f1b22bbec23c94adad84376b602a",
+      "role": "official_runtime_source",
+      "bundle": "assets/upstream/source/rtdetrv2_pytorch/tools/train.py"
+    },
+    {
+      "source_root": "original_project",
+      "source": "runtime-models/rtdetr-v2-r18-candidate-2026-10-14/official-source.zip",
+      "source_bytes": 659369,
+      "source_sha256": "e6014ae32d2d384799e353a7a6a511aaef1dad77763492738dfef70e714d6564",
+      "role": "official_source_archive",
+      "bundle": "assets/upstream/official-source.zip"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/rtdetr_roi_portable_v1.py",
+      "bundle": "mnc_harness/rtdetr_roi_portable_v1.py",
+      "source_bytes": 16803,
+      "source_sha256": "df4bbef71e9ac5b197c1d80f360cde5265cbd2e1aab9815520d3377b25adda9e",
+      "role": "new_relative_ROI_binding"
+    },
+    {
+      "source_root": "project",
+      "source": "mnc_harness/adapters/rtdetr_portable_cpu_v1.py",
+      "bundle": "mnc_harness/adapters/rtdetr_portable_cpu_v1.py",
+      "source_bytes": 9086,
+      "source_sha256": "4ed7e0bcf3994b2210b42a1138a5f59ff90b9b4e06f2997e327ec15c1ddaadf8",
+      "role": "new_relative_model_only_CPU_binding"
+    },
+    {
+      "source_root": "project",
+      "source": "tools/rtdetr-portable-cpu-worker-v1.py",
+      "bundle": "tools/rtdetr-portable-cpu-worker-v1.py",
+      "source_bytes": 305,
+      "source_sha256": "a58a02ee0c22990df6e4fd067f6490f9a8fd9f4705fa21ff4f926c227a0df088",
+      "role": "owned_CPU_module_wrapper"
+    },
+    {
+      "source_root": "project",
+      "source": "tools/run-r18-portable-development-v1.py",
+      "bundle": "tools/run-r18-portable-development-v1.py",
+      "source_bytes": 8492,
+      "source_sha256": "7ead41757b3b15d72dc1d6327bb066b1bf8d612d42e8a10fad468fc5ded5edb3",
+      "role": "fresh_relocated_ROI_development_entrypoint"
+    },
+    {
+      "source_root": "project",
+      "source": "docs/r18-portable-development-v1.md",
+      "bundle": "README.md",
+      "source_bytes": 3009,
+      "source_sha256": "759166d24cd597fe415a8d5e3253016c8cf0755afd7f7b44d3a51ed488ecac6c",
+      "role": "usage_scope_attribution"
+    }
+  ],
+  "self_contained_python": false,
+  "exported_payload_files": [
+    "assets/model/checkpoint.pt",
+    "assets/model/checkpoint-metadata.json",
+    "assets/model/review-policy.json",
+    "configs/models/rtdetr_r18_focus1000_portable_v1.json"
+  ],
+  "export_receipt_read_not_shipped": "model-export-receipt.json",
+  "original_implementation_reference_only": [
+    {
+      "source_root": "original_project",
+      "source": "mc_inspection/rtdetr_r18_model.py",
+      "source_sha256": "6c0fd2c0487c759ffcb2fec25af7c10feb98ef0326b201c267762b66d423d745",
+      "source_bytes": 13644
+    },
+    {
+      "source_root": "original_project",
+      "source": "mc_inspection/rtdetr_r18_worker.py",
+      "source_sha256": "0e5be8721ba01e64be291ba9bb29fd7f3c1b441bfc9405ad4c6cdb6abc07b097",
+      "source_bytes": 45267
+    },
+    {
+      "source_root": "original_project",
+      "source": "mc_inspection/rtdetr_r18_region_policy.py",
+      "source_sha256": "de5a2eafe33584c20b46254dc5e86eb389f30cf7006b94feba5e0031633ea9d2",
+      "source_bytes": 4167
+    },
+    {
+      "source_root": "original_project",
+      "source": "mc_inspection/native_detector_v3_worker.py",
+      "source_sha256": "6a71650b79327e2795997d36fa480c1125635453cf7dd13acf16c571b66de1a7",
+      "source_bytes": 62943
+    },
+    {
+      "source_root": "original_project",
+      "source": "mc_inspection/native_v3_geometry.py",
+      "source_sha256": "674cfa914ba291f62a879bbadf74b7cf40f2852ed3088a61f28f28ccede5b48c",
+      "source_bytes": 7091
+    }
+  ],
+  "original_generic_implementation_payload_included": false,
+  "runtime": {
+    "installation_performed": false,
+    "wheels_downloaded": false,
+    "external_compatible_CPU_python_required": true,
+    "lock": "requirements/model-runtime-cpu.lock.txt",
+    "CPU_worker_module": "mnc_harness.adapters.rtdetr_portable_cpu_v1",
+    "CPU_threads": 4,
+    "owned_windows_job_private_memory_MiB": 8192,
+    "per_crop_timeout_seconds": 180
+  },
+  "qualification": {
+    "fresh_relocated_public_pilot_required": true,
+    "use_old_PC_QA_receipts": false,
+    "ship_existing_store_or_images": false,
+    "CPU_GPU_equivalence_measured": false,
+    "factory_accuracy_qualified": false,
+    "all_product_families_supported": false,
+    "portable_execution_verified": false,
+    "platform_support_verified": false
+  },
+  "entrypoint": "tools/run-r18-portable-development-v1.py",
+  "writable_directories": [
+    "var/operator/store",
+    "var/operator/engine",
+    "var/operator/qualification"
+  ],
+  "unused_branch": {
+    "file": "mnc_harness/operator_store.py",
+    "function": "OperatorStoreJournal._provider",
+    "deferred_import": "mnc_harness.dfine_operator_parent",
+    "called_by_selected_ROI_image_identity_path": false,
+    "do_not_invent_helper_or_claim_DFINE_operator_support": true
+  },
+  "exclude": [
+    "datasets",
+    "company_originals",
+    "training_fullstate",
+    "optimizer",
+    "RNG",
+    "training_exposure_rows",
+    "old_QA_receipts",
+    "old_operator_store",
+    "credentials",
+    "virtualenv",
+    "runtime/github-sync"
+  ],
+  "performed_now": {
+    "model_loads": 0,
+    "inference_forwards": 0,
+    "exports": 0,
+    "builds": 0,
+    "installs": 0,
+    "environment_scans": 0,
+    "servers": 0
+  }
+}

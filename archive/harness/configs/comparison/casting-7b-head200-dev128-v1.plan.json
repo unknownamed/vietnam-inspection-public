@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "plan_id": "Casting512-selected7B-frozen-head200-additionalDEV128-v1",
+  "state": "모델출력전고정_별도개발평가_Root검토와실행전동결필요",
+  "purpose": "선정7B의고정최종head200을더넓은개발표본에서확인_후보탐색재개아님",
+  "data": {
+    "new_DEV": {"defective": 64, "normal": 64, "total": 128},
+    "selection_prefix": "mnc-casting-development-DEV128-v2|seed20261017|",
+    "selection_order": "클래스별SHA256(prefix+원ZIP멤버명)오름차순_동률멤버명_각64개",
+    "exclude": ["기존REF32_CAL64_DEV32_TRAIN128의원멤버명_파일명원자료ID_원JPEG_SHA_원RGB_SHA", "기존300파생TRAIN_TEST의모든동일basename", "새DEV내원JPEG_SHA와원RGB_SHA중복"],
+    "source": "이미확보된Casting original512 원ZIP와공식폴더라벨_기존원본읽기전용",
+    "original512_official_split": null,
+    "role": "새명시적개발DEV128_기존노출DEV32그대로보존",
+    "independent_FINAL_or_physical_session_independence_claimed": false,
+    "unknown_renamed_augmented_relatives_or_historical_exposure_preserved": true,
+    "native_RGB": [512, 512],
+    "GT_scope": "원def_front_ok_front사진라벨만_위치유형GT없음"
+  },
+  "backbone": {
+    "model": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+    "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+    "weight_bundle_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45",
+    "native_preprocess": "RGB512_div255_ImageNet_mean_std_기존BF16_크기변경회전증강없음",
+    "feature_recipe": "최종1024patch각FP32_L2정규화_mean후L2정규화_4096차원_ONLY",
+    "CLS_export_or_use": false,
+    "new_model_forwards": 128,
+    "old224_or_oldDEV32_reforwards": 0,
+    "new_REF_CAL_or_optimizer_updates": 0,
+    "feature_cache": {"shape": [128, 4096], "dtype": "float32", "byte_order": "little", "bytes": 2097152},
+    "total_wall_limit_seconds": null,
+    "pacing_delta": "사진마다강제cpu_maintenance전환만제거_16KB벡터와메타write는trainingstage_기존BURST4초정기QUIET와loop경계감시유지"
+  },
+  "head": {
+    "checkpoint": "qa-output/dino7b-casting-linearhead-v1/actual-oncechain-v1/CPU-qualified/head200/head-step200.pt",
+    "checkpoint_sha256": "5076e28935694662b6d9f5c074a840206a50bbf3ac944544b7da630f608d2424",
+    "checkpoint_step": 200,
+    "source_result": "qa-output/dino7b-casting-linearhead-v1/actual-oncechain-v1/CPU-qualified/head200/result-v1.json",
+    "source_result_sha256": "521ddfbd453096c9532e727f577c346023bd01136c8543247cf2c79193ef217e",
+    "model_state_sha256": "ebfd14cd80d6e1da0b8837e12073ed3e3292f7e03357885c1704ea508240c312",
+    "architecture": "고정Linear4096to1_biastrue",
+    "TRAIN_statistics": "동일checkpoint내기존TRAIN128_mean_populationstd_floor1e-6그대로사용_새로적합하지않음",
+    "load": "검증된자체checkpoint만torch.load_weights_onlyTrue_map_locationCPU",
+    "optimizer_updates": 0,
+    "CPU_threads_maximum": 2,
+    "CUDA_initialization": false
+  },
+  "evaluation": {
+    "cutoff": 0.8369177579879761,
+    "cutoff_source": "완료된기존정상CAL64의최댓logit_재보정0",
+    "positive_rule": "strict_greater_ties_normal",
+    "score_is_probability": false,
+    "fixed_counts": {"new_DEV_defective": 64, "new_DEV_normal": 64, "preserved_DEV_defective": 16, "preserved_DEV_normal": 16},
+    "report": "새128개정수TP_FN_FP_TN_AUROC와기존32결과를분리보고_합산160개는보조표기만",
+    "image_recall_minimum": 0.95,
+    "normal_FPR_maximum": 0.02,
+    "new128_goal_counts": {"minimum_TP": 61, "maximum_FP": 1},
+    "location": "미측정_원위치GT와위치head없음",
+    "type": "미측정_원유형GT와유형head없음",
+    "threshold_or_checkpoint_or_feature_sweep": false,
+    "finite_or_execution_failure": "원실패비용보존_미측정을성능0점으로처리하지않음",
+    "automatic_UI_or_runtime_replacement": false,
+    "factory_qualification_claimed": false
+  },
+  "resource": {
+    "default_GPU": "GPU2_MPDD1query자연종료와소유정리후",
+    "GPU_uuid": "GPU-00000000-0000-4000-8000-0e268598bb1e",
+    "single_CPU_7B_loader_at_a_time": true,
+    "CPU": 4,
+    "MemoryMax_GiB": 40,
+    "MemoryHigh_GiB": 40,
+    "host_reserve_GiB": 32,
+    "admission_available_RAM_GiB": 72,
+    "memory_PSI_full_avg10_maximum": 0.5,
+    "owned_identity_STOP_QUIET_lease_all_exit_cleanup": "기존정확소유와타인보호그대로유지_현재가용성은Root실측후결정"
+  },
+  "sharing": {
+    "preserve_v1": true,
+    "fixed_root": "10C2h2o1Wmg9LVWd9SZ7F7JJO9dlWtY7L",
+    "new_version": "v2_추가CastingDEV128_기존229개와별도구성_예정357개",
+    "prepare_membership_SHA_source_license_exposure_only": true,
+    "Drive_uploads_or_permission_changes": 0
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "purpose": "Thread_context25_fixed_CPU_type_core_v1",
+  "state": "new_core_source_only_pending_Root_isolated_execution",
+  "use_scope": "development_review_conditional_type_only",
+  "server_API_new_7B_query_implemented": false,
+  "automatic_product_replacement": false,
+  "training_result": {
+    "path": "qa-output/type-context47-CPU-v1/actual-T7-CPU200-v1/head200/result-v1.json",
+    "sha256": "6837610aa9da2632ff3499a642266ae553a5eecc145d0bc0e5195babe50ef4bd",
+    "bytes": 4781
+  },
+  "checkpoint": {
+    "path": "qa-output/type-context47-CPU-v1/actual-T7-CPU200-v1/head200/type-head-step200.pt",
+    "sha256": "e9a7bea3f40de2e109500ab17ff159c29328ea3256a8e602b536d122d16bd282",
+    "bytes": 107465
+  },
+  "head_state_sha256": "8331b4fa13302a73b4257b570cb27441b1e3cc9a400529432a5efa0e91d91772",
+  "type_codes": [
+    "thread_defect_extending_onto_surface",
+    "thread_defect_only"
+  ],
+  "display_labels": {
+    "ko": [
+      "표면까지 이어진 나사산 결함",
+      "나사산에만 있는 결함"
+    ],
+    "vi": [
+      "Lỗi ren lan lên bề mặt",
+      "Lỗi chỉ ở ren"
+    ]
+  },
+  "type_definition_evidence": {
+    "provider_document": "SoliDAIR description PDF",
+    "page": 2,
+    "mapping": "thread:0 / thread:1 as pinned pre-result contract; labels describe conditional predictions, not defect causes"
+  },
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "preprocessing": {
+    "original_measured_image_size": [
+      2448,
+      2048
+    ],
+    "ROI_source": "reviewer-confirmed suspected defect ROI; no GT required by new core",
+    "context_fraction_per_side": 0.25,
+    "bounds": "floor(x0-.25*w),floor(y0-.25*h),ceil(x1+.25*w),ceil(y1+.25*h); clamp original image size; reject invalid or empty ROI",
+    "resize": [
+      512,
+      512
+    ],
+    "resize_filter": "Pillow BICUBIC",
+    "RGB_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "RGB_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "Pillow": "12.3.0",
+    "BF16_original_7B": true,
+    "feature_standardization": null,
+    "feature_input": "unit little-endian FP32 vector4096, no CLS, no TRAIN mean/std",
+    "head": "fixed CPU FP32 Linear4096to2; no optimizer; no RNG",
+    "decision": "argmax raw logits, tie source_type0; probabilities uncalibrated"
+  },
+  "source_pins": [
+    {
+      "path": "mnc_harness/thread_context25_type_v1.py",
+      "sha256": "d7640ed288300e67369cfdf0acca307766203ceb556e13f4428a7813a2e8f9fd",
+      "bytes": 16078
+    },
+    {
+      "path": "tools/train-type-context25-oracleROI47-CPU-v1.py",
+      "sha256": "9aec93682602b9cf5cc1c638769f727c429f39f64a9bedb931b38bbc0a1eb022",
+      "bytes": 24656
+    },
+    {
+      "path": "tools/lab-type-context47-meanfeature-v7.py",
+      "sha256": "15467342711495bade3c1dc24de44ffd7d1e7f3829bef3c5df26e0902615044d",
+      "bytes": 16002
+    },
+    {
+      "path": "qa-output/type-context25-2026-10-18/prepare-context25-inputs-v1.py",
+      "sha256": "43dac08365e42f5d54af069463925b972b7b3f2bc04f9cb7537371fcb233cb87",
+      "bytes": 8188
+    },
+    {
+      "path": "qa-output/type-context25-2026-10-18/pre-result-fixed-context25-contract-v1.json",
+      "sha256": "929addaf382c8788160b7038a7d6d55c387960f5a9b862b334a886f51f0352d0",
+      "bytes": 90697
+    }
+  ],
+  "cached_one_regression": {
+    "role": "one_exposed_DEV_cached_feature_regression_not_operator_ROI_qualification",
+    "row_ordinal": 20,
+    "sample_id": "cb28ad49433d4f747d4aa70c256f67b581c49ef3d4b52f4880af01060326112f",
+    "feature_manifest": {
+      "path": "qa-output/type-context47-execution-v7/00000000-0000-4000-8000-d7681379a4fd/received-oracle-ROI47-features.json",
+      "sha256": "2c1a9f29ee5dcdb9767d6c3305ed4bc361918e788cb3236e6fb82539aeda5b71",
+      "bytes": 44514
+    },
+    "feature": {
+      "path": "qa-output/type-context47-execution-v7/00000000-0000-4000-8000-d7681379a4fd/mean-ROI-020.f32",
+      "sha256": "8c57457f8b57f4fe62050eb38c6aafdab3d2cca2d5a4a1c305bb8875abbf3b3a",
+      "bytes": 16384
+    },
+    "PNG": {
+      "path": "qa-output/type-context25-2026-10-18/neutral-ROI512/cb28ad49433d4f747d4aa70c256f67b581c49ef3d4b52f4880af01060326112f.png",
+      "sha256": "7ca78a276aa3e3c3ec0ea67580f9e6182d489eb19ec742a842465028c4e80dcf",
+      "bytes": 109134
+    },
+    "resized_RGB_sha256": "f9ac6f0146b10fddb83c5693281bfa9b92934f6e9e3f7f6e41be50a1f2937521",
+    "original_image_SHA": "af4bba87822aebfdbc1bf6b374aa16a1c141e199be65abc9b365404a4a2e2a8d",
+    "original_image_size": [
+      2448,
+      2048
+    ],
+    "original_ROI_xyxy_float": [
+      1085.370984,
+      926.1588479999999,
+      1272.8412720000001,
+      984.809472
+    ],
+    "expected_context_xyxy": [
+      1038,
+      911,
+      1320,
+      1000
+    ],
+    "expected_type_code": "thread_defect_only",
+    "expected_logits": [
+      -0.7553339600563049,
+      0.7517265677452087
+    ],
+    "absolute_logit_tolerance": 2e-06,
+    "new_backbone_forwards": 0,
+    "head_forwards": 1,
+    "no_DEV27_repeat": true
+  },
+  "null_capabilities": {
+    "probability": null,
+    "confidence": null,
+    "normal": null,
+    "automatic_localization": null,
+    "end_to_end_type_performance": null
+  },
+  "limits": [
+    "DEV27 GT-ROI conditional26/27 F1.961038961038961 only; exposed small dependent ROIs",
+    "reviewer ROI performance unmeasured; no normal or unsupported-type rejection class",
+    "no live CAS/owner/query receipt verification or server/API registration in this core",
+    "new crop/photo requires separately admitted original-precision7B QUERY; cached features are not new query evidence",
+    "whole factory/products/FINAL/end-to-end type and typed localization remain unqualified"
+  ],
+  "runtime": {
+    "torch_version": "2.9.1+cu128",
+    "Pillow_version": "12.3.0",
+    "CPU_threads_for_single_qualification": 1,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch_init": {
+      "path": "runtime/environments/dfine-cuda-cp312-v1/Lib/site-packages/torch/__init__.py",
+      "sha256": "caf7fcd2ebc3d065f21b31be63c938da08034477933f87cd24e62f3122e894eb",
+      "bytes": 105847
+    }
+  }
+}

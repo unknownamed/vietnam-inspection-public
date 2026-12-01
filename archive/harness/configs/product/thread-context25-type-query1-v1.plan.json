@@ -1,0 +1,81 @@
+{
+  "CLS_exported": false,
+  "REF_CAL_forwards": 0,
+  "backbone": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "bank_distance_computed": false,
+  "classification_boundary": "separate_closed_owned_receipt_verifier_then_exact_T7_head;no normal/image/type inference in GPU worker",
+  "failure": "partial_or_unmeasured_not_zero_no_automatic_retry",
+  "feature_recipe": "FP32_L2_each_final1024_patch_then_mean_then_L2_4096",
+  "fullframe_ROI_only": false,
+  "input": "server_owned_Thread_context25_QUERY1_v1;originalPNG2448x2048_confirmed_ROI_context25_crop512;noGT_labels",
+  "native_size": [
+    512,
+    512
+  ],
+  "new_model_forwards": 1,
+  "new_optimizer_updates": 0,
+  "output": {
+    "byte_order": "little",
+    "bytes": 16384,
+    "defect_type": null,
+    "dtype": "float32",
+    "head_Cal_cut_not_loaded": true,
+    "location": null,
+    "mean_features_shape": [
+      1,
+      4096
+    ],
+    "probability": null
+  },
+  "preprocessing": "server_originalRGB_ROI_context25_floorceilclamp_Pillow12.3_BICUBIC512;workerRGB_div255_ImageNetmeanstd_BF16_TF32off_no_resize",
+  "purpose": "selected_original7B_Thread_context25_server_owned_QUERY1_for_fixed_conditionaltype_head",
+  "reference_bank_recomputed": false,
+  "remaining": [
+    "review_and_freeze",
+    "actual_server_owned_query1",
+    "KO_VI_conditionalAPI_report_change_invalidation_history"
+  ],
+  "resources": {
+    "CPU": 4,
+    "GPU": 3,
+    "GPU_UUID": "GPU-00000000-0000-4000-8000-10eaa1d94080",
+    "MemoryHigh_bytes": 42949672960,
+    "MemoryMax_bytes": 42949672960,
+    "PSI_full_avg10_stop": 0.5,
+    "exact_ownership_quiet_lease_STOP_two_cleanup_sourcepost": true,
+    "host_reserve_bytes": 34359738368,
+    "initial_MemAvailable_minimum_bytes": 77309411328,
+    "normal_wall_limit_seconds": null,
+    "single_CPU_7B_loader": true,
+    "CPU_affinity": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "GPU_selection_basis": "all_four_cards_have_foreign_baselines;GPU3_most_free33688MiB_at2026-10-17T20:55:33Z;fresh_admission_still_required",
+    "IO_PSI_full_avg10_admission_max": 2.0,
+    "CPU_PSI_some_avg10_admission_max": 20.0
+  },
+  "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+  "role_counts": {
+    "QUERY": 1
+  },
+  "schema_version": 1,
+  "scope": "dinov3_7B_Thread_context25_native512_mean_QUERY1_v1",
+  "source_freeze": "Root_reviewed new_thread_query_sources_and_server_snapshot_crop_binding_inputs_no_existing_frozen_source_changed",
+  "state": "Root_review_pending_not_actual_API_qualification",
+  "supported_product": "SoliDAIR_Thread_conditional_confirmed_suspect_ROI_development",
+  "view": "front",
+  "weights_sha256": "4508c20eb6aa1bafe317f25aed47569d9f1ae30f0b03434931644d9219d33c45",
+  "unadapted_original_official7B_only": true,
+  "B50_delta_applied": false,
+  "head_only_in_trusted_CPU_adapter": {
+    "TRAIN_ROIs": 20,
+    "DEV_prior_conditional_only": 27,
+    "checkpoint_SHA": "e9a7bea3f40de2e109500ab17ff159c29328ea3256a8e602b536d122d16bd282",
+    "state_SHA": "8331b4fa13302a73b4257b570cb27441b1e3cc9a400529432a5efa0e91d91772",
+    "normal_and_probability_and_endtoendtype": null,
+    "worker_loads_head": false
+  }
+}

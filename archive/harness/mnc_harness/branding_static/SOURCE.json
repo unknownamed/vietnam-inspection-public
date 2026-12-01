@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "company": "M&C Electronics",
+  "asset": "mnc-electronics-logo.png",
+  "source_page": "http://www.mnc-electronics.com/",
+  "source_asset": "http://mnc-electronics.com/ko/img/logo.png",
+  "discovery": "Company homepage og:image metadata",
+  "downloaded_on_KST": "2026-10-17",
+  "bytes": 3911,
+  "width": 145,
+  "height": 61,
+  "sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf",
+  "original_bytes_preserved": true,
+  "reference_slide_visual_match_checked": true,
+  "role": "company_identity_for_requested_development_UI_and_reports",
+  "company_endorsement_or_factory_qualification_claimed": false
+}

@@ -1,0 +1,210 @@
+{
+  "DINO_L": {
+    "coreset_dimension_reduction_reweighting_or_head_training": false,
+    "distance": "exact_cosine_1NN_distance_1_minus_max_normalized_dot_product_clamped_min0",
+    "features": "last_hidden_state_final4096patch_tokens_per_native1024_tile_excluding_CLS_and4register_tokens",
+    "image_score": "maximum_patch_distance",
+    "input": "native2448x2048_RGB_9_native1024_crops_rescale1over255_ImageNet_mean_std_no_resize_or_augmentation",
+    "maximum_model_forwards": 1152,
+    "maximum_worker_wall_seconds": 1200,
+    "model_mode": "eval_all_parameters_frozen_no_detection_head",
+    "official_model_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "paper_reproduction_or_prior_accuracy_claimed": false,
+    "precision": "BF16_backbone_FP32_L2_normalized_patch_features_and_similarity",
+    "query_chunk_bank_tokens": 8192,
+    "reference_bank": "32photos_x36864_all9x4096_native_patch_vectors_dimension1024_FP32",
+    "resource_profile": "local_owned_GPU_job_CPU4_privateRAM16GiB_hostreserve4GiB_GPUadmit8GiB_stop1GiB",
+    "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+    "weights_bytes": 1212559808,
+    "weights_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+  },
+  "calibration": {
+    "alpha": 0.02,
+    "calibration_sample_size_and_dependence_do_not_certify2percent_FPR": true,
+    "cutoff": "maximum_of64_calibration_normal_image_scores",
+    "evaluation_labels_or_error_examples_used_to_fit_cutoff": false,
+    "image_score": "maximum_patch_distance_across_all9tiles",
+    "normal_only": true,
+    "positive_rule": "image_score_strictly_greater_than_cutoff",
+    "rank": "ceil((64+1)*(1-0.02))=64_one_based",
+    "same_CAL64_source_images_for_both_packages": false,
+    "scores_are_not_defect_probabilities": true,
+    "tie_rule": "normal"
+  },
+  "candidate_families_added": [],
+  "comparison_and_stopping": {
+    "after_trial": "reuse_same_original_GT_compare_v1_and_R18_cache;one_fullbank_trial_only;no_automatic_bank_growth_or_other_family_search",
+    "factory_or_all_products_qualified": false,
+    "failure": "preserve_actual_partial_photo_tile_exposure_cost_and_cleanup;not_performance_zero;no_blind_retry",
+    "if_failed_or_no_gain": "retain_cost_and_partial_exposure;do_not_call_architecture_ceiling;stop_automatic_fullbank_retries_and_diagnose_product_view_reference_representativeness",
+    "maximum_model_forwards": 1152,
+    "maximum_photos": 128,
+    "maximum_worker_wall_seconds": 1200,
+    "no_all157_all_products_all_candidates_or_OOF_prerequisite_for_first_measurement": true,
+    "retain_improvement_only_with_measured_recall_FPR_location_tradeoffs": "record_all_metrics;prefer_recall_improvement_without_normal_FPR_regression;no_target_or_GT_changes;not_factory_qualification",
+    "role_tile_counts": {
+      "CAL": 576,
+      "DEV": 288,
+      "REF": 288
+    },
+    "screen32_target_counts": {
+      "FP_max": 0,
+      "TP_min": 12
+    },
+    "targets_unchanged": {
+      "image_recall_minimum": 0.95,
+      "normal_FPR_maximum": 0.02
+    }
+  },
+  "data": {
+    "REF_CAL_exclude_exact_decoded_RGB_groups_in_DEV_and_each_other": true,
+    "REF_CAL_source": "registered_conservative_TRAIN499normal_only_no_publisher_official_split_claim",
+    "calibration_normal_images": 64,
+    "evaluation_defective": 12,
+    "evaluation_images": 32,
+    "evaluation_normal": 20,
+    "existing_DEV32_membership_unchanged": true,
+    "image_dimensions": [
+      2448,
+      2048
+    ],
+    "native_original_bbox_GT_instances": 20,
+    "no_full499_image_payload_reaudit": true,
+    "normal_metadata_groups_verified_unique": 499,
+    "normal_registration_is_adaptation_not_zero_shot": true,
+    "parent_clean157_sha256": "401de4de7e71606306a1b537ae90d85e35c28fe8c6ed623d78f25b825f1b0b29",
+    "physical_or_session_independence_verified": false,
+    "pixel_digest_kind": "RGB_colon2448x2048_colon_prefixed_SHA256",
+    "reference_normal_images": 32,
+    "reuse_existing_qualified_neutral_images_and_pixel_hash_metadata": true,
+    "role": "already_exposed_DEV_not_unused_FINAL",
+    "screen32_membership_sha256": "341d464d9b8c6b4bcf59410dc986be522ec44b872bded8cee051854bd57f7bb2",
+    "screen32_sha256": "e9446e985626e17d003b1920ce0179c1fb5fefd43aef44fd2472729c162d4a6e",
+    "selection": "SHA256(salt+NUL+sample_id), salt=mnc-dino-L-surface-normal-reference-v1;REFfirst32CALnext64_before_outputs",
+    "semantic_mask_GT_available": false,
+    "source": "registered_SoliDAIR_surface_original_TRAIN542_and_exposed_DEV",
+    "worker_verifies_each_full_image_encoded_SHA_and_prefixed_RGB_SHA_once_then_crops9tiles": true
+  },
+  "geometry": {
+    "edge_anchor_rule": "range0_to_length_minus_tile_by820_then_append_exact_last_if_needed",
+    "maximum_regular_stride": 820,
+    "model_patch_grid": [
+      64,
+      64
+    ],
+    "native_pixels_per_patch": 16,
+    "native_size": [
+      2448,
+      2048
+    ],
+    "resize_padding_augmentation": false,
+    "tile_order": "row_major_y_then_x",
+    "tile_size": 1024,
+    "tiles_per_photo": 9,
+    "x_starts": [
+      0,
+      820,
+      1424
+    ],
+    "y_starts": [
+      0,
+      820,
+      1024
+    ]
+  },
+  "hypothesis_not_proven_cause": "normal_reference_subsampling_may_leave_normal_feature_variations_unrepresented;full_bank_tests_reference_coverage_without_threshold_retuning",
+  "localization": {
+    "GT": "unchanged_original20_instance_bboxes_not_semantic_masks",
+    "GT_or_policy_changed_by_outputs": false,
+    "IoU": 0.5,
+    "all_raw_components_retained": true,
+    "common_scoring_cap": 5,
+    "component_bbox": "native_half_open_union_bounds",
+    "component_score": "maximum_source_patch_distance",
+    "connected_components": "8_connected_PREDICTION_ONLY_no_GT_components",
+    "morphology_smoothing_min_area_or_NMS": false,
+    "native_scoring_cap": 200,
+    "prediction": "strictly_above_same_CAL64_photo_max_cut_per_patch_then_MAX_union_native16x16_rectangles",
+    "scoring": "reuse_original_maximum_cardinality_one_to_one_class_agnostic_IoU0.5",
+    "sort": "descending_score_then_x0_y0_x1_y1",
+    "truncation_count_and_raw_total_explicit": true
+  },
+  "new_optimizer_updates": 0,
+  "not_a_resume_or_replacement_of_prior_DINO_L483_detection_head": true,
+  "plan_id": "surface-normal-reference-fullbank-v2",
+  "preserve_all_original_cohorts_GT_sources_sharing_workspace_and_R18_product": true,
+  "primary_evidence": [
+    {
+      "supports": "frozen_high_quality_dense_features_not_this_candidate_accuracy",
+      "url": "https://ai.meta.com/research/publications/dinov3/"
+    },
+    {
+      "supports": "normal_patch_feature_memory_bank_principle_not_exact_DINO_recipe_or_paper_reproduction",
+      "url": "https://www.amazon.science/code-and-datasets/towards-total-recall-in-industrial-anomaly-detection/"
+    }
+  ],
+  "prior_cached_diagnostic": {
+    "bytes": 165076,
+    "path": "qa-output\\dino-L-surface-normal-reference-v1\\cached-score-diagnostic-v1.json",
+    "sha256": "6e142df16abf092e1bf7783feac1b4ea8e2baa21c86c037bca2c70da1c12e8bb"
+  },
+  "prior_v1_plan": {
+    "bytes": 7559,
+    "path": "configs\\comparison\\surface-normal-reference-v1.plan.json",
+    "sha256": "1947bf949d071454e05c711456921be7a7c5dcfde4a5eb4f6a99882326b60f69"
+  },
+  "prior_v1_score": {
+    "bytes": 244575,
+    "path": "qa-output\\dino-L-surface-normal-reference-v1\\Root-score-v1.json",
+    "sha256": "a38937c4efe2502c7770d72bfcc2d8ec8287b8367cfc068e6a08073f3f074407"
+  },
+  "recorded_UTC": "2026-10-17T04:29:34.597817+00:00",
+  "reference_selection": {
+    "all_CAL_DEV4096tokens_per_tile_queried": true,
+    "all_reference_tokens_retained_no_value_based_selection": true,
+    "dtype": "FP32",
+    "feature_dimension": 1024,
+    "full_tokens_per_reference_photo": 36864,
+    "full_unselected_pool_persisted": true,
+    "indices": "list(range(36864))",
+    "no_feature_based_coreset_PCA_projection_or_new_training": true,
+    "retained_tokens_per_reference_photo": 36864,
+    "retains_all9_tile_strata": true,
+    "selection_before_feature_values": true,
+    "total_reference_vectors": 1179648
+  },
+  "resources": {
+    "GPU_admission_free_MiB": 8192,
+    "GPU_stop_free_MiB": 1024,
+    "actual_basis": "surface_v1_1152forwards238.094s_peakGPU1.251737GiB_with0.5GiBbank;new4.5GiBbank_distance_cost_unmeasured",
+    "additional_GPU_bank_bytes_vs_v1": 4294967296,
+    "budget_seconds": 1200,
+    "estimated_CPU_tensor_peak_bytes_parts_plus_concatenation": 9663676416,
+    "full_bank_bytes_FP32": 4831838208,
+    "host_reserve_GiB": 4,
+    "linear_9times_work_anchor_seconds": null,
+    "local_CPU_threads": 4,
+    "measured_v1_active_device_free_MiB": 9336,
+    "new_queries_9times_bank_volume_not_a_linear9times_total_runtime_claim": true,
+    "no_environment_install_asset_rehash_or_preliminary_model_forward": true,
+    "no_lab_compute": true,
+    "not_measured_surface_ETA_or_memory_qualification": true,
+    "private_RAM_MiB": 16384
+  },
+  "role": "one_cause_bounded_normal_reference_coverage_improvement_not_new_model_or_threshold_sweep",
+  "same_v1_cohort_inputs_REF_CAL_DEV_and_original_GT_reused_without_new_photo_selection": true,
+  "schema_version": 1,
+  "single_changed_factor": "retain_all_REF_patch_vectors_instead_of_fixed_uniform1of9;same_model_geometry_queries_distance_CAL_rule_and_scoring",
+  "why_new_forwards_necessary": "v1_kept_only4096_REFvectors_per_photo_and_CAL_DEV_scalar_maps_not_full_feature_tensors;full_bank_and_its_new_exact_distances_require_new_extraction;not_same_profile_reexecution",
+  "why_not_threshold_only": {
+    "CAL_images_above_all_DEV_positive_image_MAX_scores": 11,
+    "no_DEV_cutoff_selected": true,
+    "v1_counts": {
+      "fn": 12,
+      "fp": 0,
+      "tn": 20,
+      "tp": 0
+    },
+    "v1_image_AUROC": 0.5125
+  }
+}

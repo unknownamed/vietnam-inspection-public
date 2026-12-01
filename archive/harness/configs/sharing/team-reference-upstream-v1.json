@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "repository": "jaylee1017/mnc-defect-agent",
+  "github_hostname": "github.com",
+  "require_private_repository": true,
+  "last_accepted_commit": "0236cdbe858198c932163088921d3859c531c73e",
+  "accepted_commit_receipt": {
+    "path": "runtime/team-reference-s2b-v1/team-repo-materialization-v1.json",
+    "sha256": "4c9e0e6c8f5f77bb4b26a0986a4e29e40131dcf565b8f195cd3bf5067b12e282"
+  },
+  "state_path": "runtime/team-reference-upstream-v1/state.json",
+  "version_root": "runtime/team-reference-versions",
+  "unchanged": {
+    "download": false,
+    "repeat_asset_verification": false,
+    "notify": false
+  },
+  "changed": {
+    "materialize_separate_commit_directory": true,
+    "automatic_acceptance_or_product_replacement": false,
+    "comparison_pending": true,
+    "import_or_execute_source": false,
+    "deserialize_weights_or_pickle": false
+  },
+  "limits": {
+    "metadata_timeout_seconds": 30,
+    "archive_timeout_seconds": 120,
+    "archive_bytes": 134217728,
+    "unpacked_bytes": 268435456,
+    "member_bytes": 33554432,
+    "members": 10000
+  },
+  "preserved_existing_assets": [
+    "runtime/team-reference-s2b-v1",
+    "runtime/team-s2b-mpdd-normal-reference-v1",
+    "runtime/team-s2b-two-product-normal-reference-v1"
+  ],
+  "S2b_Drive_weights_and_detect_SHA_are_independent_receipts": true,
+  "automation_id": "automation-2"
+}

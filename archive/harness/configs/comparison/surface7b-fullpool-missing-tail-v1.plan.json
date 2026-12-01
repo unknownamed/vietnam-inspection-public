@@ -1,0 +1,49 @@
+{
+  "CPU_cores": 4,
+  "IO_helper": {
+    "bytes": 5788,
+    "path": "mnc_harness/surface7b_eval864_io_v2.py",
+    "sha256": "89eceaaf45742d153d451bcafd44b23df5781aaed22cf7ab72e030638264e3c6"
+  },
+  "UI_publication_or_newtraining_dependency": false,
+  "aggregate_required": "Root/D-agent must qualify original+tail exact864 perhead before original sameGT score. No old result/report rewrite.",
+  "automatic_execution": false,
+  "closed_tail_is_not_complete864_score": true,
+  "fresh_quiet_admission_required": true,
+  "host_memory_stall_not_OOM_proven": true,
+  "new_7B_loads": 0,
+  "new_backbone_forwards": 0,
+  "new_budget": "Exact unique feature indices with one or more missing heads, scored only for missing_tags. Root-verified manifest binds exact complement of qualified prior maps.",
+  "new_optimizer_updates": 0,
+  "no_capacity_cache_or_foreign_work_causality_assumed": true,
+  "normal_wall_limit_seconds": null,
+  "original_exact_attempted_head_calls": "unknown_not_inferred_from_committed_map_count",
+  "original_failed_job_id": "00000000-0000-4000-8000-3054ba1e709b",
+  "original_failed_report": {
+    "bytes": 104984,
+    "path": "qa-output/surface7b-fullpool-paired-head-eval864-v1/00000000-0000-4000-8000-3054ba1e709b.json",
+    "sha256": "096e86397d0afc3e5283658ce86d5ab69c570493add69d8253d1e8be2168effd"
+  },
+  "original_failure_cost_seconds": 354.828,
+  "original_failure_preserved": true,
+  "original_input_manifest": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "plan_id": "surface7b-fullpool-missing-tail-v1",
+  "purpose": "surface7B_FULLPOOL_exact_missing_head_tail_CPU_v1",
+  "resource_policy": {
+    "bytes": 1324,
+    "path": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+    "sha256": "9a689fd034b710d0a2dcebb6f569595ac089bd8b71762d95906df2ed4829ac0d"
+  },
+  "schema_version": 1,
+  "state": "static_missing_only_Root_verified_inventory_freeze_and_fresh_quiet_admission_required",
+  "thresholds_changed": false,
+  "training_plan": {
+    "bytes": 4076,
+    "path": "configs/training/surface7b-fullpool-paired-head200-v1.plan.json",
+    "sha256": "fee110dc0126cc526763e93e2781eec2b39715e72d0b170ce14a62555e0d4b51"
+  }
+}

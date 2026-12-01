@@ -1,0 +1,545 @@
+"""Fixed opt-in selected-GPU cooperative arithmetic warmup; default closed.
+
+The reviewed legacy parent owns SSH/host pins, no-site runtime metadata checks,
+lease transport and actual cleanup. This new entrypoint registers only the
+explicit quiescence profile and full retained proof. No model/TRAIN endpoint.
+"""
+from __future__ import annotations
+import argparse
+from base64 import b64decode
+from contextlib import contextmanager
+from dataclasses import asdict
+import hashlib
+import json
+import logging
+import math
+import os
+from pathlib import Path
+import re
+import shlex
+import signal
+import stat
+import sys
+import time
+from types import ModuleType
+from uuid import UUID,uuid4
+
+SELF=Path(__file__).resolve()
+PROJECT=SELF.parents[1]
+if str(PROJECT) not in sys.path:sys.path.insert(0,str(PROJECT))
+BASE_SOURCE=PROJECT/'tools/run-lab-cuda-smoke.py'
+BASE_SHA='b3baaadd7221ea7eb995df3f9b9dcaa4b86c8af055cde8ff7c80b3ce836da3e1'
+GUARD_SOURCE=PROJECT/'profiles/dfine-shared-quiescent-v1/mnc_harness/lab_training_guard_v5.py'
+GUARD_SHA='57049eee7bf1185195824348ec5a938031751c30df27904f1c4300c718d8a067'
+PROTOCOL_SOURCE=PROJECT/'mnc_harness/lab_gpu_quiescence_v2.py'
+PROTOCOL_SHA='fffb37fcb4cd3f8ea29104ee9494b5beac9dc16853e5272d83c840b3e1b5995b'
+WORKER_SOURCE=PROJECT/'tools/lab-quiescent-cuda-smoke-v1.py'
+WORKER_SHA='6328dc0c9a319b5858b5e3367a22c9f2a50a36c73d7025c7ab28e4d4e2d9aceb'
+CPU_PARENT_SOURCE=PROJECT/'tools/run-lab-gpu-quiescence-cpu-probe-v2.py'
+CPU_PARENT_SHA='d0de89a4e4df736911bddf44a6371e4376c68c84c9d38da00f72124d65dc7a32'
+CPU_GUARD_SOURCE=PROJECT/'mnc_harness/lab_owned_worker_reap_guard.py'
+CPU_GUARD_SHA='3aa7ee2b750655e01b2cb3e3dfac9448c0e986d91ec876eddbfebc7cec09c7d0'
+CPU_REPORT=PROJECT/'qa-output/lab-gpu-quiescence-cpu-probe/00000000-0000-4000-8000-18784699ba63.json'
+CPU_REPORT_SHA='8c5d12644b723fc597e94b1c1ba285e0fba7932322600146fcb2388e7142b74d'
+ROOT='/tmp/mnc-harness-1015'
+RUNTIME=ROOT+'/environments/cuda-cp310-v1'
+GPU='GPU-00000000-0000-4000-8000-10eaa1d94080'
+SCOPE='private_cuda_runtime_prepost_hash_and_512_matmul'
+A5_SHA='a5f6371291b8fd2758e13ffa64b8a3aa06252fc531915bd6c344c5578bf7ba9e'
+QA=PROJECT/'qa-output/lab-quiescent-cuda-smoke-v1'
+LEDGER=PROJECT/'qa-output/dfine-lab-training-v3/runs/f0e02508a21e96002cfcdbfdfa006e6256069e3646776bc3bddedab643cf0fba/run.json'
+_SHA=re.compile(r'[0-9a-f]{64}\Z')
+
+
+def require(value,code):
+    if value is not True:raise ValueError('lab_quiescent_parent_'+code)
+def canonical(value):return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+def digest(raw):return hashlib.sha256(raw).hexdigest()
+def finite(value):return type(value) in (int,float) and math.isfinite(value)
+
+
+def local_bytes(path,pin=None,limit=2*1024**2):
+    path=Path(path);before=path.lstat()
+    require(stat.S_ISREG(before.st_mode) and not path.is_symlink() and before.st_nlink==1
+        and not getattr(before,'st_file_attributes',0)&0x400 and 0<before.st_size<=limit,'private_bounded_local_file_required')
+    with path.open('rb') as stream:
+        opened=os.fstat(stream.fileno());raw=stream.read(limit+1);after=os.fstat(stream.fileno())
+    key=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_nlink,s.st_size,s.st_mtime_ns)
+    require(key(before)==key(opened)==key(after)==key(path.lstat()) and len(raw)==before.st_size,'local_file_changed')
+    if pin is not None:require(type(pin) is str and _SHA.fullmatch(pin) is not None and digest(raw)==pin,'local_source_pin_changed')
+    return raw
+
+
+def load(path,pin,name):
+    require(type(pin) is str and _SHA.fullmatch(pin) is not None,'source_registration_pending')
+    raw=local_bytes(path,pin,512*1024);m=ModuleType(name);m.__file__=str(path);sys.modules[name]=m
+    exec(compile(raw,str(path),'exec'),m.__dict__);return m
+
+
+def tools():
+    # No credentials, output, lock or transport before all source+actual CPU proof pins.
+    for pin in (GUARD_SHA,PROTOCOL_SHA,WORKER_SHA,CPU_PARENT_SHA,CPU_REPORT_SHA):
+        require(type(pin) is str and _SHA.fullmatch(pin) is not None,'source_or_actual_cpu_proof_unregistered')
+    require(CPU_REPORT is not None,'actual_cpu_report_unregistered')
+    base=load(BASE_SOURCE,BASE_SHA,'_fixed_legacy_quiescent_smoke_parent')
+    guard=load(GUARD_SOURCE,GUARD_SHA,'_fixed_current_quiescent_smoke_guard')
+    protocol=load(PROTOCOL_SOURCE,PROTOCOL_SHA,'_fixed_quiescent_smoke_protocol')
+    cpu_guard=load(CPU_GUARD_SOURCE,CPU_GUARD_SHA,'_fixed_quiescence_cpu_guard')
+    validator=load(CPU_PARENT_SOURCE,CPU_PARENT_SHA,'_fixed_quiescence_cpu_validator')
+    worker=local_bytes(WORKER_SOURCE,WORKER_SHA,256*1024)
+    cpu_raw=local_bytes(CPU_REPORT,CPU_REPORT_SHA)
+    cpu_report=json.loads(cpu_raw);cpu_proof=validator.validate_success(cpu_report,guard=cpu_guard,expected_parent_sha256=CPU_PARENT_SHA)
+    require(cpu_proof.get('state')=='owned_cpu_protocol_transport_verified' and cpu_proof.get('cleanup_verified') is True
+        and cpu_proof.get('cuda_drained_verified') is False and cpu_proof.get('gpu_sharing_qualified') is False
+        and cpu_proof.get('training_qualified') is False,'cpu_transport_proof_must_not_claim_gpu_qualification')
+    # Only namespace types for current receipts are rebound; old source bytes,
+    # fixed metadata scripts, transport, ownership and cleanup code stay frozen.
+    for name in ('GpuProcess','GpuState','GuardPolicy','JobSpec','LinuxRuntimeRegistration','ReviewedCommand',
+        'ResourceSnapshot','finalize_cleanup','fingerprint','pressure_reasons','systemd_launch_arguments'):
+        setattr(base,name,getattr(guard,name))
+    return {'base':base,'guard':guard,'protocol':protocol,'cpu_guard':cpu_guard,'cpu_validator':validator,
+        'cpu_report':cpu_report,'cpu_raw':cpu_raw,'cpu_proof':cpu_proof,'worker_raw':worker}
+
+
+def fixed_policy(guard):
+    return guard.GuardPolicy(shared_authorized_ref='user:2026-10-16-sharing',mode='shared_runtime_probe',
+        max_runtime_seconds=300,lease_ttl_seconds=15)
+
+
+def profile(cwd,policy):
+    return {'schema_version':1,'purpose':'reviewed_lab_selected_gpu_quiescence_profile_v2','execution_scope':'warmup',
+        'protocol_sha256':PROTOCOL_SHA,'frontend_sha256':None,'base_a5_sha256':A5_SHA,'gpu_uuid':GPU,
+        'policy_sha256':digest(canonical(asdict(policy))),'cpu_protocol_parent_sha256':CPU_PARENT_SHA,
+        'cpu_protocol_report':{'path':cwd+'/quiescence-cpu-protocol-report.json','sha256':CPU_REPORT_SHA},
+        'gpu_warmup_parent_sha256':None,'gpu_warmup_report':None}
+
+
+def parent_evidence(t):
+    base=t['base']
+    require(digest(local_bytes(PROJECT/'requirements/model-runtime-lab.lock.json'))==base.LOCK_SHA
+        and digest(local_bytes(PROJECT/'requirements/model-runtime-lab.in'))==base.INPUT_SHA,'runtime_lock_changed')
+    prepared=base.load_preparation_success();evidence=base.installer_evidence(prepared,base.read_json(PROJECT/'requirements/model-runtime-lab.lock.json'))
+    finalized=base.read_json(PROJECT/'qa-output/lab-guard/runtime-permissions-finalization.json');finalizer=base.finalizer_evidence(finalized)
+    return {'evidence':evidence,'finalizer':finalizer,'finalizer_report':finalized}
+
+
+@contextmanager
+def same_lab_lock():
+    import msvcrt
+    path=LEDGER.parent/'controller.lock';local_bytes(path,limit=65536)
+    with path.open('r+b') as stream:
+        try:stream.seek(0);msvcrt.locking(stream.fileno(),msvcrt.LK_NBLCK,1)
+        except OSError:raise ValueError('lab_quiescent_parent_same_run_controller_active') from None
+        try:yield
+        finally:stream.seek(0);msvcrt.locking(stream.fileno(),msvcrt.LK_UNLCK,1)
+
+
+def ledger_idle():
+    raw=local_bytes(LEDGER);value=json.loads(raw)
+    def active(row):
+        if type(row) is dict:return any((key.startswith('active_') and key.endswith('_id') and item is not None)
+            or active(item) for key,item in row.items())
+        if type(row) is list:return any(active(item) for item in row)
+        return False
+    require(value.get('training_run_id')=='00000000-0000-4000-8000-9b15371571e9'
+        and value.get('identity_sha256')=='f0e02508a21e96002cfcdbfdfa006e6256069e3646776bc3bddedab643cf0fba'
+        and type(value.get('attempts')) is list and bool(value['attempts']) and not active(value),
+        'same_run_owner_or_ledger_unknown')
+    return raw
+
+
+def source_inputs(t,cwd,policy):
+    q=canonical(profile(cwd,policy))
+    return {'lab_guard.py':(GUARD_SOURCE,local_bytes(GUARD_SOURCE,GUARD_SHA,512*1024)),
+        'lab-quiescent-cuda-smoke-v1.py':(WORKER_SOURCE,t['worker_raw']),
+        'quiescence-protocol.py':(PROTOCOL_SOURCE,local_bytes(PROTOCOL_SOURCE,PROTOCOL_SHA,128*1024)),
+        'quiescence-cpu-validator.py':(CPU_PARENT_SOURCE,local_bytes(CPU_PARENT_SOURCE,CPU_PARENT_SHA,512*1024)),
+        'quiescence-cpu-guard.py':(CPU_GUARD_SOURCE,local_bytes(CPU_GUARD_SOURCE,CPU_GUARD_SHA,512*1024)),
+        'quiescence-cpu-protocol-report.json':(CPU_REPORT,t['cpu_raw']),
+        'quiescence-profile.json':(None,q)}
+
+
+def choose_gpu(t,preflight,policy):
+    base=t['base'];first=base.typed_snapshot(preflight['baseline']);last=base.typed_snapshot(preflight['current']);now=preflight.get('observed_monotonic')
+    require(finite(now) and first.gpu_telemetry_complete is True and last.gpu_telemetry_complete is True
+        and all(0<=now-v.observed_monotonic<=policy.max_snapshot_age_seconds for v in (first,last))
+        and {v.uuid for v in first.gpus}=={v.uuid for v in last.gpus},'fresh_complete_shared_inventory_required')
+    require(sum(v.uuid==GPU for v in last.gpus)==1,'fixed_selected_gpu_missing')
+    selected=next(v for v in last.gpus if v.uuid==GPU)
+    require(selected.free_mib>=policy.gpu_budget_mib+policy.gpu_context_reserve_mib+policy.gpu_free_reserve_mib
+        and policy.gpu_budget_mib<=selected.total_mib*policy.gpu_fraction
+        and selected.utilization_percent<=policy.max_initial_gpu_utilization_percent,'fixed_selected_gpu_headroom_required')
+    reasons=t['guard'].pressure_reasons(first,last,policy,gpu_uuid=GPU,now=now)
+    require(not reasons,'fixed_selected_gpu_not_admitted');return GPU
+
+
+def make_spec(t,job,preflight,context,inputs):
+    base,g=t['base'],t['guard'];cwd=ROOT+'/'+job;policy=fixed_policy(g)
+    registration=base.registration_from_preflight(preflight,context['evidence'],context['finalizer'])
+    selected=choose_gpu(t,preflight,policy)
+    pins=[(cwd+'/'+name,digest(raw)) for name,(_,raw) in inputs.items()]
+    pins.extend(tuple(pin) for pin in context['evidence']['preparation_pins'])
+    pins.extend([(RUNTIME+'/tree-manifest.json',registration.manifest_sha256),
+        (RUNTIME+'/requirements-audit.json',registration.requirements_audit_sha256),
+        (RUNTIME+'/permissions-finalization-receipt.json',context['finalizer']['receipt_sha256'])])
+    require(len(pins)==len(dict(pins)),'readonly_pin_alias')
+    return g.JobSpec(job_id=job,approved_root=ROOT,cwd=cwd,own_uid=1015,gpu_uuid=selected,
+        guardian_path=cwd+'/lab_guard.py',guardian_sha256=GUARD_SHA,policy=policy,
+        command=g.ReviewedCommand(python_executable=base.PYTHON,python_sha256=base.PYTHON_SHA,
+            entrypoint=cwd+'/lab-quiescent-cuda-smoke-v1.py',entrypoint_sha256=WORKER_SHA,arguments=(),
+            review_ref='repository:tools/run-lab-quiescent-cuda-smoke-v1.py:actual_cpu_protocol_then_fixed_512_arithmetic',
+            reviewed_allocator_ref='reviewed-guard-pytorch-caching-allocator-before-smoke-1024MiB',
+            runtime_probe_scope=SCOPE,readonly_file_pins=tuple(pins),runtime_registration=registration,
+            quiescence_profile_pin=(cwd+'/quiescence-profile.json',digest(inputs['quiescence-profile.json'][1]))))
+
+
+def reconstruct_spec(t,value):
+    g=t['guard'];row=dict(value);cmd=dict(row.pop('command'))
+    cmd['arguments']=tuple(cmd['arguments']);cmd['readonly_file_pins']=tuple(tuple(v) for v in cmd['readonly_file_pins'])
+    cmd['quiescence_profile_pin']=tuple(cmd['quiescence_profile_pin']);cmd['runtime_registration']=g.LinuxRuntimeRegistration(**cmd['runtime_registration'])
+    row['policy']=g.GuardPolicy(**row['policy']);return g.JobSpec(**row,command=g.ReviewedCommand(**cmd))
+
+
+def quiescence_readback_script(base):
+    return base.COMMON+r"""
+import base64,re
+folder=pathlib.Path(c['cwd']);directory(folder)
+names=['quiescence-profile.json','quiescence-binding.json','quiescence-compute-finished.json','cuda-smoke-result.json']
+for pattern in ('quiescence-ack-*.json','quiescence-release-*.json'):
+    found=sorted(p.name for p in folder.glob(pattern))
+    if len(found)>16:raise ValueError('cuda_smoke_quiet_artifact_limit')
+    names.extend(found)
+rows={};total=0
+for name in names:
+    if not re.fullmatch(r'(?:quiescence-(?:profile|binding|compute-finished|(?:ack|release)-[0-9]{6})|cuda-smoke-result)\.json',name):
+        raise ValueError('cuda_smoke_quiet_artifact_name')
+    raw=content(folder/name,131072);total+=len(raw)
+    if total>1048576:raise ValueError('cuda_smoke_quiet_artifact_total')
+    rows[name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'raw_base64':base64.b64encode(raw).decode(),'value':json.loads(raw)}
+print(json.dumps({'purpose':'quiescent_cuda_smoke_actual_artifact_readback_v1','artifacts':rows,'source_pins_unchanged':source_pins()}))
+"""
+
+
+def validate_artifacts(t,report,spec):
+    proof=report.get('quiescence_artifacts') or {};rows=proof.get('artifacts');protocol=t['protocol']
+    require(proof.get('source_pins_unchanged') is True and type(rows) is dict and 10<=len(rows)<=36,'actual_quiet_artifacts_required')
+    def read(name):
+        pin=rows.get(name);require(type(pin) is dict and set(pin)=={'sha256','bytes','raw_base64','value'},'actual_quiet_raw_pin_required')
+        raw=b64decode(pin['raw_base64'],validate=True)
+        require(type(pin['bytes']) is int and 0<len(raw)<=131072 and len(raw)==pin['bytes']
+            and digest(raw)==pin['sha256'] and json.loads(raw)==pin['value'],'actual_quiet_raw_changed')
+        return pin['value']
+    require(read('quiescence-profile.json')==t['expected_profile'],'actual_reviewed_quiescence_profile_required')
+    binding=read('quiescence-binding.json');protocol.binding(binding);receipt=report['post_exit_audit']['receipt']
+    worker=receipt['worker'];guardian=receipt['guardian']
+    require(binding['job_id']==spec.job_id and binding['cwd']==spec.cwd and binding['gpu_uuid']==GPU
+        and binding['policy_sha256']==digest(canonical(asdict(spec.policy))) and binding['profile_sha256']==spec.command.quiescence_profile_pin[1]
+        and binding['worker']=={k:worker[k] for k in ('pid','uid','start_ticks','pgid')}
+        and binding['guardian_key']==[guardian[k] for k in ('pid','uid','start_ticks')]
+        and binding['boot_id']==report['post_exit_audit']['snapshot']['boot_id']==receipt['baseline']['boot_id']
+        and worker['uid']==guardian['uid']==1015 and worker['cwd']==guardian['cwd']==spec.cwd
+        and worker['pid']==worker['pgid'] and worker['cgroup']==guardian['cgroup'],'owned_pacing_binding_required')
+    result=read('cuda-smoke-result.json');finished=read('quiescence-compute-finished.json');pacing=result.get('pacing') or {}
+    n=pacing.get('completed_quiet_windows');require(type(n) is int and 3<=n<=16,'three_actual_quiet_windows_required')
+    require(set(rows)=={'quiescence-profile.json','quiescence-binding.json','quiescence-compute-finished.json','cuda-smoke-result.json'}
+        |{protocol.ack_name(i) for i in range(1,n+1)}|{protocol.release_name(i) for i in range(1,n+1)},'quiet_artifact_closure_changed')
+    last=None;history=[]
+    for i in range(1,n+1):
+        ack=read(protocol.ack_name(i));release=read(protocol.release_name(i))
+        protocol.validate_ack(ack,binding,i,now=ack['drained_monotonic'])
+        protocol.validate_release(release,binding,i,ack,now=release['released_monotonic'])
+        require(last is None or last['released_monotonic']<=ack['synchronize_started_monotonic'],'quiet_window_order_changed');last=release
+        history.append({'sequence':i,'stage':ack['stage'],'drained_monotonic':ack['drained_monotonic'],
+            'released_monotonic':release['released_monotonic'],'quiet_sample_count':release['quiet_sample_count']})
+    guard_pacing=receipt.get('quiescence') or {}
+    require(guard_pacing.get('binding')==binding and guard_pacing.get('completed_quiet_windows')==n
+        and guard_pacing.get('last_release')==last and guard_pacing.get('source_bound_no_more_gpu_launches') is True
+        and guard_pacing.get('hard_compute_partition') is False and guard_pacing.get('zero_impact_claimed') is False,
+        'actual_guardian_quiet_observations_required')
+    require(pacing.get('purpose')==protocol.PURPOSE and pacing.get('bounded_window_history')==history
+        and pacing.get('hard_compute_partition') is False and pacing.get('zero_impact_claimed') is False
+        and pacing.get('gpu_fraction_is_memory_only') is True
+        and pacing.get('binding')==binding and pacing.get('training_gate_opened') is True and pacing.get('last_release')==last
+        and finished=={'schema_version':1,'purpose':'quiescent_gpu_compute_finished_v1','binding':binding,'last_release':last,'no_more_gpu_launches':True}
+        and result==report['post_exit_audit'].get('cuda_result'),'actual_source_bound_completion_required')
+    require(result.get('state')=='cuda_arithmetic_verified' and result.get('cuda_math_passed') is True
+        and type(result.get('schema_version')) is int and result['schema_version']==1 and result.get('model_loaded') is False
+        and result.get('training_performed') is False and result.get('gpu_uuid')==GPU
+        and all(result.get(k)==v for k,v in binding['worker'].items())
+        and result.get('torch')=='2.9.1+cu128' and result.get('cuda_build')=='12.8'
+        and result.get('input_shape')==[512,512] and result.get('dtype')=='float32'
+        and finite(result.get('compute_seconds')) and result['compute_seconds']>=0
+        and all(type(result.get(k)) is int and 0<=result[k]<=spec.policy.gpu_budget_mib*1024**2
+            for k in ('peak_allocated_bytes','peak_reserved_bytes'))
+        and result['peak_allocated_bytes']<=result['peak_reserved_bytes']
+        and result.get('no_more_gpu_launches_after_finished_marker') is True
+        and result.get('training_resume_authorized_by_this_probe') is False
+        and result.get('hard_compute_partition') is False and result.get('zero_impact_claimed') is False,'actual_fixed_arithmetic_required')
+    return result
+
+
+def typed_cleanup(guard,audit,spec):
+    raw=dict(audit['snapshot']);raw['gpus']=tuple(guard.GpuState(**v) for v in raw['gpus'])
+    raw['gpu_processes']=tuple(guard.GpuProcess(**v) for v in raw['gpu_processes']);snapshot=guard.ResourceSnapshot(**raw)
+    observed=audit.get('observed_monotonic');receipt=audit.get('receipt')
+    require(finite(observed) and 0<=observed-snapshot.observed_monotonic<=spec.policy.max_snapshot_age_seconds
+        and type(receipt) is dict and receipt.get('job_id')==spec.job_id and receipt.get('gpu_uuid')==spec.gpu_uuid
+        and receipt.get('guardian_sha256')==spec.guardian_sha256 and type(audit.get('cgroup_members')) is list
+        and audit.get('source_pins_unchanged') is True and audit.get('proc_scan_complete') is True
+        and audit.get('owned_cwd_processes')==[],'fresh_owned_cleanup_inventory_required')
+    return guard.finalize_cleanup(receipt,unit_inactive=audit.get('unit_inactive'),cgroup_members=audit['cgroup_members'],
+        gpu_processes=snapshot.gpu_processes,gpu_telemetry_complete=snapshot.gpu_telemetry_complete,
+        guardian_identity_absent=audit.get('guardian_identity_absent'))
+
+
+def validate_staged_success(report,*,guard,protocol,expected_parent_sha256,expected_guard_sha256,
+        expected_protocol_sha256,expected_cpu_parent_sha256,expected_cpu_report_sha256,expected_worker_sha256):
+    """Pure proof replay. Caller pins namespaces and compares returned runtime to its spec.
+
+    No files, credentials, process/control APIs or installed packages are read.
+    Source namespaces must already be verified from the supplied SHA by caller.
+    """
+    require(all(type(v) is str and _SHA.fullmatch(v) is not None for v in (expected_parent_sha256,expected_guard_sha256,
+        expected_protocol_sha256,expected_cpu_parent_sha256,expected_cpu_report_sha256,expected_worker_sha256)),'registered_proof_sources_required')
+    t={'guard':guard,'protocol':protocol};g=guard;spec=reconstruct_spec(t,report['spec']);job=report.get('job_id')
+    expected_profile={'schema_version':1,'purpose':'reviewed_lab_selected_gpu_quiescence_profile_v2','execution_scope':'warmup',
+        'protocol_sha256':expected_protocol_sha256,'frontend_sha256':None,'base_a5_sha256':A5_SHA,'gpu_uuid':GPU,
+        'policy_sha256':digest(canonical(asdict(spec.policy))),'cpu_protocol_parent_sha256':expected_cpu_parent_sha256,
+        'cpu_protocol_report':{'path':spec.cwd+'/quiescence-cpu-protocol-report.json','sha256':expected_cpu_report_sha256},
+        'gpu_warmup_parent_sha256':None,'gpu_warmup_report':None}
+    t['expected_profile']=expected_profile;required_pins={spec.cwd+'/lab_guard.py':expected_guard_sha256,
+        spec.cwd+'/lab-quiescent-cuda-smoke-v1.py':expected_worker_sha256,spec.cwd+'/quiescence-profile.json':digest(canonical(expected_profile)),
+        spec.cwd+'/quiescence-protocol.py':expected_protocol_sha256,spec.cwd+'/quiescence-cpu-validator.py':expected_cpu_parent_sha256,
+        spec.cwd+'/quiescence-cpu-guard.py':CPU_GUARD_SHA,spec.cwd+'/quiescence-cpu-protocol-report.json':expected_cpu_report_sha256}
+    pins=dict(spec.command.readonly_file_pins)
+    require(len(pins)==len(spec.command.readonly_file_pins) and all(pins.get(k)==v for k,v in required_pins.items())
+        and spec.command.quiescence_profile_pin==(spec.cwd+'/quiescence-profile.json',digest(canonical(expected_profile))),
+        'source_bound_profile_and_protocol_closure_required')
+    require(type(job) is str and str(UUID(job))==job and spec.job_id==job and spec.guardian_sha256==expected_guard_sha256
+        and spec.guardian_path==spec.cwd+'/lab_guard.py' and spec.approved_root==ROOT and spec.cwd==ROOT+'/'+job and spec.own_uid==1015
+        and spec.gpu_uuid==GPU and asdict(spec.policy)==asdict(fixed_policy(g)) and spec.command.arguments==()
+        and spec.command.entrypoint==spec.cwd+'/lab-quiescent-cuda-smoke-v1.py' and spec.command.entrypoint_sha256==expected_worker_sha256
+        and spec.command.python_executable=='/usr/bin/python3.10'
+        and spec.command.python_sha256=='a2f33a6e006989270f4340528eb61f8f97366e00a5d1b602ac8672ea44fc56ae'
+        and spec.command.runtime_probe_scope==SCOPE and spec.command.training_scope is None and spec.command.fit_probe_scope is None
+        and report.get('parent_source_sha256')==expected_parent_sha256 and report.get('state')=='quiescent_cuda_arithmetic_and_cleanup_verified'
+        and report.get('cpu_protocol_report_sha256')==expected_cpu_report_sha256
+        and type(report.get('exit_code')) is int and report['exit_code']==0 and report.get('execution_attempted') is True
+        and report.get('ssh_connection_closed') is True and report.get('model_loaded') is False
+        and report.get('training_performed') is False and report.get('other_processes_modified') is False
+        and report.get('error_type') is None and report.get('lease_channel_close_unverified') is None
+        and report.get('sftp_close_unverified') is None and not any(k.endswith('_error_type') for k in report),'actual_successful_owned_warmup_required')
+    audit=report['post_exit_audit'];cleanup=typed_cleanup(g,audit,spec)
+    require(cleanup.get('cleanup_verified') is True and cleanup.get('remaining_owned_gpu_processes')==0
+        and report.get('cleanup_verified') is True and report.get('remaining_owned_gpu_processes')==0
+        and audit.get('unit_inactive') is True and audit.get('cgroup_members')==[] and audit.get('owned_cwd_processes')==[]
+        and audit.get('guardian_identity_absent') is True,'actual_typed_complete_cleanup_required')
+    receipt=audit['receipt'];require(receipt.get('state')=='worker_succeeded' and type(receipt.get('worker_exit_code')) is int and receipt['worker_exit_code']==0
+        and receipt.get('guardian_sha256')==expected_guard_sha256 and receipt.get('policy_sha256')==digest(canonical(asdict(spec.policy)))
+        and receipt.get('runtime_probe_scope')==SCOPE and receipt.get('runtime_registration')==asdict(spec.command.runtime_registration)
+        and type(receipt.get('quiescence_monitor_checks')) is int and receipt['quiescence_monitor_checks']>=1
+        and finite(receipt.get('quiescence_observed_max_gap_seconds')) and 0<=receipt['quiescence_observed_max_gap_seconds']<=.5
+        and receipt.get('quiescence_final_poll_freshness_verified') is True,'actual_guardian_scope_and_monitor_required')
+    runtime=audit.get('runtime_receipt') or {};registration=asdict(spec.command.runtime_registration)
+    require(runtime.get('state')=='completed_runtime_reverified' and runtime.get('tree_reverified_after_entrypoint') is True
+        and runtime.get('registration')==registration and runtime.get('after_registration')==registration
+        and runtime.get('file_count')==21218==runtime.get('after_file_count')
+        and runtime.get('site_bytes')==7294966618==runtime.get('after_site_bytes')
+        and runtime.get('isolated') is True and runtime.get('no_site') is True and runtime.get('dont_write_bytecode') is True,
+        'actual_whole_runtime_prepost_required')
+    allocator=audit.get('allocator_receipt') or {}
+    require(allocator.get('runtime_probe_scope')==SCOPE and allocator.get('runtime_registration')==registration
+        and allocator.get('gpu_uuid')==GPU and allocator.get('allocator_budget_bytes')==1024**3
+        and allocator.get('backend')=='pytorch_caching_allocator' and allocator.get('hard_gpu_isolation') is False
+        and finite(allocator.get('fraction')) and 0<allocator['fraction']<=spec.policy.gpu_fraction,'actual_allocator_scope_required')
+    for name in ('kernel_control_initial','kernel_control_last'):
+        value=dict(receipt.get(name) or {})
+        if 'members' in value:value['members']=tuple(value['members'])
+        controls=g.CgroupEvidence(**value)
+        require(not g._control_reasons(controls,spec.policy,now=controls.observed_monotonic,
+            expected_unit=spec.unit,expected_main_pid=receipt['guardian']['pid']),'actual_kernel_control_readback_required')
+    result=validate_artifacts(t,report,spec)
+    require(finite(report.get('elapsed_wall_seconds')) and report['elapsed_wall_seconds']>0
+        and result.get('allocator_fraction')==allocator['fraction'] and report.get('run_ledger_modified') is False
+        and report.get('lab_ledger_before_sha256')==report.get('lab_ledger_after_sha256')
+        and type(report.get('lab_ledger_before_sha256')) is str and _SHA.fullmatch(report['lab_ledger_before_sha256']) is not None,
+        'retained_history_and_allocator_binding_required')
+    return {'state':'quiescent_cuda_arithmetic_and_cleanup_verified','job_id':job,'cleanup_verified':True,'remaining_owned_gpu_processes':0,
+        'whole_runtime_file_count':21218,'whole_runtime_site_bytes':7294966618,'runtime_registration':registration,
+        'cpu_protocol_report_sha256':expected_cpu_report_sha256,'gpu_uuid':GPU,'quiet_windows':result['pacing']['completed_quiet_windows'],
+        'profile':expected_profile,'policy_sha256':expected_profile['policy_sha256'],
+        'training_resume_authorized_by_this_probe':False,'model_loaded':False,'training_performed':False,'hard_compute_partition':False,'zero_impact_claimed':False}
+
+
+def validate_success(report,*,expected_parent_sha256,guard=None):
+    require(type(expected_parent_sha256) is str and _SHA.fullmatch(expected_parent_sha256) is not None
+        and digest(local_bytes(SELF,limit=512*1024))==expected_parent_sha256,'actual_parent_source_changed')
+    t=tools();g=t['guard'];spec=reconstruct_spec(t,report['spec']);job=report.get('job_id')
+    if guard is not None:require(digest(local_bytes(guard.__file__,limit=512*1024))==GUARD_SHA,'validator_guard_namespace_changed')
+    context=parent_evidence(t);expected_inputs=source_inputs(t,spec.cwd,spec.policy)
+    expected=make_spec(t,job,report['preflight'],context,expected_inputs)
+    require(canonical(asdict(spec))==canonical(asdict(expected)),'exact_reviewed_spec_and_readonly_closure_required')
+    qualified=validate_staged_success(report,guard=g,protocol=t['protocol'],expected_parent_sha256=expected_parent_sha256,
+        expected_guard_sha256=GUARD_SHA,expected_protocol_sha256=PROTOCOL_SHA,expected_cpu_parent_sha256=CPU_PARENT_SHA,
+        expected_cpu_report_sha256=CPU_REPORT_SHA,expected_worker_sha256=WORKER_SHA)
+    snapshot=QA/(job+'-source');require(report.get('local_source_snapshot')==str(snapshot),'fixed_local_snapshot_required')
+    raw_history=local_bytes(snapshot/'lab-run-before.json')
+    require(digest(raw_history)==report.get('lab_ledger_before_sha256') and json.loads(raw_history).get('active_job_id') is None,
+        'original_idle_history_snapshot_required')
+    required_sources=[SELF,BASE_SOURCE,GUARD_SOURCE,WORKER_SOURCE,PROTOCOL_SOURCE,CPU_PARENT_SOURCE,CPU_GUARD_SOURCE]
+    require(report.get('source_pins')=={str(p):digest(local_bytes(p,limit=512*1024)) for p in required_sources},'actual_source_closure_changed')
+    for name,(_,raw) in expected_inputs.items():require(local_bytes(snapshot/name)==raw,'source_snapshot_changed')
+    claim=report.get('persistent_claim') or {};claim_path=QA/'claims'/(claim.get('recipe_sha256','invalid')+'.json')
+    require(claim.get('path')==str(claim_path),'own_persistent_claim_required')
+    value=json.loads(local_bytes(claim_path,claim.get('sha256'),65536))
+    recipe={'parent_source_sha256':expected_parent_sha256,'source_pins':report['source_pins'],
+        'cpu_protocol_report_sha256':CPU_REPORT_SHA,'retained_same_run_ledger_sha256':report['lab_ledger_before_sha256']}
+    require(value.get('recipe')==recipe and value.get('recipe_sha256')==digest(canonical(recipe))==claim['recipe_sha256']
+        and value.get('job_id')==job and value.get('report_path')==str(QA/(job+'.json')),'original_persistent_claim_changed')
+    return qualified
+
+
+def execute():
+    t=tools();context=parent_evidence(t);base=t['base'];g=t['guard']
+    with same_lab_lock():return run_owned(t,context)
+
+
+def reserve_claim(sources,cpu_report_sha256,history_sha256,job):
+    recipe={'parent_source_sha256':sources[str(SELF)],'source_pins':sources,
+        'cpu_protocol_report_sha256':cpu_report_sha256,'retained_same_run_ledger_sha256':history_sha256}
+    signature=digest(canonical(recipe));folder=QA/'claims';folder.mkdir(parents=True,exist_ok=True)
+    path=folder/(signature+'.json')
+    value={'schema_version':1,'purpose':'quiescent_cuda_warmup_reserved_never_reset_v1','recipe_sha256':signature,
+        'recipe':recipe,'job_id':job,'report_path':str(QA/(job+'.json')),'created_at':time.time()}
+    try:
+        with path.open('xb') as stream:stream.write(canonical(value));stream.flush();os.fsync(stream.fileno())
+    except FileExistsError:
+        prior=json.loads(local_bytes(path,limit=65536));prior_job=prior.get('job_id')
+        require(prior.get('recipe_sha256')==signature and prior.get('recipe')==recipe and type(prior_job) is str
+            and str(UUID(prior_job))==prior_job and prior.get('report_path')==str(QA/(prior_job+'.json')),'existing_claim_unknown')
+        error=ValueError('lab_quiescent_parent_unchanged_recipe_already_claimed')
+        error.prior_report={'job_id':prior_job,'path':prior['report_path'],'claim_sha256':digest(local_bytes(path,limit=65536))}
+        raise error
+    return {'path':str(path),'sha256':digest(local_bytes(path,limit=65536)),'recipe_sha256':signature}
+
+
+def run_owned(t,context):
+    base=t['base'];g=t['guard'];history=ledger_idle()
+    require(digest(history)==t['cpu_report'].get('retained_same_run_ledger_sha256'),'cpu_protocol_original_history_changed')
+    local_sources=[SELF,BASE_SOURCE,GUARD_SOURCE,WORKER_SOURCE,PROTOCOL_SOURCE,CPU_PARENT_SOURCE,CPU_GUARD_SOURCE]
+    sources={str(p):digest(local_bytes(p,limit=512*1024)) for p in local_sources}
+    job=str(uuid4());cwd=ROOT+'/'+job
+    claim=reserve_claim(sources,CPU_REPORT_SHA,digest(history),job)
+    require(not (QA/(job+'.json')).exists(),'fresh_uuid_required')
+    path=QA/(job+'.json');snapshot=QA/(job+'-source');snapshot.mkdir()
+    policy=fixed_policy(g);inputs=source_inputs(t,cwd,policy)
+    for name,(source,raw) in inputs.items():(snapshot/name).write_bytes(raw)
+    (snapshot/'lab-run-before.json').write_bytes(history)
+    report={'schema_version':1,'job_id':job,'state':'created_not_connected','started_at':time.time(),'model_loaded':False,
+        'training_performed':False,'gpu_used':None,'other_processes_modified':False,'execution_attempted':False,
+        'cleanup_verified':None,'parent_source_sha256':sources[str(SELF)],'source_pins':sources,
+        'local_source_snapshot':str(snapshot),'cpu_protocol_report_sha256':CPU_REPORT_SHA,
+        'lab_ledger_before_sha256':digest(history),'run_ledger_modified':False,'persistent_claim':claim}
+    base.save_report(path,report);client=channel=sftp=None;spec=None;staging=base.no_launch_constants(job,context['finalizer_report'])
+    previous={}
+    def interrupted(signum,frame):raise InterruptedError('lab_quiescent_parent_interrupted')
+    try:
+        previous={n:signal.signal(n,interrupted) for n in (signal.SIGINT,signal.SIGTERM)}
+        report['stage']='connect';base.save_report(path,report);client=base.connect();report['connected']=True
+        platform=base.remote_json(client,base.SETUP)
+        require(platform=={'own_uid':1015,'root':ROOT,'python_sha256':base.PYTHON_SHA,'python_version':[3,10,12],
+            'isolated':True,'no_site':True},'fixed_linux_runtime_required')
+        sftp=client.open_sftp();sftp.mkdir(cwd,mode=0o700)
+        for name,(_,raw) in inputs.items():
+            with sftp.file(cwd+'/'+name,'wx') as output:output.write(raw)
+            sftp.chmod(cwd+'/'+name,0o600)
+        constants={'guard_path':cwd+'/lab_guard.py','guard_sha256':GUARD_SHA,'runtime':RUNTIME,
+            'evidence':context['evidence'],'finalizer':context['finalizer'],'lock_sha256':base.LOCK_SHA,'input_sha256':base.INPUT_SHA,
+            'installer_sha256':base.INSTALLER_SHA,'python_sha256':base.PYTHON_SHA,
+            'pins':[(cwd+'/'+name,digest(raw)) for name,(_,raw) in inputs.items()]+[(base.PYTHON,base.PYTHON_SHA)]+context['evidence']['preparation_pins']}
+        preflight=base.remote_json(client,base.PREFLIGHT,constants);spec=make_spec(t,job,preflight,context,inputs)
+        report.update(spec=asdict(spec),preflight=preflight,state='preflight_verified_not_launched')
+        base.save_report(path,report);base.save_report(snapshot/'spec.json',asdict(spec))
+        with sftp.file(cwd+'/spec.json','wx') as output:output.write(canonical(asdict(spec)))
+        sftp.chmod(cwd+'/spec.json',0o600)
+        require(all(digest(local_bytes(p,limit=512*1024))==pin for p,pin in sources.items()),'source_changed_before_dispatch')
+        channel=client.get_transport().open_session(timeout=10)
+        launch=['env','XDG_RUNTIME_DIR=/run/user/1015','DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1015/bus',
+            *g.systemd_launch_arguments(spec,cwd+'/spec.json')]
+        report.update(execution_attempted=True,state='launch_requested');base.save_report(path,report)
+        channel.exec_command(shlex.join(launch));channel.sendall(b'lease\n');started=last=time.monotonic();discarded=0
+        while not channel.exit_status_ready() and time.monotonic()-started<335:
+            if time.monotonic()-last>=.5:channel.sendall(b'lease\n');last=time.monotonic()
+            if channel.recv_ready():discarded+=len(channel.recv(65536))
+            if channel.recv_stderr_ready():discarded+=len(channel.recv_stderr(65536))
+            require(discarded<=2*1024**2,'guardian_output_limit');time.sleep(.05)
+        report.update(discarded_output_bytes=discarded,exit_code=channel.recv_exit_status() if channel.exit_status_ready() else None)
+        if report['exit_code'] is None:report['deadline_exceeded']=True
+    except BaseException as error:
+        report['error_type']=type(error).__name__
+        if isinstance(error,base.FixedHelperFailure):report['fixed_helper_failure']=error.diagnostic
+        if type(error) is ValueError and re.fullmatch(r'lab_quiescent_parent_[a-z0-9_]+',str(error)):report['error_code']=str(error)
+    finally:
+        if channel is not None:
+            try:channel.shutdown_write()
+            except Exception:pass
+            try:channel.close()
+            except Exception:report['lease_channel_close_unverified']=True
+        if sftp is not None:
+            try:sftp.close()
+            except Exception:report['sftp_close_unverified']=True
+        try:
+            if client is not None and (client.get_transport() is None or not client.get_transport().is_active()):
+                try:client.close()
+                except Exception:pass
+                client=None
+            if client is None and report.get('connected') is True:client=base.connect()
+            if client is not None and spec is not None and report.get('execution_attempted') is True:
+                audit=None;deadline=time.monotonic()+25
+                while True:
+                    audit=base.remote_json(client,base.POST_AUDIT,base.audit_constants(spec),timeout=20)
+                    report['post_exit_audit']=audit;report.update(base.evaluate_cleanup(audit,spec))
+                    if audit.get('unit_inactive') is True or time.monotonic()>=deadline:break
+                    time.sleep(.2)
+                try:report['quiescence_artifacts']=base.remote_json(client,quiescence_readback_script(base),base.audit_constants(spec),timeout=20)
+                except BaseException as error:report['quiescence_metadata_error_type']=type(error).__name__
+                report['gpu_used']=True if (audit.get('cuda_result') or {}).get('cuda_math_passed') is True else None
+            elif client is not None:
+                audit=base.remote_json(client,base.NO_LAUNCH_AUDIT,staging,timeout=20)
+                report['no_launch_audit']=audit;report.update(base.evaluate_no_launch(audit,job,execution_attempted=False))
+                if report.get('cleanup_verified') is True:report['gpu_used']=False
+        except BaseException as error:
+            report['audit_error_type']=type(error).__name__
+            if isinstance(error,base.FixedHelperFailure):report['audit_fixed_helper_failure']=error.diagnostic
+        closed=True
+        if client is not None:
+            try:client.close()
+            except Exception:closed=False
+        report.update(ssh_connection_closed=closed,ended_at=time.time(),elapsed_wall_seconds=time.time()-report['started_at'])
+        try:
+            after=local_bytes(LEDGER);report['lab_ledger_after_sha256']=digest(after);require(after==history,'lab_ledger_changed_during_warmup')
+        except Exception as error:report['ledger_error_type']=type(error).__name__
+        for n,handler in previous.items():signal.signal(n,handler)
+        report['state']='quiescent_cuda_arithmetic_and_cleanup_verified'
+        try:validate_success(report,expected_parent_sha256=report['parent_source_sha256'])
+        except Exception as error:
+            report.update(state='not_verified',qualification_error_type=type(error).__name__,
+                qualification_error_code=str(error) if type(error) is ValueError and re.fullmatch(r'lab_quiescent_parent_[a-z0-9_]+',str(error)) else None)
+        base.save_report(path,report)
+    return report
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--execute',action='store_true');args=parser.parse_args(argv)
+    if not args.execute:print(json.dumps({'state':'not_executed','model_loaded':False,'gpu_used':False}));return 0
+    logging.disable(logging.CRITICAL)
+    try:result=execute()
+    except BaseException as error:
+        print(json.dumps({'state':'not_started_or_held','error_type':type(error).__name__,
+            'error_code':str(error) if type(error) is ValueError and re.fullmatch(r'lab_quiescent_parent_[a-z0-9_]+',str(error)) else None,
+            'prior_report':getattr(error,'prior_report',None)}));return 2
+    print(json.dumps({k:result.get(k) for k in ('state','job_id','cleanup_verified','remaining_owned_gpu_processes','ssh_connection_closed','error_type','audit_error_type','qualification_error_type')}))
+    return 0 if result['state']=='quiescent_cuda_arithmetic_and_cleanup_verified' else 2
+
+
+if __name__=='__main__':raise SystemExit(main())

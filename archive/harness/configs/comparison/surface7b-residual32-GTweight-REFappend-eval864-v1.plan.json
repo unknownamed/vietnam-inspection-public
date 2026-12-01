@@ -1,0 +1,98 @@
+{
+  "UI_or_publication_prerequisite": false,
+  "adopt_gate": {
+    "TP_min": 3,
+    "FN_max": 9,
+    "FP_max": 0,
+    "original_location_matches_min": 3,
+    "native_precision_min": 0.6666666666666666,
+    "report_AUC": true,
+    "failure_action": "retain_current_GTweighted200_no_extension_or_sweep"
+  },
+  "architecture": {
+    "bytes": 963,
+    "path": "mnc_harness/surface7b_residual32_cpu_v1.py",
+    "sha256": "6e81de6ba3b0991cf81fc78d3508411c40824fbb6cf64c56b504fdc37d7a1603"
+  },
+  "automatic_execution": false,
+  "budget": {
+    "CPU_maintenance_phase_limit_seconds": null,
+    "feature_cache_loads": 864,
+    "feature_payload_bytes": 57982058496,
+    "head_eval_tiles": 864,
+    "new_backbone_forwards": 0,
+    "new_optimizer_updates": 0,
+    "official7B_model_loads": 0,
+    "total_wall_seconds": null,
+    "official_head_calls": 864,
+    "diagnostic_reference_head_calls": 1,
+    "actual_head_calls": 865
+  },
+  "checkpoint_qualifier": {
+    "path": "mnc_harness/surface7b_residual32_GTweight_REFappend_binding_v1.py",
+    "sha256": "02716b89982ca2425b89d1ad1179c4aded3f2ab33178c40eaa6933a249b64e97",
+    "bytes": 13729
+  },
+  "head_or_DEV_tuning": false,
+  "input": {
+    "bytes": 875156,
+    "path": "qa-output/surface7b-hardnegative-eval864-v1/inputs-v1.json",
+    "sha256": "92de4009aa867ecc19d2c5728094a0dcd9709355b716e4589e5400a537ee1c23"
+  },
+  "matched_control": {
+    "path": "qa-output/surface7b-residual32-GTweight-aggregate-v1/Root-GTW-score-v1.json",
+    "sha256": "ac05f5f8ac0b633980b5fc8ce7b290b70b720b81e001824f17da019bd34719a5",
+    "bytes": 124701
+  },
+  "new_7B_GPU_training_or_CAL_DEV_fit": false,
+  "plan_id": "surface7b-residual32-GTweight-REFappend-eval864-v1",
+  "purpose": "surface7B_residual_MLP32_GT_equalweight_REFappend_cached_eval864_CPU_v1",
+  "resources": {
+    "CPU_cores": 4,
+    "MemoryHigh_and_Max_GiB": 12,
+    "host_RAM_reserve_GiB": 32,
+    "normal_wall_seconds": null,
+    "resource_policy": {
+      "bytes": 1324,
+      "path": "configs/comparison/surface7b-eval864-resource-policy-v1.json",
+      "sha256": "9a689fd034b710d0a2dcebb6f569595ac089bd8b71762d95906df2ed4829ac0d"
+    }
+  },
+  "roles": {
+    "CAL": {
+      "cut": "photoMAX normal CALMAX strict greater; ties normal; DEV unused",
+      "normal_photos": 64,
+      "tiles": 576
+    },
+    "DEV": {
+      "original_instance_bbox_GT": 20,
+      "photos": 32,
+      "tiles": 288
+    }
+  },
+  "schema_version": 1,
+  "selected_head": "residual32 GTweighted originalTRAIN plus unique prior-linear-selected REF negatives final200 only",
+  "single_change": "Preserve original33259 rows including uniformREF16384 and all56positiveGT; append only14375 unique originalREF negatives from saved old-linear-top512 selection. No new photos/reselection; same positiveGTweights/classbalance/init/statistics/AdamWfresh200. Newpool47634/negative44839/positive2795; rawrowviews9526800.",
+  "state": "source_ready_Root_closed_final200_binding_freeze_and_fresh_admission_required",
+  "training_plan": {
+    "path": "configs/training/surface7b-residual32-GTweight-REFappend-head200-v1.plan.json",
+    "sha256": "f9a25399b1900a93cdb610d9d6c16b139d841e1fff7f51b145368eece705630d",
+    "bytes": 3806
+  },
+  "operational_profile": {
+    "assigned_CPU_affinity": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "official_Torch_threads": 3,
+    "reserved_CPU_cores": 4,
+    "reference_Torch_threads": 4,
+    "first_CAL_reference_diagnostic": 1,
+    "max_absolute_profile_difference": 1e-05,
+    "failure": "stop_preserve_no_sweep",
+    "diagnostic_excluded_from_CALcut_and_GT": true,
+    "no_PSI_limit_change": true
+  }
+}

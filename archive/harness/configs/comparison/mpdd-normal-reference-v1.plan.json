@@ -1,0 +1,133 @@
+{
+  "DINO_L": {
+    "coreset_dimension_reduction_reweighting_or_head_training": false,
+    "distance": "exact_cosine_1NN_distance_1_minus_max_normalized_dot_product_clamped_min0",
+    "features": "last_hidden_state_final4096patch_tokens_excluding_CLS_and4register_tokens",
+    "image_score": "maximum_patch_distance",
+    "input": "native1024_RGB_rescale1over255_ImageNet_mean_std_no_resize_or_augmentation",
+    "maximum_model_forwards": 128,
+    "maximum_worker_wall_seconds": 600,
+    "model_mode": "eval_all_parameters_frozen_no_detection_head",
+    "official_model_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "paper_reproduction_or_prior_accuracy_claimed": false,
+    "precision": "BF16_backbone_FP32_L2_normalized_patch_features_and_similarity",
+    "query_chunk_bank_tokens": 8192,
+    "reference_bank": "all32x4096_normal_patch_vectors_dimension1024_FP32",
+    "resource_profile": "local_owned_GPU_job_CPU4_privateRAM16GiB_hostreserve4GiB_GPUadmit4GiB_stop1GiB",
+    "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+    "weights_bytes": 1212559808,
+    "weights_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+  },
+  "calibration": {
+    "alpha": 0.02,
+    "calibration_sample_size_and_dependence_do_not_certify2percent_FPR": true,
+    "cutoff": "maximum_of64_calibration_normal_image_scores",
+    "evaluation_labels_or_error_examples_used_to_fit_cutoff": false,
+    "normal_only": true,
+    "positive_rule": "image_score_strictly_greater_than_cutoff",
+    "rank": "ceil((64+1)*(1-0.02))=64_one_based",
+    "same_CAL64_source_images_for_both_packages": false,
+    "scores_are_not_defect_probabilities": true,
+    "tie_rule": "normal"
+  },
+  "candidate_families_added": [],
+  "comparison_and_stopping": {
+    "DEV32_target_counts": {
+      "FP_max": 0,
+      "TP_min": 16
+    },
+    "all_existing_results_retained": true,
+    "existing_DFINE_MPDD_reference": "2520_TP0_FN16_FP2_TN14;do_not_rerun",
+    "existing_R18_MPDD_reference": "original_CPU3600_TP16_FN0_FP16_TN0;not_current_product1000;do_not_rerun",
+    "factory_or_all_products_qualified": false,
+    "if_execution_or_resource_failure": "retain_partial_forward_exposure_cost_and_cleanup;not_performance_zero;no_blind_retry",
+    "if_misses_targets": "retain_exact_failures_and_analyze_errors_without_automatic_new_families_or_parameter_sweep",
+    "if_promising": "review_crossproduct_package_evidence_and_remaining_localization_gap;declare_one_development_focus_if_sufficient;no_automatic_product_promotion",
+    "maximum_model_forwards": 128,
+    "maximum_worker_wall_seconds": 600,
+    "new_optimizer_updates": 0,
+    "no_new_environment_model_probe_or_whole_environment_reaudit": true,
+    "normal64_CAL_and_normal16_DEV_do_not_certify_population_FPR": true,
+    "original_targets": {
+      "image_recall_minimum": 0.95,
+      "normal_FPR_maximum": 0.02
+    },
+    "reuse_previous_asset_SHA_and_closed_receipts_if_current_identity_unchanged": true
+  },
+  "data": {
+    "REF_CAL_exclude_exact_decoded_RGB_groups_in_DEV_and_each_other": true,
+    "REF_CAL_source": "only_official_TRAIN_good110;14spares_for_exact_duplicate_replacement;never_borrow_TEST_normals",
+    "calibration_normal_images": 64,
+    "evaluation_defective": 16,
+    "evaluation_images": 32,
+    "evaluation_normal": 16,
+    "existing_DEV32_cohort_sha256": "50adde4f5235168b334eb7a332caacd83a87df525d92e0ae5d9df2ffda56d713",
+    "existing_DEV32_membership_unchanged": true,
+    "global_pretraining_contamination": "unknown",
+    "image_dimensions": [
+      1024,
+      1024
+    ],
+    "legacy_model_fit88_CAL22_roles_preserved_in_provenance_not_rewritten": true,
+    "native_instance_GT_available": false,
+    "native_semantic_GT_available": true,
+    "normal_registration_is_adaptation_not_zero_shot": true,
+    "official_image_GT_unchanged": true,
+    "physical_or_session_independence_verified": false,
+    "reference_normal_images": 32,
+    "role": "previously_exposed_public_development_not_unused_FINAL",
+    "selection": "SHA256_fixed_salt_mnc-dino-L-mpdd-normal-reference-v1_and_source_relative_sorted_before_outputs",
+    "source": "existing_retained_MPDD_bracket_white_native1024",
+    "source_terms": "retained_verified_CC-BY-NC-SA-4.0;mirror_distribution_not_official_archive_byte_identity;no_factory_rights_claim"
+  },
+  "native1024_resource_estimate": {
+    "basis": "Casting512128forward48.687s_peakallocated0.761GiB;native1024has4x_tokens_and16x_query_reference_similarity_pairs;not_measured_speed_or_memory",
+    "hard_budget_seconds": 600,
+    "local_owned_job_CPU4_privateRAM16GiB_host_reserve4GiB_GPUadmit4GiB_stop1GiB": true,
+    "no_parallel512_trial_or_preliminary_forward": true,
+    "rough_wall_seconds_range": [
+      200,
+      400
+    ]
+  },
+  "new_optimizer_updates": 0,
+  "not_a_resume_or_replacement_of_prior_DINO_L483_detection_head": true,
+  "plan_id": "mpdd-normal-reference-v1",
+  "primary_evidence": [
+    {
+      "supports": "frozen_high_quality_dense_features_not_this_candidate_accuracy",
+      "url": "https://ai.meta.com/research/publications/dinov3/"
+    },
+    {
+      "supports": "normal_patch_feature_memory_bank_principle_not_exact_DINO_recipe_or_paper_reproduction",
+      "url": "https://www.amazon.science/code-and-datasets/towards-total-recall-in-industrial-anomaly-detection/"
+    }
+  ],
+  "reason": "Casting same32 DINO-L TP12/FN4/FP0/TN16 versus R18 TP8/FN8/FP0/TN16; neither meets95/2 targets. Check one additional original product without new families, long head training, or parameter sweep.",
+  "recorded_UTC": "2026-10-17T03:41:25.144929+00:00",
+  "role": "one_bounded_additional_existing_product_after_promising_Casting_normal_reference",
+  "schema_version": 1,
+  "semantic_localization": {
+    "DEV_masks_or_labels_used_for_threshold": false,
+    "compare_to_existing_box_derived_semantic_masks_with_representation_explicit": true,
+    "gaussian_morphology_components_instance_GT_or_bbox_relabel": false,
+    "metrics": [
+      "mean_positive_image_IoU",
+      "micro_pixel_TP_FP_FN",
+      "GT_pixel_recall",
+      "predicted_pixel_precision",
+      "normal_positive_pixel_area"
+    ],
+    "native_grid": [
+      1024,
+      1024
+    ],
+    "no_instance_bbox_metrics": true,
+    "raw_grid": [
+      64,
+      64
+    ],
+    "rule": "raw_patch_distance_strictly_above_same_CAL64_image_cut_then_nearest_binary_to_native1024",
+    "supplier_GT": "nonzero_semantic_mask_pixels;normal_empty_mask"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "plan_id": "casting-normal-reference-v1",
+  "role": "bounded_existing_candidate_product_adaptation_development",
+  "reason": "Frozen R18 product1000 missed8/16 Casting defects with0/16 normal false positives and missed2/4 M2AD defects with3/4 normal false positives. Test one different existing-candidate package and a normal-only R18 policy adjustment; retain all prior results and models.",
+  "candidate_families_added": [],
+  "candidates": ["existing_DINOv3_L_frozen_normal_patch_reference", "existing_R18_product1000_normal_only_calibration"],
+  "new_optimizer_updates": 0,
+  "preserve_original_R18_3800_fresh_R18_600_L483_7B78_and_all_costs": true,
+  "not_a_resume_or_replacement_of_prior_DINO_L483_detection_head": true,
+  "data": {
+    "source": "retained_original_Casting512_only",
+    "reference_normal_images": 32,
+    "calibration_normal_images": 64,
+    "evaluation_images": 32,
+    "evaluation_normal": 16,
+    "evaluation_defective": 16,
+    "existing_DEV32_membership_unchanged": true,
+    "REF_CAL_exclude_exact_decoded_RGB_groups_in_DEV_and_each_other": true,
+    "selection": "fixed_salted_hash_order_before_candidate_outputs",
+    "official_original512_split": null,
+    "physical_or_session_independence_verified": false,
+    "role": "public_exposed_development_not_unused_FINAL",
+    "original_folder_GT_unchanged": true,
+    "native_instance_or_semantic_GT_available": false,
+    "image_dimensions": [512, 512],
+    "commercial_or_factory_rights_claimed": false
+  },
+  "DINO_L": {
+    "official_model_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+    "weights_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+    "weights_bytes": 1212559808,
+    "model_mode": "eval_all_parameters_frozen_no_detection_head",
+    "precision": "BF16_backbone_FP32_L2_normalized_patch_features_and_similarity",
+    "input": "native512_RGB_rescale1over255_ImageNet_mean_std_no_resize_or_augmentation",
+    "features": "last_hidden_state_final1024patch_tokens_excluding_CLS_and4register_tokens",
+    "reference_bank": "all32x1024_normal_patch_vectors_dimension1024_FP32",
+    "distance": "exact_cosine_1NN_distance_1_minus_max_normalized_dot_product_clamped_min0",
+    "query_chunk_bank_tokens": 8192,
+    "image_score": "maximum_patch_distance",
+    "coreset_dimension_reduction_reweighting_or_head_training": false,
+    "maximum_model_forwards": 128,
+    "maximum_worker_wall_seconds": 600,
+    "resource_profile": "local_owned_GPU_job_CPU4_privateRAM16GiB_hostreserve4GiB_GPUadmit4GiB_stop1GiB",
+    "paper_reproduction_or_prior_accuracy_claimed": false
+  },
+  "R18": {
+    "model_source_checkpoint_sha256": "35bdcda122e0d332d4cf641239d3c3c43e13c48fc01a413734238f3fdc444f42",
+    "maximum_new_model_forwards": 64,
+    "maximum_worker_wall_seconds": 900,
+    "runtime": "unchanged_admitted_CPU4_provider_privateWindowsJob8GiB",
+    "new_inference_only": "CAL64_native512_one_tile_per_photo",
+    "evaluation": "reuse_same_CPU_product1000_Casting32_raw_predictions_without_reinference",
+    "weights_preprocess_region_policy": "unchanged",
+    "image_score": "unchanged_maximum_native_detection_score"
+  },
+  "calibration": {
+    "same_CAL64_source_images_for_both_packages": true,
+    "normal_only": true,
+    "alpha": 0.02,
+    "rank": "ceil((64+1)*(1-0.02))=64_one_based",
+    "cutoff": "maximum_of64_calibration_normal_image_scores",
+    "positive_rule": "image_score_strictly_greater_than_cutoff",
+    "tie_rule": "normal",
+    "evaluation_labels_or_error_examples_used_to_fit_cutoff": false,
+    "calibration_sample_size_and_dependence_do_not_certify2percent_FPR": true,
+    "scores_are_not_defect_probabilities": true
+  },
+  "comparison_and_stopping": {
+    "finish_only_declared_reference_calibration_evaluation_once": true,
+    "original_targets": {"image_recall_minimum": 0.95, "normal_FPR_maximum": 0.02},
+    "Casting32_target_counts": {"minimum_TP": 16, "maximum_FP": 0},
+    "localization": "unmeasured_no_fabricated_GT",
+    "retain_uncalibrated_R18_Casting32_TP8_FN8_FP0_TN16": true,
+    "if_both_meet_counts": "prefer_lower_operational_burden_and_require_other_product_evidence_before_global_focus_switch",
+    "if_only_DINO_meets_counts_or_clearly_improves_FN_without_more_FP": "provisional_promising_adapted_package_for_one_additional_existing_product_test_not_universal_winner_or_automatic_product_replacement",
+    "if_neither_improves": "record_failed_hypothesis_and_analyze_specific_errors_before_any_one_bounded_next_action_no_automatic_hyperparameter_or_model_sweep",
+    "any_execution_failure": "retain_partial_exposure_cost_assets_and_original_failure_cleanup_owned_processes_no_performance_zero",
+    "no_more_candidates_or_long_head_training_in_this_trial": true
+  },
+  "primary_evidence": [
+    {"url": "https://ai.meta.com/research/publications/dinov3/", "supports": "frozen_high_quality_dense_features_not_this_candidate_accuracy"},
+    {"url": "https://www.amazon.science/code-and-datasets/towards-total-recall-in-industrial-anomaly-detection/", "supports": "normal_patch_feature_memory_bank_principle_not_exact_DINO_recipe_or_paper_reproduction"}
+  ],
+  "limits": [
+    "Adapted packages have normal-reference/calibration access absent from the zero-shot baseline; do not claim a pure architecture comparison.",
+    "Only one small casting cohort is compared here. Do not average away M2AD, MPDD or SoliDAIR failure, claim factory performance, or treat partial training as a model-family ceiling.",
+    "No source GT, original projects, previous checkpoints, failed receipts or exposure ledgers are changed."
+  ]
+}
