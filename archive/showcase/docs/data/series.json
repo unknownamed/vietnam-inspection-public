@@ -1,0 +1,2471 @@
+{
+  "kind": "two_separate_actual_TRAIN_loss_runs_not_performance_curves",
+  "smoothing_or_interpolation": false,
+  "all_recorded_steps_included": true,
+  "evaluation_per_step": null,
+  "reason": "These two independent training runs have final-checkpoint DEV evaluations only; no same-GT intermediate-checkpoint performance series is available.",
+  "units": {
+    "step": "actual optimizer update",
+    "loss": "recorded objective scalar, not probability/recall/FPR",
+    "exposure": "cumulative optimizer input-row or photo exposures; not unique images"
+  },
+  "series": [
+    {
+      "id": "Surface GTweighted residual32 TRAIN loss",
+      "source": {
+        "source_id": "SURFACE-TRAIN-200",
+        "sha256": "74cb3bd246acc9e0791612dbc6c583ccbc500597a08e6202415c1d009caa0ee4",
+        "bytes": 240026
+      },
+      "completion_source": {
+        "source_id": "SURFACE-TRAIN-COMPLETE",
+        "sha256": "27cb4de21811fbee419bd95af0e598c9a48167038cd0e67aad33be9726561fa2",
+        "bytes": 323133
+      },
+      "evaluation_source": {
+        "source_id": "SURFACE-DEV32",
+        "sha256": "ac05f5f8ac0b633980b5fc8ce7b290b70b720b81e001824f17da019bd34719a5",
+        "bytes": 124701
+      },
+      "training_role": "original TRAIN only, fixed 7B features; no CAL/DEV fit",
+      "positive_TRAIN_photos": 43,
+      "original_TRAIN_boxes": 56,
+      "positive_rows_per_step": 2795,
+      "negative_rows_per_step": 30464,
+      "final_optimizer_row_exposures": 6651800,
+      "final_checkpoint_step": 200,
+      "only_final200_DEV_evaluated": true,
+      "points": [
+        {
+          "step": 1,
+          "loss": 0.7715827226638794,
+          "positive_BCE_GT_weighted": 0.7942575812339783,
+          "negative_BCE": 0.7489078044891357,
+          "cumulative_optimizer_row_exposures": 33259
+        },
+        {
+          "step": 2,
+          "loss": 0.47431376576423645,
+          "positive_BCE_GT_weighted": 0.2139769196510315,
+          "negative_BCE": 0.7346506118774414,
+          "cumulative_optimizer_row_exposures": 66518
+        },
+        {
+          "step": 3,
+          "loss": 0.451364666223526,
+          "positive_BCE_GT_weighted": 0.10900262743234634,
+          "negative_BCE": 0.7937266826629639,
+          "cumulative_optimizer_row_exposures": 99777
+        },
+        {
+          "step": 4,
+          "loss": 0.45075562596321106,
+          "positive_BCE_GT_weighted": 0.07216990739107132,
+          "negative_BCE": 0.8293413519859314,
+          "cumulative_optimizer_row_exposures": 133036
+        },
+        {
+          "step": 5,
+          "loss": 0.4396699368953705,
+          "positive_BCE_GT_weighted": 0.050254546105861664,
+          "negative_BCE": 0.8290853500366211,
+          "cumulative_optimizer_row_exposures": 166295
+        },
+        {
+          "step": 6,
+          "loss": 0.4167707860469818,
+          "positive_BCE_GT_weighted": 0.036639370024204254,
+          "negative_BCE": 0.7969021797180176,
+          "cumulative_optimizer_row_exposures": 199554
+        },
+        {
+          "step": 7,
+          "loss": 0.38573452830314636,
+          "positive_BCE_GT_weighted": 0.029973816126585007,
+          "negative_BCE": 0.7414952516555786,
+          "cumulative_optimizer_row_exposures": 232813
+        },
+        {
+          "step": 8,
+          "loss": 0.3521207571029663,
+          "positive_BCE_GT_weighted": 0.029951250180602074,
+          "negative_BCE": 0.6742902398109436,
+          "cumulative_optimizer_row_exposures": 266072
+        },
+        {
+          "step": 9,
+          "loss": 0.322483628988266,
+          "positive_BCE_GT_weighted": 0.03767718747258186,
+          "negative_BCE": 0.6072900891304016,
+          "cumulative_optimizer_row_exposures": 299331
+        },
+        {
+          "step": 10,
+          "loss": 0.3018728196620941,
+          "positive_BCE_GT_weighted": 0.05492955446243286,
+          "negative_BCE": 0.5488160848617554,
+          "cumulative_optimizer_row_exposures": 332590
+        },
+        {
+          "step": 11,
+          "loss": 0.2900151014328003,
+          "positive_BCE_GT_weighted": 0.07913745939731598,
+          "negative_BCE": 0.5008927583694458,
+          "cumulative_optimizer_row_exposures": 365849
+        },
+        {
+          "step": 12,
+          "loss": 0.27976498007774353,
+          "positive_BCE_GT_weighted": 0.09969780594110489,
+          "negative_BCE": 0.4598321318626404,
+          "cumulative_optimizer_row_exposures": 399108
+        },
+        {
+          "step": 13,
+          "loss": 0.2632693946361542,
+          "positive_BCE_GT_weighted": 0.10470972955226898,
+          "negative_BCE": 0.4218290448188782,
+          "cumulative_optimizer_row_exposures": 432367
+        },
+        {
+          "step": 14,
+          "loss": 0.239619642496109,
+          "positive_BCE_GT_weighted": 0.09255188703536987,
+          "negative_BCE": 0.38668739795684814,
+          "cumulative_optimizer_row_exposures": 465626
+        },
+        {
+          "step": 15,
+          "loss": 0.21488310396671295,
+          "positive_BCE_GT_weighted": 0.07296242564916611,
+          "negative_BCE": 0.3568037748336792,
+          "cumulative_optimizer_row_exposures": 498885
+        },
+        {
+          "step": 16,
+          "loss": 0.1951412707567215,
+          "positive_BCE_GT_weighted": 0.05744550749659538,
+          "negative_BCE": 0.3328370451927185,
+          "cumulative_optimizer_row_exposures": 532144
+        },
+        {
+          "step": 17,
+          "loss": 0.18045642971992493,
+          "positive_BCE_GT_weighted": 0.051199618726968765,
+          "negative_BCE": 0.3097132444381714,
+          "cumulative_optimizer_row_exposures": 565403
+        },
+        {
+          "step": 18,
+          "loss": 0.16695263981819153,
+          "positive_BCE_GT_weighted": 0.05274354666471481,
+          "negative_BCE": 0.28116172552108765,
+          "cumulative_optimizer_row_exposures": 598662
+        },
+        {
+          "step": 19,
+          "loss": 0.152923583984375,
+          "positive_BCE_GT_weighted": 0.059121664613485336,
+          "negative_BCE": 0.24672549962997437,
+          "cumulative_optimizer_row_exposures": 631921
+        },
+        {
+          "step": 20,
+          "loss": 0.139415442943573,
+          "positive_BCE_GT_weighted": 0.0687079131603241,
+          "negative_BCE": 0.2101229727268219,
+          "cumulative_optimizer_row_exposures": 665180
+        },
+        {
+          "step": 21,
+          "loss": 0.12824779748916626,
+          "positive_BCE_GT_weighted": 0.08042298257350922,
+          "negative_BCE": 0.1760726124048233,
+          "cumulative_optimizer_row_exposures": 698439
+        },
+        {
+          "step": 22,
+          "loss": 0.12008769810199738,
+          "positive_BCE_GT_weighted": 0.09211964905261993,
+          "negative_BCE": 0.14805574715137482,
+          "cumulative_optimizer_row_exposures": 731698
+        },
+        {
+          "step": 23,
+          "loss": 0.1137518361210823,
+          "positive_BCE_GT_weighted": 0.10007068514823914,
+          "negative_BCE": 0.12743298709392548,
+          "cumulative_optimizer_row_exposures": 764957
+        },
+        {
+          "step": 24,
+          "loss": 0.10752221941947937,
+          "positive_BCE_GT_weighted": 0.100982666015625,
+          "negative_BCE": 0.11406178027391434,
+          "cumulative_optimizer_row_exposures": 798216
+        },
+        {
+          "step": 25,
+          "loss": 0.1007920652627945,
+          "positive_BCE_GT_weighted": 0.09453768283128738,
+          "negative_BCE": 0.10704644024372101,
+          "cumulative_optimizer_row_exposures": 831475
+        },
+        {
+          "step": 26,
+          "loss": 0.09433702379465103,
+          "positive_BCE_GT_weighted": 0.08359533548355103,
+          "negative_BCE": 0.10507871210575104,
+          "cumulative_optimizer_row_exposures": 864734
+        },
+        {
+          "step": 27,
+          "loss": 0.0891631618142128,
+          "positive_BCE_GT_weighted": 0.0718519315123558,
+          "negative_BCE": 0.1064743921160698,
+          "cumulative_optimizer_row_exposures": 897993
+        },
+        {
+          "step": 28,
+          "loss": 0.0854606032371521,
+          "positive_BCE_GT_weighted": 0.06176913529634476,
+          "negative_BCE": 0.10915206372737885,
+          "cumulative_optimizer_row_exposures": 931252
+        },
+        {
+          "step": 29,
+          "loss": 0.08257792145013809,
+          "positive_BCE_GT_weighted": 0.05423405393958092,
+          "negative_BCE": 0.11092179268598557,
+          "cumulative_optimizer_row_exposures": 964511
+        },
+        {
+          "step": 30,
+          "loss": 0.07970326393842697,
+          "positive_BCE_GT_weighted": 0.04927758872509003,
+          "negative_BCE": 0.11012893915176392,
+          "cumulative_optimizer_row_exposures": 997770
+        },
+        {
+          "step": 31,
+          "loss": 0.07646018266677856,
+          "positive_BCE_GT_weighted": 0.046682603657245636,
+          "negative_BCE": 0.10623776912689209,
+          "cumulative_optimizer_row_exposures": 1031029
+        },
+        {
+          "step": 32,
+          "loss": 0.0730283111333847,
+          "positive_BCE_GT_weighted": 0.04615785926580429,
+          "negative_BCE": 0.09989875555038452,
+          "cumulative_optimizer_row_exposures": 1064288
+        },
+        {
+          "step": 33,
+          "loss": 0.06983306258916855,
+          "positive_BCE_GT_weighted": 0.04721688851714134,
+          "negative_BCE": 0.09244923293590546,
+          "cumulative_optimizer_row_exposures": 1097547
+        },
+        {
+          "step": 34,
+          "loss": 0.06710125505924225,
+          "positive_BCE_GT_weighted": 0.048951275646686554,
+          "negative_BCE": 0.08525124192237854,
+          "cumulative_optimizer_row_exposures": 1130806
+        },
+        {
+          "step": 35,
+          "loss": 0.06466446071863174,
+          "positive_BCE_GT_weighted": 0.050061099231243134,
+          "negative_BCE": 0.07926782220602036,
+          "cumulative_optimizer_row_exposures": 1164065
+        },
+        {
+          "step": 36,
+          "loss": 0.06220373511314392,
+          "positive_BCE_GT_weighted": 0.04943634197115898,
+          "negative_BCE": 0.07497113198041916,
+          "cumulative_optimizer_row_exposures": 1197324
+        },
+        {
+          "step": 37,
+          "loss": 0.05966620147228241,
+          "positive_BCE_GT_weighted": 0.04692116379737854,
+          "negative_BCE": 0.07241123914718628,
+          "cumulative_optimizer_row_exposures": 1230583
+        },
+        {
+          "step": 38,
+          "loss": 0.05732366442680359,
+          "positive_BCE_GT_weighted": 0.043398287147283554,
+          "negative_BCE": 0.07124904543161392,
+          "cumulative_optimizer_row_exposures": 1263842
+        },
+        {
+          "step": 39,
+          "loss": 0.05540928989648819,
+          "positive_BCE_GT_weighted": 0.04007411375641823,
+          "negative_BCE": 0.07074446976184845,
+          "cumulative_optimizer_row_exposures": 1297101
+        },
+        {
+          "step": 40,
+          "loss": 0.053812175989151,
+          "positive_BCE_GT_weighted": 0.037712570279836655,
+          "negative_BCE": 0.06991177797317505,
+          "cumulative_optimizer_row_exposures": 1330360
+        },
+        {
+          "step": 41,
+          "loss": 0.05222049728035927,
+          "positive_BCE_GT_weighted": 0.036473676562309265,
+          "negative_BCE": 0.06796731799840927,
+          "cumulative_optimizer_row_exposures": 1363619
+        },
+        {
+          "step": 42,
+          "loss": 0.05048826336860657,
+          "positive_BCE_GT_weighted": 0.03619220480322838,
+          "negative_BCE": 0.06478432565927505,
+          "cumulative_optimizer_row_exposures": 1396878
+        },
+        {
+          "step": 43,
+          "loss": 0.048770345747470856,
+          "positive_BCE_GT_weighted": 0.03659156337380409,
+          "negative_BCE": 0.06094913184642792,
+          "cumulative_optimizer_row_exposures": 1430137
+        },
+        {
+          "step": 44,
+          "loss": 0.04730618745088577,
+          "positive_BCE_GT_weighted": 0.03722560778260231,
+          "negative_BCE": 0.057386770844459534,
+          "cumulative_optimizer_row_exposures": 1463396
+        },
+        {
+          "step": 45,
+          "loss": 0.04611130431294441,
+          "positive_BCE_GT_weighted": 0.0373338982462883,
+          "negative_BCE": 0.054888710379600525,
+          "cumulative_optimizer_row_exposures": 1496655
+        },
+        {
+          "step": 46,
+          "loss": 0.044959645718336105,
+          "positive_BCE_GT_weighted": 0.03609684482216835,
+          "negative_BCE": 0.05382244661450386,
+          "cumulative_optimizer_row_exposures": 1529914
+        },
+        {
+          "step": 47,
+          "loss": 0.0437125563621521,
+          "positive_BCE_GT_weighted": 0.03335116431117058,
+          "negative_BCE": 0.05407394841313362,
+          "cumulative_optimizer_row_exposures": 1563173
+        },
+        {
+          "step": 48,
+          "loss": 0.04249163717031479,
+          "positive_BCE_GT_weighted": 0.029863983392715454,
+          "negative_BCE": 0.055119287222623825,
+          "cumulative_optimizer_row_exposures": 1596432
+        },
+        {
+          "step": 49,
+          "loss": 0.04143112897872925,
+          "positive_BCE_GT_weighted": 0.026719367131590843,
+          "negative_BCE": 0.056142888963222504,
+          "cumulative_optimizer_row_exposures": 1629691
+        },
+        {
+          "step": 50,
+          "loss": 0.04045873507857323,
+          "positive_BCE_GT_weighted": 0.024631397798657417,
+          "negative_BCE": 0.05628607049584389,
+          "cumulative_optimizer_row_exposures": 1662950
+        },
+        {
+          "step": 51,
+          "loss": 0.03942915052175522,
+          "positive_BCE_GT_weighted": 0.02380756288766861,
+          "negative_BCE": 0.055050741881132126,
+          "cumulative_optimizer_row_exposures": 1696209
+        },
+        {
+          "step": 52,
+          "loss": 0.03834753483533859,
+          "positive_BCE_GT_weighted": 0.024120859801769257,
+          "negative_BCE": 0.05257420986890793,
+          "cumulative_optimizer_row_exposures": 1729468
+        },
+        {
+          "step": 53,
+          "loss": 0.037349849939346313,
+          "positive_BCE_GT_weighted": 0.025187857449054718,
+          "negative_BCE": 0.04951184615492821,
+          "cumulative_optimizer_row_exposures": 1762727
+        },
+        {
+          "step": 54,
+          "loss": 0.036492832005023956,
+          "positive_BCE_GT_weighted": 0.02633199468255043,
+          "negative_BCE": 0.04665367305278778,
+          "cumulative_optimizer_row_exposures": 1795986
+        },
+        {
+          "step": 55,
+          "loss": 0.03566918894648552,
+          "positive_BCE_GT_weighted": 0.02676290087401867,
+          "negative_BCE": 0.04457547888159752,
+          "cumulative_optimizer_row_exposures": 1829245
+        },
+        {
+          "step": 56,
+          "loss": 0.03478853404521942,
+          "positive_BCE_GT_weighted": 0.026101045310497284,
+          "negative_BCE": 0.04347602277994156,
+          "cumulative_optimizer_row_exposures": 1862504
+        },
+        {
+          "step": 57,
+          "loss": 0.033920638263225555,
+          "positive_BCE_GT_weighted": 0.02467210218310356,
+          "negative_BCE": 0.04316917061805725,
+          "cumulative_optimizer_row_exposures": 1895763
+        },
+        {
+          "step": 58,
+          "loss": 0.03315497189760208,
+          "positive_BCE_GT_weighted": 0.023139167577028275,
+          "negative_BCE": 0.04317077621817589,
+          "cumulative_optimizer_row_exposures": 1929022
+        },
+        {
+          "step": 59,
+          "loss": 0.03245280683040619,
+          "positive_BCE_GT_weighted": 0.02199453115463257,
+          "negative_BCE": 0.04291108623147011,
+          "cumulative_optimizer_row_exposures": 1962281
+        },
+        {
+          "step": 60,
+          "loss": 0.03173815459012985,
+          "positive_BCE_GT_weighted": 0.021417582407593727,
+          "negative_BCE": 0.04205872491002083,
+          "cumulative_optimizer_row_exposures": 1995540
+        },
+        {
+          "step": 61,
+          "loss": 0.031030787155032158,
+          "positive_BCE_GT_weighted": 0.021340951323509216,
+          "negative_BCE": 0.0407206229865551,
+          "cumulative_optimizer_row_exposures": 2028799
+        },
+        {
+          "step": 62,
+          "loss": 0.030392393469810486,
+          "positive_BCE_GT_weighted": 0.02146303281188011,
+          "negative_BCE": 0.03932175412774086,
+          "cumulative_optimizer_row_exposures": 2062058
+        },
+        {
+          "step": 63,
+          "loss": 0.02980179339647293,
+          "positive_BCE_GT_weighted": 0.021311867982149124,
+          "negative_BCE": 0.03829171881079674,
+          "cumulative_optimizer_row_exposures": 2095317
+        },
+        {
+          "step": 64,
+          "loss": 0.02919667400419712,
+          "positive_BCE_GT_weighted": 0.02057676389813423,
+          "negative_BCE": 0.03781658411026001,
+          "cumulative_optimizer_row_exposures": 2128576
+        },
+        {
+          "step": 65,
+          "loss": 0.028597179800271988,
+          "positive_BCE_GT_weighted": 0.019423967227339745,
+          "negative_BCE": 0.03777039423584938,
+          "cumulative_optimizer_row_exposures": 2161835
+        },
+        {
+          "step": 66,
+          "loss": 0.028059329837560654,
+          "positive_BCE_GT_weighted": 0.018328959122300148,
+          "negative_BCE": 0.03778969869017601,
+          "cumulative_optimizer_row_exposures": 2195094
+        },
+        {
+          "step": 67,
+          "loss": 0.02756490930914879,
+          "positive_BCE_GT_weighted": 0.01766796223819256,
+          "negative_BCE": 0.03746185451745987,
+          "cumulative_optimizer_row_exposures": 2228353
+        },
+        {
+          "step": 68,
+          "loss": 0.027061983942985535,
+          "positive_BCE_GT_weighted": 0.01754072681069374,
+          "negative_BCE": 0.03658324107527733,
+          "cumulative_optimizer_row_exposures": 2261612
+        },
+        {
+          "step": 69,
+          "loss": 0.026555048301815987,
+          "positive_BCE_GT_weighted": 0.017807133495807648,
+          "negative_BCE": 0.035302963107824326,
+          "cumulative_optimizer_row_exposures": 2294871
+        },
+        {
+          "step": 70,
+          "loss": 0.026079263538122177,
+          "positive_BCE_GT_weighted": 0.018146879971027374,
+          "negative_BCE": 0.03401164710521698,
+          "cumulative_optimizer_row_exposures": 2328130
+        },
+        {
+          "step": 71,
+          "loss": 0.025628019124269485,
+          "positive_BCE_GT_weighted": 0.018174583092331886,
+          "negative_BCE": 0.033081453293561935,
+          "cumulative_optimizer_row_exposures": 2361389
+        },
+        {
+          "step": 72,
+          "loss": 0.02517775073647499,
+          "positive_BCE_GT_weighted": 0.017694907262921333,
+          "negative_BCE": 0.0326605923473835,
+          "cumulative_optimizer_row_exposures": 2394648
+        },
+        {
+          "step": 73,
+          "loss": 0.024743810296058655,
+          "positive_BCE_GT_weighted": 0.016867145895957947,
+          "negative_BCE": 0.03262047469615936,
+          "cumulative_optimizer_row_exposures": 2427907
+        },
+        {
+          "step": 74,
+          "loss": 0.02434193342924118,
+          "positive_BCE_GT_weighted": 0.016037698835134506,
+          "negative_BCE": 0.032646168023347855,
+          "cumulative_optimizer_row_exposures": 2461166
+        },
+        {
+          "step": 75,
+          "loss": 0.023950127884745598,
+          "positive_BCE_GT_weighted": 0.015469931066036224,
+          "negative_BCE": 0.03243032470345497,
+          "cumulative_optimizer_row_exposures": 2494425
+        },
+        {
+          "step": 76,
+          "loss": 0.023553701117634773,
+          "positive_BCE_GT_weighted": 0.015237640589475632,
+          "negative_BCE": 0.031869761645793915,
+          "cumulative_optimizer_row_exposures": 2527684
+        },
+        {
+          "step": 77,
+          "loss": 0.023171937093138695,
+          "positive_BCE_GT_weighted": 0.01523593533784151,
+          "negative_BCE": 0.031107937917113304,
+          "cumulative_optimizer_row_exposures": 2560943
+        },
+        {
+          "step": 78,
+          "loss": 0.022816218435764313,
+          "positive_BCE_GT_weighted": 0.015237390995025635,
+          "negative_BCE": 0.03039504773914814,
+          "cumulative_optimizer_row_exposures": 2594202
+        },
+        {
+          "step": 79,
+          "loss": 0.02247101254761219,
+          "positive_BCE_GT_weighted": 0.01503776852041483,
+          "negative_BCE": 0.029904255643486977,
+          "cumulative_optimizer_row_exposures": 2627461
+        },
+        {
+          "step": 80,
+          "loss": 0.02213023044168949,
+          "positive_BCE_GT_weighted": 0.014624998904764652,
+          "negative_BCE": 0.029635461047291756,
+          "cumulative_optimizer_row_exposures": 2660720
+        },
+        {
+          "step": 81,
+          "loss": 0.021803343668580055,
+          "positive_BCE_GT_weighted": 0.014169539324939251,
+          "negative_BCE": 0.029437148943543434,
+          "cumulative_optimizer_row_exposures": 2693979
+        },
+        {
+          "step": 82,
+          "loss": 0.02148657664656639,
+          "positive_BCE_GT_weighted": 0.013852739706635475,
+          "negative_BCE": 0.029120411723852158,
+          "cumulative_optimizer_row_exposures": 2727238
+        },
+        {
+          "step": 83,
+          "loss": 0.021171359345316887,
+          "positive_BCE_GT_weighted": 0.013740252703428268,
+          "negative_BCE": 0.028602465987205505,
+          "cumulative_optimizer_row_exposures": 2760497
+        },
+        {
+          "step": 84,
+          "loss": 0.020866040140390396,
+          "positive_BCE_GT_weighted": 0.013761671259999275,
+          "negative_BCE": 0.027970410883426666,
+          "cumulative_optimizer_row_exposures": 2793756
+        },
+        {
+          "step": 85,
+          "loss": 0.020578032359480858,
+          "positive_BCE_GT_weighted": 0.013750188983976841,
+          "negative_BCE": 0.0274058748036623,
+          "cumulative_optimizer_row_exposures": 2827015
+        },
+        {
+          "step": 86,
+          "loss": 0.020297056064009666,
+          "positive_BCE_GT_weighted": 0.01355175394564867,
+          "negative_BCE": 0.027042359113693237,
+          "cumulative_optimizer_row_exposures": 2860274
+        },
+        {
+          "step": 87,
+          "loss": 0.02001725696027279,
+          "positive_BCE_GT_weighted": 0.013162585906684399,
+          "negative_BCE": 0.026871927082538605,
+          "cumulative_optimizer_row_exposures": 2893533
+        },
+        {
+          "step": 88,
+          "loss": 0.019745897501707077,
+          "positive_BCE_GT_weighted": 0.012734899297356606,
+          "negative_BCE": 0.02675689570605755,
+          "cumulative_optimizer_row_exposures": 2926792
+        },
+        {
+          "step": 89,
+          "loss": 0.01948360726237297,
+          "positive_BCE_GT_weighted": 0.01243628840893507,
+          "negative_BCE": 0.026530925184488297,
+          "cumulative_optimizer_row_exposures": 2960051
+        },
+        {
+          "step": 90,
+          "loss": 0.019226212054491043,
+          "positive_BCE_GT_weighted": 0.012330198660492897,
+          "negative_BCE": 0.02612222544848919,
+          "cumulative_optimizer_row_exposures": 2993310
+        },
+        {
+          "step": 91,
+          "loss": 0.018977008759975433,
+          "positive_BCE_GT_weighted": 0.012352405115962029,
+          "negative_BCE": 0.02560161054134369,
+          "cumulative_optimizer_row_exposures": 3026569
+        },
+        {
+          "step": 92,
+          "loss": 0.018736926838755608,
+          "positive_BCE_GT_weighted": 0.01235829759389162,
+          "negative_BCE": 0.02511555515229702,
+          "cumulative_optimizer_row_exposures": 3059828
+        },
+        {
+          "step": 93,
+          "loss": 0.018499474972486496,
+          "positive_BCE_GT_weighted": 0.012228153645992279,
+          "negative_BCE": 0.024770796298980713,
+          "cumulative_optimizer_row_exposures": 3093087
+        },
+        {
+          "step": 94,
+          "loss": 0.0182645246386528,
+          "positive_BCE_GT_weighted": 0.011964870616793633,
+          "negative_BCE": 0.02456417866051197,
+          "cumulative_optimizer_row_exposures": 3126346
+        },
+        {
+          "step": 95,
+          "loss": 0.018037259578704834,
+          "positive_BCE_GT_weighted": 0.011676006019115448,
+          "negative_BCE": 0.02439851313829422,
+          "cumulative_optimizer_row_exposures": 3159605
+        },
+        {
+          "step": 96,
+          "loss": 0.01781626045703888,
+          "positive_BCE_GT_weighted": 0.01146682444959879,
+          "negative_BCE": 0.024165695533156395,
+          "cumulative_optimizer_row_exposures": 3192864
+        },
+        {
+          "step": 97,
+          "loss": 0.017598632723093033,
+          "positive_BCE_GT_weighted": 0.011363777332007885,
+          "negative_BCE": 0.023833489045500755,
+          "cumulative_optimizer_row_exposures": 3226123
+        },
+        {
+          "step": 98,
+          "loss": 0.01738584041595459,
+          "positive_BCE_GT_weighted": 0.011308882385492325,
+          "negative_BCE": 0.023462796583771706,
+          "cumulative_optimizer_row_exposures": 3259382
+        },
+        {
+          "step": 99,
+          "loss": 0.01717737317085266,
+          "positive_BCE_GT_weighted": 0.011209915392100811,
+          "negative_BCE": 0.023144831880927086,
+          "cumulative_optimizer_row_exposures": 3292641
+        },
+        {
+          "step": 100,
+          "loss": 0.01697157323360443,
+          "positive_BCE_GT_weighted": 0.011021340265870094,
+          "negative_BCE": 0.02292180433869362,
+          "cumulative_optimizer_row_exposures": 3325900
+        },
+        {
+          "step": 101,
+          "loss": 0.01677083782851696,
+          "positive_BCE_GT_weighted": 0.01078488864004612,
+          "negative_BCE": 0.0227567870169878,
+          "cumulative_optimizer_row_exposures": 3359159
+        },
+        {
+          "step": 102,
+          "loss": 0.01657620072364807,
+          "positive_BCE_GT_weighted": 0.01058274321258068,
+          "negative_BCE": 0.02256966009736061,
+          "cumulative_optimizer_row_exposures": 3392418
+        },
+        {
+          "step": 103,
+          "loss": 0.016384834423661232,
+          "positive_BCE_GT_weighted": 0.010462828911840916,
+          "negative_BCE": 0.022306839004158974,
+          "cumulative_optimizer_row_exposures": 3425677
+        },
+        {
+          "step": 104,
+          "loss": 0.01619618758559227,
+          "positive_BCE_GT_weighted": 0.010406731627881527,
+          "negative_BCE": 0.021985644474625587,
+          "cumulative_optimizer_row_exposures": 3458936
+        },
+        {
+          "step": 105,
+          "loss": 0.01601164974272251,
+          "positive_BCE_GT_weighted": 0.01034869160503149,
+          "negative_BCE": 0.021674606949090958,
+          "cumulative_optimizer_row_exposures": 3492195
+        },
+        {
+          "step": 106,
+          "loss": 0.015830617398023605,
+          "positive_BCE_GT_weighted": 0.010229730047285557,
+          "negative_BCE": 0.02143150568008423,
+          "cumulative_optimizer_row_exposures": 3525454
+        },
+        {
+          "step": 107,
+          "loss": 0.015652835369110107,
+          "positive_BCE_GT_weighted": 0.01004931703209877,
+          "negative_BCE": 0.021256351843476295,
+          "cumulative_optimizer_row_exposures": 3558713
+        },
+        {
+          "step": 108,
+          "loss": 0.015478892251849174,
+          "positive_BCE_GT_weighted": 0.009861921891570091,
+          "negative_BCE": 0.021095862612128258,
+          "cumulative_optimizer_row_exposures": 3591972
+        },
+        {
+          "step": 109,
+          "loss": 0.015307625755667686,
+          "positive_BCE_GT_weighted": 0.009723215363919735,
+          "negative_BCE": 0.020892037078738213,
+          "cumulative_optimizer_row_exposures": 3625231
+        },
+        {
+          "step": 110,
+          "loss": 0.015138345770537853,
+          "positive_BCE_GT_weighted": 0.009644391015172005,
+          "negative_BCE": 0.020632300525903702,
+          "cumulative_optimizer_row_exposures": 3658490
+        },
+        {
+          "step": 111,
+          "loss": 0.014972243458032608,
+          "positive_BCE_GT_weighted": 0.0095877880230546,
+          "negative_BCE": 0.02035669796168804,
+          "cumulative_optimizer_row_exposures": 3691749
+        },
+        {
+          "step": 112,
+          "loss": 0.014809347689151764,
+          "positive_BCE_GT_weighted": 0.009500443935394287,
+          "negative_BCE": 0.02011825144290924,
+          "cumulative_optimizer_row_exposures": 3725008
+        },
+        {
+          "step": 113,
+          "loss": 0.014648755080997944,
+          "positive_BCE_GT_weighted": 0.009361369535326958,
+          "negative_BCE": 0.01993614062666893,
+          "cumulative_optimizer_row_exposures": 3758267
+        },
+        {
+          "step": 114,
+          "loss": 0.01449061930179596,
+          "positive_BCE_GT_weighted": 0.00919879786670208,
+          "negative_BCE": 0.01978244073688984,
+          "cumulative_optimizer_row_exposures": 3791526
+        },
+        {
+          "step": 115,
+          "loss": 0.014334877952933311,
+          "positive_BCE_GT_weighted": 0.009059666655957699,
+          "negative_BCE": 0.01961008831858635,
+          "cumulative_optimizer_row_exposures": 3824785
+        },
+        {
+          "step": 116,
+          "loss": 0.014181207865476608,
+          "positive_BCE_GT_weighted": 0.008967307396233082,
+          "negative_BCE": 0.01939510740339756,
+          "cumulative_optimizer_row_exposures": 3858044
+        },
+        {
+          "step": 117,
+          "loss": 0.014030172489583492,
+          "positive_BCE_GT_weighted": 0.008905721828341484,
+          "negative_BCE": 0.0191546231508255,
+          "cumulative_optimizer_row_exposures": 3891303
+        },
+        {
+          "step": 118,
+          "loss": 0.013881942257285118,
+          "positive_BCE_GT_weighted": 0.00883758906275034,
+          "negative_BCE": 0.01892629638314247,
+          "cumulative_optimizer_row_exposures": 3924562
+        },
+        {
+          "step": 119,
+          "loss": 0.013735948130488396,
+          "positive_BCE_GT_weighted": 0.008739763870835304,
+          "negative_BCE": 0.018732132390141487,
+          "cumulative_optimizer_row_exposures": 3957821
+        },
+        {
+          "step": 120,
+          "loss": 0.01359227579087019,
+          "positive_BCE_GT_weighted": 0.008623229339718819,
+          "negative_BCE": 0.01856132224202156,
+          "cumulative_optimizer_row_exposures": 3991080
+        },
+        {
+          "step": 121,
+          "loss": 0.013451118022203445,
+          "positive_BCE_GT_weighted": 0.008517224341630936,
+          "negative_BCE": 0.018385011702775955,
+          "cumulative_optimizer_row_exposures": 4024339
+        },
+        {
+          "step": 122,
+          "loss": 0.013312186114490032,
+          "positive_BCE_GT_weighted": 0.008437927812337875,
+          "negative_BCE": 0.01818644441664219,
+          "cumulative_optimizer_row_exposures": 4057598
+        },
+        {
+          "step": 123,
+          "loss": 0.013175476342439651,
+          "positive_BCE_GT_weighted": 0.00837415736168623,
+          "negative_BCE": 0.0179767943918705,
+          "cumulative_optimizer_row_exposures": 4090857
+        },
+        {
+          "step": 124,
+          "loss": 0.013040933758020401,
+          "positive_BCE_GT_weighted": 0.008299804292619228,
+          "negative_BCE": 0.017782064154744148,
+          "cumulative_optimizer_row_exposures": 4124116
+        },
+        {
+          "step": 125,
+          "loss": 0.01290830783545971,
+          "positive_BCE_GT_weighted": 0.008200363256037235,
+          "negative_BCE": 0.01761625148355961,
+          "cumulative_optimizer_row_exposures": 4157375
+        },
+        {
+          "step": 126,
+          "loss": 0.012777799740433693,
+          "positive_BCE_GT_weighted": 0.008087802678346634,
+          "negative_BCE": 0.017467796802520752,
+          "cumulative_optimizer_row_exposures": 4190634
+        },
+        {
+          "step": 127,
+          "loss": 0.012649573385715485,
+          "positive_BCE_GT_weighted": 0.007987885735929012,
+          "negative_BCE": 0.01731126196682453,
+          "cumulative_optimizer_row_exposures": 4223893
+        },
+        {
+          "step": 128,
+          "loss": 0.012523381039500237,
+          "positive_BCE_GT_weighted": 0.007914824411273003,
+          "negative_BCE": 0.01713193766772747,
+          "cumulative_optimizer_row_exposures": 4257152
+        },
+        {
+          "step": 129,
+          "loss": 0.012399129569530487,
+          "positive_BCE_GT_weighted": 0.007859072647988796,
+          "negative_BCE": 0.016939185559749603,
+          "cumulative_optimizer_row_exposures": 4290411
+        },
+        {
+          "step": 130,
+          "loss": 0.012276791036128998,
+          "positive_BCE_GT_weighted": 0.007797355763614178,
+          "negative_BCE": 0.016756225377321243,
+          "cumulative_optimizer_row_exposures": 4323670
+        },
+        {
+          "step": 131,
+          "loss": 0.012156210839748383,
+          "positive_BCE_GT_weighted": 0.007714813109487295,
+          "negative_BCE": 0.016597608104348183,
+          "cumulative_optimizer_row_exposures": 4356929
+        },
+        {
+          "step": 132,
+          "loss": 0.012037434615194798,
+          "positive_BCE_GT_weighted": 0.007618024945259094,
+          "negative_BCE": 0.0164568442851305,
+          "cumulative_optimizer_row_exposures": 4390188
+        },
+        {
+          "step": 133,
+          "loss": 0.011920453980565071,
+          "positive_BCE_GT_weighted": 0.0075262500904500484,
+          "negative_BCE": 0.016314657405018806,
+          "cumulative_optimizer_row_exposures": 4423447
+        },
+        {
+          "step": 134,
+          "loss": 0.011805117130279541,
+          "positive_BCE_GT_weighted": 0.007452147081494331,
+          "negative_BCE": 0.01615808717906475,
+          "cumulative_optimizer_row_exposures": 4456706
+        },
+        {
+          "step": 135,
+          "loss": 0.011691447347402573,
+          "positive_BCE_GT_weighted": 0.007391779683530331,
+          "negative_BCE": 0.01599111407995224,
+          "cumulative_optimizer_row_exposures": 4489965
+        },
+        {
+          "step": 136,
+          "loss": 0.011579470708966255,
+          "positive_BCE_GT_weighted": 0.007331322878599167,
+          "negative_BCE": 0.015827618539333344,
+          "cumulative_optimizer_row_exposures": 4523224
+        },
+        {
+          "step": 137,
+          "loss": 0.011469098739326,
+          "positive_BCE_GT_weighted": 0.0072622098959982395,
+          "negative_BCE": 0.015675988048315048,
+          "cumulative_optimizer_row_exposures": 4556483
+        },
+        {
+          "step": 138,
+          "loss": 0.01136031374335289,
+          "positive_BCE_GT_weighted": 0.00718885101377964,
+          "negative_BCE": 0.015531777404248714,
+          "cumulative_optimizer_row_exposures": 4589742
+        },
+        {
+          "step": 139,
+          "loss": 0.011253044940531254,
+          "positive_BCE_GT_weighted": 0.007121337112039328,
+          "negative_BCE": 0.015384753234684467,
+          "cumulative_optimizer_row_exposures": 4623001
+        },
+        {
+          "step": 140,
+          "loss": 0.011147183366119862,
+          "positive_BCE_GT_weighted": 0.007062864955514669,
+          "negative_BCE": 0.015231502242386341,
+          "cumulative_optimizer_row_exposures": 4656260
+        },
+        {
+          "step": 141,
+          "loss": 0.011042755097150803,
+          "positive_BCE_GT_weighted": 0.007005980703979731,
+          "negative_BCE": 0.015079529024660587,
+          "cumulative_optimizer_row_exposures": 4689519
+        },
+        {
+          "step": 142,
+          "loss": 0.010939737781882286,
+          "positive_BCE_GT_weighted": 0.006940711289644241,
+          "negative_BCE": 0.014938765205442905,
+          "cumulative_optimizer_row_exposures": 4722778
+        },
+        {
+          "step": 143,
+          "loss": 0.010838070884346962,
+          "positive_BCE_GT_weighted": 0.006865845061838627,
+          "negative_BCE": 0.014810296706855297,
+          "cumulative_optimizer_row_exposures": 4756037
+        },
+        {
+          "step": 144,
+          "loss": 0.010737748816609383,
+          "positive_BCE_GT_weighted": 0.006790908984839916,
+          "negative_BCE": 0.014684588648378849,
+          "cumulative_optimizer_row_exposures": 4789296
+        },
+        {
+          "step": 145,
+          "loss": 0.01063874363899231,
+          "positive_BCE_GT_weighted": 0.006726651452481747,
+          "negative_BCE": 0.014550836756825447,
+          "cumulative_optimizer_row_exposures": 4822555
+        },
+        {
+          "step": 146,
+          "loss": 0.010541027411818504,
+          "positive_BCE_GT_weighted": 0.006674580741673708,
+          "negative_BCE": 0.014407474547624588,
+          "cumulative_optimizer_row_exposures": 4855814
+        },
+        {
+          "step": 147,
+          "loss": 0.010444603860378265,
+          "positive_BCE_GT_weighted": 0.006626115646213293,
+          "negative_BCE": 0.014263092540204525,
+          "cumulative_optimizer_row_exposures": 4889073
+        },
+        {
+          "step": 148,
+          "loss": 0.010349417105317116,
+          "positive_BCE_GT_weighted": 0.006571403704583645,
+          "negative_BCE": 0.014127430506050587,
+          "cumulative_optimizer_row_exposures": 4922332
+        },
+        {
+          "step": 149,
+          "loss": 0.010255416855216026,
+          "positive_BCE_GT_weighted": 0.0065085687674582005,
+          "negative_BCE": 0.01400226540863514,
+          "cumulative_optimizer_row_exposures": 4955591
+        },
+        {
+          "step": 150,
+          "loss": 0.010162599384784698,
+          "positive_BCE_GT_weighted": 0.0064440276473760605,
+          "negative_BCE": 0.013881170190870762,
+          "cumulative_optimizer_row_exposures": 4988850
+        },
+        {
+          "step": 151,
+          "loss": 0.010070929303765297,
+          "positive_BCE_GT_weighted": 0.006384709384292364,
+          "negative_BCE": 0.013757148757576942,
+          "cumulative_optimizer_row_exposures": 5022109
+        },
+        {
+          "step": 152,
+          "loss": 0.009980391710996628,
+          "positive_BCE_GT_weighted": 0.006331354845315218,
+          "negative_BCE": 0.01362942811101675,
+          "cumulative_optimizer_row_exposures": 5055368
+        },
+        {
+          "step": 153,
+          "loss": 0.0098909642547369,
+          "positive_BCE_GT_weighted": 0.006279454566538334,
+          "negative_BCE": 0.013502473942935467,
+          "cumulative_optimizer_row_exposures": 5088627
+        },
+        {
+          "step": 154,
+          "loss": 0.009802615270018578,
+          "positive_BCE_GT_weighted": 0.006225499790161848,
+          "negative_BCE": 0.01337973028421402,
+          "cumulative_optimizer_row_exposures": 5121886
+        },
+        {
+          "step": 155,
+          "loss": 0.009715338237583637,
+          "positive_BCE_GT_weighted": 0.006171050947159529,
+          "negative_BCE": 0.013259625993669033,
+          "cumulative_optimizer_row_exposures": 5155145
+        },
+        {
+          "step": 156,
+          "loss": 0.009629126638174057,
+          "positive_BCE_GT_weighted": 0.006120075937360525,
+          "negative_BCE": 0.013138176873326302,
+          "cumulative_optimizer_row_exposures": 5188404
+        },
+        {
+          "step": 157,
+          "loss": 0.009543947875499725,
+          "positive_BCE_GT_weighted": 0.006073404103517532,
+          "negative_BCE": 0.013014492578804493,
+          "cumulative_optimizer_row_exposures": 5221663
+        },
+        {
+          "step": 158,
+          "loss": 0.009459782391786575,
+          "positive_BCE_GT_weighted": 0.0060271043330430984,
+          "negative_BCE": 0.012892460450530052,
+          "cumulative_optimizer_row_exposures": 5254922
+        },
+        {
+          "step": 159,
+          "loss": 0.009376613423228264,
+          "positive_BCE_GT_weighted": 0.005976637825369835,
+          "negative_BCE": 0.012776589021086693,
+          "cumulative_optimizer_row_exposures": 5288181
+        },
+        {
+          "step": 160,
+          "loss": 0.009294417686760426,
+          "positive_BCE_GT_weighted": 0.005921988748013973,
+          "negative_BCE": 0.012666846625506878,
+          "cumulative_optimizer_row_exposures": 5321440
+        },
+        {
+          "step": 161,
+          "loss": 0.009213186800479889,
+          "positive_BCE_GT_weighted": 0.005867911968380213,
+          "negative_BCE": 0.012558462098240852,
+          "cumulative_optimizer_row_exposures": 5354699
+        },
+        {
+          "step": 162,
+          "loss": 0.00913289189338684,
+          "positive_BCE_GT_weighted": 0.005818984936922789,
+          "negative_BCE": 0.012446798384189606,
+          "cumulative_optimizer_row_exposures": 5387958
+        },
+        {
+          "step": 163,
+          "loss": 0.009053517132997513,
+          "positive_BCE_GT_weighted": 0.00577511778101325,
+          "negative_BCE": 0.012331916950643063,
+          "cumulative_optimizer_row_exposures": 5421217
+        },
+        {
+          "step": 164,
+          "loss": 0.008975047618150711,
+          "positive_BCE_GT_weighted": 0.00573210883885622,
+          "negative_BCE": 0.012217987328767776,
+          "cumulative_optimizer_row_exposures": 5454476
+        },
+        {
+          "step": 165,
+          "loss": 0.00889747217297554,
+          "positive_BCE_GT_weighted": 0.005686250980943441,
+          "negative_BCE": 0.012108692899346352,
+          "cumulative_optimizer_row_exposures": 5487735
+        },
+        {
+          "step": 166,
+          "loss": 0.00882078055292368,
+          "positive_BCE_GT_weighted": 0.005637742578983307,
+          "negative_BCE": 0.012003818526864052,
+          "cumulative_optimizer_row_exposures": 5520994
+        },
+        {
+          "step": 167,
+          "loss": 0.00874497089534998,
+          "positive_BCE_GT_weighted": 0.005589521490037441,
+          "negative_BCE": 0.011900420300662518,
+          "cumulative_optimizer_row_exposures": 5554253
+        },
+        {
+          "step": 168,
+          "loss": 0.008670046925544739,
+          "positive_BCE_GT_weighted": 0.005543517414480448,
+          "negative_BCE": 0.011796576902270317,
+          "cumulative_optimizer_row_exposures": 5587512
+        },
+        {
+          "step": 169,
+          "loss": 0.008596016094088554,
+          "positive_BCE_GT_weighted": 0.005498905666172504,
+          "negative_BCE": 0.011693127453327179,
+          "cumulative_optimizer_row_exposures": 5620771
+        },
+        {
+          "step": 170,
+          "loss": 0.008522876538336277,
+          "positive_BCE_GT_weighted": 0.0054538738913834095,
+          "negative_BCE": 0.011591878719627857,
+          "cumulative_optimizer_row_exposures": 5654030
+        },
+        {
+          "step": 171,
+          "loss": 0.00845060870051384,
+          "positive_BCE_GT_weighted": 0.005408336408436298,
+          "negative_BCE": 0.011492880992591381,
+          "cumulative_optimizer_row_exposures": 5687289
+        },
+        {
+          "step": 172,
+          "loss": 0.008379204198718071,
+          "positive_BCE_GT_weighted": 0.005364071112126112,
+          "negative_BCE": 0.011394336819648743,
+          "cumulative_optimizer_row_exposures": 5720548
+        },
+        {
+          "step": 173,
+          "loss": 0.008308634161949158,
+          "positive_BCE_GT_weighted": 0.005322313867509365,
+          "negative_BCE": 0.011294953525066376,
+          "cumulative_optimizer_row_exposures": 5753807
+        },
+        {
+          "step": 174,
+          "loss": 0.008238885551691055,
+          "positive_BCE_GT_weighted": 0.005281991325318813,
+          "negative_BCE": 0.011195779778063297,
+          "cumulative_optimizer_row_exposures": 5787066
+        },
+        {
+          "step": 175,
+          "loss": 0.008169948123395443,
+          "positive_BCE_GT_weighted": 0.005240819416940212,
+          "negative_BCE": 0.011099076829850674,
+          "cumulative_optimizer_row_exposures": 5820325
+        },
+        {
+          "step": 176,
+          "loss": 0.008101804181933403,
+          "positive_BCE_GT_weighted": 0.005197939928621054,
+          "negative_BCE": 0.01100566890090704,
+          "cumulative_optimizer_row_exposures": 5853584
+        },
+        {
+          "step": 177,
+          "loss": 0.008034455589950085,
+          "positive_BCE_GT_weighted": 0.0051549398340284824,
+          "negative_BCE": 0.0109139708802104,
+          "cumulative_optimizer_row_exposures": 5886843
+        },
+        {
+          "step": 178,
+          "loss": 0.007967900484800339,
+          "positive_BCE_GT_weighted": 0.0051140752620995045,
+          "negative_BCE": 0.01082172617316246,
+          "cumulative_optimizer_row_exposures": 5920102
+        },
+        {
+          "step": 179,
+          "loss": 0.007902136072516441,
+          "positive_BCE_GT_weighted": 0.005075864959508181,
+          "negative_BCE": 0.01072840765118599,
+          "cumulative_optimizer_row_exposures": 5953361
+        },
+        {
+          "step": 180,
+          "loss": 0.007837164215743542,
+          "positive_BCE_GT_weighted": 0.005038764793425798,
+          "negative_BCE": 0.010635563172399998,
+          "cumulative_optimizer_row_exposures": 5986620
+        },
+        {
+          "step": 181,
+          "loss": 0.007772977463901043,
+          "positive_BCE_GT_weighted": 0.00500109838321805,
+          "negative_BCE": 0.010544856078922749,
+          "cumulative_optimizer_row_exposures": 6019879
+        },
+        {
+          "step": 182,
+          "loss": 0.007709572557359934,
+          "positive_BCE_GT_weighted": 0.004962809383869171,
+          "negative_BCE": 0.010456335730850697,
+          "cumulative_optimizer_row_exposures": 6053138
+        },
+        {
+          "step": 183,
+          "loss": 0.00764694157987833,
+          "positive_BCE_GT_weighted": 0.004925103392452002,
+          "negative_BCE": 0.010368779301643372,
+          "cumulative_optimizer_row_exposures": 6086397
+        },
+        {
+          "step": 184,
+          "loss": 0.007585070561617613,
+          "positive_BCE_GT_weighted": 0.004888756200671196,
+          "negative_BCE": 0.01028138492256403,
+          "cumulative_optimizer_row_exposures": 6119656
+        },
+        {
+          "step": 185,
+          "loss": 0.007523949258029461,
+          "positive_BCE_GT_weighted": 0.004853275138884783,
+          "negative_BCE": 0.010194623842835426,
+          "cumulative_optimizer_row_exposures": 6152915
+        },
+        {
+          "step": 186,
+          "loss": 0.007463566958904266,
+          "positive_BCE_GT_weighted": 0.004817785229533911,
+          "negative_BCE": 0.010109348222613335,
+          "cumulative_optimizer_row_exposures": 6186174
+        },
+        {
+          "step": 187,
+          "loss": 0.007403903175145388,
+          "positive_BCE_GT_weighted": 0.004782290197908878,
+          "negative_BCE": 0.010025516152381897,
+          "cumulative_optimizer_row_exposures": 6219433
+        },
+        {
+          "step": 188,
+          "loss": 0.007344948127865791,
+          "positive_BCE_GT_weighted": 0.004747635219246149,
+          "negative_BCE": 0.009942260570824146,
+          "cumulative_optimizer_row_exposures": 6252692
+        },
+        {
+          "step": 189,
+          "loss": 0.007286687381565571,
+          "positive_BCE_GT_weighted": 0.0047142948023974895,
+          "negative_BCE": 0.00985908042639494,
+          "cumulative_optimizer_row_exposures": 6285951
+        },
+        {
+          "step": 190,
+          "loss": 0.007229107432067394,
+          "positive_BCE_GT_weighted": 0.004681664519011974,
+          "negative_BCE": 0.009776550345122814,
+          "cumulative_optimizer_row_exposures": 6319210
+        },
+        {
+          "step": 191,
+          "loss": 0.007172193843871355,
+          "positive_BCE_GT_weighted": 0.004648733884096146,
+          "negative_BCE": 0.009695653803646564,
+          "cumulative_optimizer_row_exposures": 6352469
+        },
+        {
+          "step": 192,
+          "loss": 0.007115940563380718,
+          "positive_BCE_GT_weighted": 0.004615310579538345,
+          "negative_BCE": 0.009616570547223091,
+          "cumulative_optimizer_row_exposures": 6385728
+        },
+        {
+          "step": 193,
+          "loss": 0.007060335949063301,
+          "positive_BCE_GT_weighted": 0.004582205321639776,
+          "negative_BCE": 0.009538466110825539,
+          "cumulative_optimizer_row_exposures": 6418987
+        },
+        {
+          "step": 194,
+          "loss": 0.007005374878644943,
+          "positive_BCE_GT_weighted": 0.004550210665911436,
+          "negative_BCE": 0.009460538625717163,
+          "cumulative_optimizer_row_exposures": 6452246
+        },
+        {
+          "step": 195,
+          "loss": 0.006951050832867622,
+          "positive_BCE_GT_weighted": 0.004519183654338121,
+          "negative_BCE": 0.009382917545735836,
+          "cumulative_optimizer_row_exposures": 6485505
+        },
+        {
+          "step": 196,
+          "loss": 0.006897359155118465,
+          "positive_BCE_GT_weighted": 0.00448831869289279,
+          "negative_BCE": 0.009306399151682854,
+          "cumulative_optimizer_row_exposures": 6518764
+        },
+        {
+          "step": 197,
+          "loss": 0.0068442923948168755,
+          "positive_BCE_GT_weighted": 0.00445715244859457,
+          "negative_BCE": 0.00923143234103918,
+          "cumulative_optimizer_row_exposures": 6552023
+        },
+        {
+          "step": 198,
+          "loss": 0.006791845895349979,
+          "positive_BCE_GT_weighted": 0.004426038358360529,
+          "negative_BCE": 0.009157652966678143,
+          "cumulative_optimizer_row_exposures": 6585282
+        },
+        {
+          "step": 199,
+          "loss": 0.006740008480846882,
+          "positive_BCE_GT_weighted": 0.004395573865622282,
+          "negative_BCE": 0.009084442630410194,
+          "cumulative_optimizer_row_exposures": 6618541
+        },
+        {
+          "step": 200,
+          "loss": 0.00668877549469471,
+          "positive_BCE_GT_weighted": 0.004365846980363131,
+          "negative_BCE": 0.009011703543365002,
+          "cumulative_optimizer_row_exposures": 6651800
+        }
+      ],
+      "final_checkpoint_sha256": "af9a810eb301b9e3d9bce44fa2372979180b24646fa3fbda4ce72cdd5f856776"
+    },
+    {
+      "id": "Casting A512 TRAIN loss",
+      "source": {
+        "source_id": "CASTING-TRAIN-200",
+        "sha256": "ee767ac365133358a3ab442d34c3273e2640ca5a85b78e93864d9b089a7c4575",
+        "bytes": 43816
+      },
+      "completion_source": {
+        "source_id": "CASTING-A512",
+        "sha256": "002e9b1c206f94f45f49fa42d8c30966b6610acca806ec5211b605c0458f0228",
+        "bytes": 43685
+      },
+      "training_role": "TRAIN512 only, frozen 7B features, CAL128 for unchanged final cutoff rule, exposed DEV for final evaluation",
+      "unique_TRAIN_photos": 512,
+      "positive_photos_per_step": 256,
+      "normal_photos_per_step": 256,
+      "final_optimizer_photo_exposures": 102400,
+      "final_checkpoint_step": 200,
+      "intermediate_checkpoint_DEV_performance": null,
+      "points": [
+        {
+          "step": 1,
+          "loss": 0.7138875722885132,
+          "cumulative_optimizer_photo_exposures": 512
+        },
+        {
+          "step": 2,
+          "loss": 0.5361539721488953,
+          "cumulative_optimizer_photo_exposures": 1024
+        },
+        {
+          "step": 3,
+          "loss": 0.44088995456695557,
+          "cumulative_optimizer_photo_exposures": 1536
+        },
+        {
+          "step": 4,
+          "loss": 0.34925299882888794,
+          "cumulative_optimizer_photo_exposures": 2048
+        },
+        {
+          "step": 5,
+          "loss": 0.301766574382782,
+          "cumulative_optimizer_photo_exposures": 2560
+        },
+        {
+          "step": 6,
+          "loss": 0.27908575534820557,
+          "cumulative_optimizer_photo_exposures": 3072
+        },
+        {
+          "step": 7,
+          "loss": 0.2512519359588623,
+          "cumulative_optimizer_photo_exposures": 3584
+        },
+        {
+          "step": 8,
+          "loss": 0.2173013538122177,
+          "cumulative_optimizer_photo_exposures": 4096
+        },
+        {
+          "step": 9,
+          "loss": 0.18744219839572906,
+          "cumulative_optimizer_photo_exposures": 4608
+        },
+        {
+          "step": 10,
+          "loss": 0.16657236218452454,
+          "cumulative_optimizer_photo_exposures": 5120
+        },
+        {
+          "step": 11,
+          "loss": 0.15278087556362152,
+          "cumulative_optimizer_photo_exposures": 5632
+        },
+        {
+          "step": 12,
+          "loss": 0.14182080328464508,
+          "cumulative_optimizer_photo_exposures": 6144
+        },
+        {
+          "step": 13,
+          "loss": 0.130818709731102,
+          "cumulative_optimizer_photo_exposures": 6656
+        },
+        {
+          "step": 14,
+          "loss": 0.11923198401927948,
+          "cumulative_optimizer_photo_exposures": 7168
+        },
+        {
+          "step": 15,
+          "loss": 0.10799040645360947,
+          "cumulative_optimizer_photo_exposures": 7680
+        },
+        {
+          "step": 16,
+          "loss": 0.0982561856508255,
+          "cumulative_optimizer_photo_exposures": 8192
+        },
+        {
+          "step": 17,
+          "loss": 0.09059562534093857,
+          "cumulative_optimizer_photo_exposures": 8704
+        },
+        {
+          "step": 18,
+          "loss": 0.08478890359401703,
+          "cumulative_optimizer_photo_exposures": 9216
+        },
+        {
+          "step": 19,
+          "loss": 0.08014161884784698,
+          "cumulative_optimizer_photo_exposures": 9728
+        },
+        {
+          "step": 20,
+          "loss": 0.07594438642263412,
+          "cumulative_optimizer_photo_exposures": 10240
+        },
+        {
+          "step": 21,
+          "loss": 0.07177621871232986,
+          "cumulative_optimizer_photo_exposures": 10752
+        },
+        {
+          "step": 22,
+          "loss": 0.06756611913442612,
+          "cumulative_optimizer_photo_exposures": 11264
+        },
+        {
+          "step": 23,
+          "loss": 0.06348622590303421,
+          "cumulative_optimizer_photo_exposures": 11776
+        },
+        {
+          "step": 24,
+          "loss": 0.05978615581989288,
+          "cumulative_optimizer_photo_exposures": 12288
+        },
+        {
+          "step": 25,
+          "loss": 0.05665205791592598,
+          "cumulative_optimizer_photo_exposures": 12800
+        },
+        {
+          "step": 26,
+          "loss": 0.0541326142847538,
+          "cumulative_optimizer_photo_exposures": 13312
+        },
+        {
+          "step": 27,
+          "loss": 0.052137669175863266,
+          "cumulative_optimizer_photo_exposures": 13824
+        },
+        {
+          "step": 28,
+          "loss": 0.05049003288149834,
+          "cumulative_optimizer_photo_exposures": 14336
+        },
+        {
+          "step": 29,
+          "loss": 0.048999495804309845,
+          "cumulative_optimizer_photo_exposures": 14848
+        },
+        {
+          "step": 30,
+          "loss": 0.04752679541707039,
+          "cumulative_optimizer_photo_exposures": 15360
+        },
+        {
+          "step": 31,
+          "loss": 0.04601495340466499,
+          "cumulative_optimizer_photo_exposures": 15872
+        },
+        {
+          "step": 32,
+          "loss": 0.0444825254380703,
+          "cumulative_optimizer_photo_exposures": 16384
+        },
+        {
+          "step": 33,
+          "loss": 0.04299062490463257,
+          "cumulative_optimizer_photo_exposures": 16896
+        },
+        {
+          "step": 34,
+          "loss": 0.04160443693399429,
+          "cumulative_optimizer_photo_exposures": 17408
+        },
+        {
+          "step": 35,
+          "loss": 0.04036529362201691,
+          "cumulative_optimizer_photo_exposures": 17920
+        },
+        {
+          "step": 36,
+          "loss": 0.03928053006529808,
+          "cumulative_optimizer_photo_exposures": 18432
+        },
+        {
+          "step": 37,
+          "loss": 0.038327906280756,
+          "cumulative_optimizer_photo_exposures": 18944
+        },
+        {
+          "step": 38,
+          "loss": 0.037468329071998596,
+          "cumulative_optimizer_photo_exposures": 19456
+        },
+        {
+          "step": 39,
+          "loss": 0.036659978330135345,
+          "cumulative_optimizer_photo_exposures": 19968
+        },
+        {
+          "step": 40,
+          "loss": 0.03586948290467262,
+          "cumulative_optimizer_photo_exposures": 20480
+        },
+        {
+          "step": 41,
+          "loss": 0.03507796674966812,
+          "cumulative_optimizer_photo_exposures": 20992
+        },
+        {
+          "step": 42,
+          "loss": 0.0342816598713398,
+          "cumulative_optimizer_photo_exposures": 21504
+        },
+        {
+          "step": 43,
+          "loss": 0.033488497138023376,
+          "cumulative_optimizer_photo_exposures": 22016
+        },
+        {
+          "step": 44,
+          "loss": 0.032712507992982864,
+          "cumulative_optimizer_photo_exposures": 22528
+        },
+        {
+          "step": 45,
+          "loss": 0.03196799382567406,
+          "cumulative_optimizer_photo_exposures": 23040
+        },
+        {
+          "step": 46,
+          "loss": 0.031265128403902054,
+          "cumulative_optimizer_photo_exposures": 23552
+        },
+        {
+          "step": 47,
+          "loss": 0.0306076742708683,
+          "cumulative_optimizer_photo_exposures": 24064
+        },
+        {
+          "step": 48,
+          "loss": 0.02999306470155716,
+          "cumulative_optimizer_photo_exposures": 24576
+        },
+        {
+          "step": 49,
+          "loss": 0.029413992539048195,
+          "cumulative_optimizer_photo_exposures": 25088
+        },
+        {
+          "step": 50,
+          "loss": 0.028861068189144135,
+          "cumulative_optimizer_photo_exposures": 25600
+        },
+        {
+          "step": 51,
+          "loss": 0.028325432911515236,
+          "cumulative_optimizer_photo_exposures": 26112
+        },
+        {
+          "step": 52,
+          "loss": 0.027800649404525757,
+          "cumulative_optimizer_photo_exposures": 26624
+        },
+        {
+          "step": 53,
+          "loss": 0.027283653616905212,
+          "cumulative_optimizer_photo_exposures": 27136
+        },
+        {
+          "step": 54,
+          "loss": 0.02677450329065323,
+          "cumulative_optimizer_photo_exposures": 27648
+        },
+        {
+          "step": 55,
+          "loss": 0.02627543918788433,
+          "cumulative_optimizer_photo_exposures": 28160
+        },
+        {
+          "step": 56,
+          "loss": 0.025789448991417885,
+          "cumulative_optimizer_photo_exposures": 28672
+        },
+        {
+          "step": 57,
+          "loss": 0.025319166481494904,
+          "cumulative_optimizer_photo_exposures": 29184
+        },
+        {
+          "step": 58,
+          "loss": 0.0248658899217844,
+          "cumulative_optimizer_photo_exposures": 29696
+        },
+        {
+          "step": 59,
+          "loss": 0.024429377168416977,
+          "cumulative_optimizer_photo_exposures": 30208
+        },
+        {
+          "step": 60,
+          "loss": 0.02400803007185459,
+          "cumulative_optimizer_photo_exposures": 30720
+        },
+        {
+          "step": 61,
+          "loss": 0.023599427193403244,
+          "cumulative_optimizer_photo_exposures": 31232
+        },
+        {
+          "step": 62,
+          "loss": 0.02320098876953125,
+          "cumulative_optimizer_photo_exposures": 31744
+        },
+        {
+          "step": 63,
+          "loss": 0.022810615599155426,
+          "cumulative_optimizer_photo_exposures": 32256
+        },
+        {
+          "step": 64,
+          "loss": 0.02242700569331646,
+          "cumulative_optimizer_photo_exposures": 32768
+        },
+        {
+          "step": 65,
+          "loss": 0.022049840539693832,
+          "cumulative_optimizer_photo_exposures": 33280
+        },
+        {
+          "step": 66,
+          "loss": 0.021679548546671867,
+          "cumulative_optimizer_photo_exposures": 33792
+        },
+        {
+          "step": 67,
+          "loss": 0.021317074075341225,
+          "cumulative_optimizer_photo_exposures": 34304
+        },
+        {
+          "step": 68,
+          "loss": 0.02096346952021122,
+          "cumulative_optimizer_photo_exposures": 34816
+        },
+        {
+          "step": 69,
+          "loss": 0.020619528368115425,
+          "cumulative_optimizer_photo_exposures": 35328
+        },
+        {
+          "step": 70,
+          "loss": 0.02028563804924488,
+          "cumulative_optimizer_photo_exposures": 35840
+        },
+        {
+          "step": 71,
+          "loss": 0.019961616024374962,
+          "cumulative_optimizer_photo_exposures": 36352
+        },
+        {
+          "step": 72,
+          "loss": 0.019646912813186646,
+          "cumulative_optimizer_photo_exposures": 36864
+        },
+        {
+          "step": 73,
+          "loss": 0.019340677186846733,
+          "cumulative_optimizer_photo_exposures": 37376
+        },
+        {
+          "step": 74,
+          "loss": 0.019042067229747772,
+          "cumulative_optimizer_photo_exposures": 37888
+        },
+        {
+          "step": 75,
+          "loss": 0.018750375136733055,
+          "cumulative_optimizer_photo_exposures": 38400
+        },
+        {
+          "step": 76,
+          "loss": 0.018465088680386543,
+          "cumulative_optimizer_photo_exposures": 38912
+        },
+        {
+          "step": 77,
+          "loss": 0.01818605326116085,
+          "cumulative_optimizer_photo_exposures": 39424
+        },
+        {
+          "step": 78,
+          "loss": 0.017913248389959335,
+          "cumulative_optimizer_photo_exposures": 39936
+        },
+        {
+          "step": 79,
+          "loss": 0.01764676906168461,
+          "cumulative_optimizer_photo_exposures": 40448
+        },
+        {
+          "step": 80,
+          "loss": 0.01738671213388443,
+          "cumulative_optimizer_photo_exposures": 40960
+        },
+        {
+          "step": 81,
+          "loss": 0.01713310368359089,
+          "cumulative_optimizer_photo_exposures": 41472
+        },
+        {
+          "step": 82,
+          "loss": 0.01688576489686966,
+          "cumulative_optimizer_photo_exposures": 41984
+        },
+        {
+          "step": 83,
+          "loss": 0.016644494608044624,
+          "cumulative_optimizer_photo_exposures": 42496
+        },
+        {
+          "step": 84,
+          "loss": 0.01640896126627922,
+          "cumulative_optimizer_photo_exposures": 43008
+        },
+        {
+          "step": 85,
+          "loss": 0.016178809106349945,
+          "cumulative_optimizer_photo_exposures": 43520
+        },
+        {
+          "step": 86,
+          "loss": 0.015953730791807175,
+          "cumulative_optimizer_photo_exposures": 44032
+        },
+        {
+          "step": 87,
+          "loss": 0.015733517706394196,
+          "cumulative_optimizer_photo_exposures": 44544
+        },
+        {
+          "step": 88,
+          "loss": 0.015518000349402428,
+          "cumulative_optimizer_photo_exposures": 45056
+        },
+        {
+          "step": 89,
+          "loss": 0.015307126566767693,
+          "cumulative_optimizer_photo_exposures": 45568
+        },
+        {
+          "step": 90,
+          "loss": 0.015100824646651745,
+          "cumulative_optimizer_photo_exposures": 46080
+        },
+        {
+          "step": 91,
+          "loss": 0.014899087138473988,
+          "cumulative_optimizer_photo_exposures": 46592
+        },
+        {
+          "step": 92,
+          "loss": 0.01470183301717043,
+          "cumulative_optimizer_photo_exposures": 47104
+        },
+        {
+          "step": 93,
+          "loss": 0.014509012922644615,
+          "cumulative_optimizer_photo_exposures": 47616
+        },
+        {
+          "step": 94,
+          "loss": 0.014320443384349346,
+          "cumulative_optimizer_photo_exposures": 48128
+        },
+        {
+          "step": 95,
+          "loss": 0.01413602102547884,
+          "cumulative_optimizer_photo_exposures": 48640
+        },
+        {
+          "step": 96,
+          "loss": 0.013955553993582726,
+          "cumulative_optimizer_photo_exposures": 49152
+        },
+        {
+          "step": 97,
+          "loss": 0.01377889234572649,
+          "cumulative_optimizer_photo_exposures": 49664
+        },
+        {
+          "step": 98,
+          "loss": 0.013605887070298195,
+          "cumulative_optimizer_photo_exposures": 50176
+        },
+        {
+          "step": 99,
+          "loss": 0.013436424545943737,
+          "cumulative_optimizer_photo_exposures": 50688
+        },
+        {
+          "step": 100,
+          "loss": 0.013270392082631588,
+          "cumulative_optimizer_photo_exposures": 51200
+        },
+        {
+          "step": 101,
+          "loss": 0.013107734732329845,
+          "cumulative_optimizer_photo_exposures": 51712
+        },
+        {
+          "step": 102,
+          "loss": 0.012948375195264816,
+          "cumulative_optimizer_photo_exposures": 52224
+        },
+        {
+          "step": 103,
+          "loss": 0.012792267836630344,
+          "cumulative_optimizer_photo_exposures": 52736
+        },
+        {
+          "step": 104,
+          "loss": 0.012639304623007774,
+          "cumulative_optimizer_photo_exposures": 53248
+        },
+        {
+          "step": 105,
+          "loss": 0.012489436194300652,
+          "cumulative_optimizer_photo_exposures": 53760
+        },
+        {
+          "step": 106,
+          "loss": 0.012342562898993492,
+          "cumulative_optimizer_photo_exposures": 54272
+        },
+        {
+          "step": 107,
+          "loss": 0.012198581360280514,
+          "cumulative_optimizer_photo_exposures": 54784
+        },
+        {
+          "step": 108,
+          "loss": 0.01205739751458168,
+          "cumulative_optimizer_photo_exposures": 55296
+        },
+        {
+          "step": 109,
+          "loss": 0.011918934993445873,
+          "cumulative_optimizer_photo_exposures": 55808
+        },
+        {
+          "step": 110,
+          "loss": 0.011783096008002758,
+          "cumulative_optimizer_photo_exposures": 56320
+        },
+        {
+          "step": 111,
+          "loss": 0.011649809777736664,
+          "cumulative_optimizer_photo_exposures": 56832
+        },
+        {
+          "step": 112,
+          "loss": 0.011519011110067368,
+          "cumulative_optimizer_photo_exposures": 57344
+        },
+        {
+          "step": 113,
+          "loss": 0.011390634812414646,
+          "cumulative_optimizer_photo_exposures": 57856
+        },
+        {
+          "step": 114,
+          "loss": 0.011264638975262642,
+          "cumulative_optimizer_photo_exposures": 58368
+        },
+        {
+          "step": 115,
+          "loss": 0.011140946298837662,
+          "cumulative_optimizer_photo_exposures": 58880
+        },
+        {
+          "step": 116,
+          "loss": 0.011019522324204445,
+          "cumulative_optimizer_photo_exposures": 59392
+        },
+        {
+          "step": 117,
+          "loss": 0.010900301858782768,
+          "cumulative_optimizer_photo_exposures": 59904
+        },
+        {
+          "step": 118,
+          "loss": 0.010783231817185879,
+          "cumulative_optimizer_photo_exposures": 60416
+        },
+        {
+          "step": 119,
+          "loss": 0.01066824235022068,
+          "cumulative_optimizer_photo_exposures": 60928
+        },
+        {
+          "step": 120,
+          "loss": 0.010555306449532509,
+          "cumulative_optimizer_photo_exposures": 61440
+        },
+        {
+          "step": 121,
+          "loss": 0.01044434867799282,
+          "cumulative_optimizer_photo_exposures": 61952
+        },
+        {
+          "step": 122,
+          "loss": 0.010335316881537437,
+          "cumulative_optimizer_photo_exposures": 62464
+        },
+        {
+          "step": 123,
+          "loss": 0.010228180326521397,
+          "cumulative_optimizer_photo_exposures": 62976
+        },
+        {
+          "step": 124,
+          "loss": 0.010122880339622498,
+          "cumulative_optimizer_photo_exposures": 63488
+        },
+        {
+          "step": 125,
+          "loss": 0.010019379667937756,
+          "cumulative_optimizer_photo_exposures": 64000
+        },
+        {
+          "step": 126,
+          "loss": 0.009917624294757843,
+          "cumulative_optimizer_photo_exposures": 64512
+        },
+        {
+          "step": 127,
+          "loss": 0.009817586280405521,
+          "cumulative_optimizer_photo_exposures": 65024
+        },
+        {
+          "step": 128,
+          "loss": 0.009719221852719784,
+          "cumulative_optimizer_photo_exposures": 65536
+        },
+        {
+          "step": 129,
+          "loss": 0.009622492827475071,
+          "cumulative_optimizer_photo_exposures": 66048
+        },
+        {
+          "step": 130,
+          "loss": 0.009527379646897316,
+          "cumulative_optimizer_photo_exposures": 66560
+        },
+        {
+          "step": 131,
+          "loss": 0.009433808736503124,
+          "cumulative_optimizer_photo_exposures": 67072
+        },
+        {
+          "step": 132,
+          "loss": 0.009341769851744175,
+          "cumulative_optimizer_photo_exposures": 67584
+        },
+        {
+          "step": 133,
+          "loss": 0.009251208044588566,
+          "cumulative_optimizer_photo_exposures": 68096
+        },
+        {
+          "step": 134,
+          "loss": 0.009162094444036484,
+          "cumulative_optimizer_photo_exposures": 68608
+        },
+        {
+          "step": 135,
+          "loss": 0.009074403904378414,
+          "cumulative_optimizer_photo_exposures": 69120
+        },
+        {
+          "step": 136,
+          "loss": 0.00898811500519514,
+          "cumulative_optimizer_photo_exposures": 69632
+        },
+        {
+          "step": 137,
+          "loss": 0.008903177455067635,
+          "cumulative_optimizer_photo_exposures": 70144
+        },
+        {
+          "step": 138,
+          "loss": 0.008819547481834888,
+          "cumulative_optimizer_photo_exposures": 70656
+        },
+        {
+          "step": 139,
+          "loss": 0.008737245574593544,
+          "cumulative_optimizer_photo_exposures": 71168
+        },
+        {
+          "step": 140,
+          "loss": 0.008656194433569908,
+          "cumulative_optimizer_photo_exposures": 71680
+        },
+        {
+          "step": 141,
+          "loss": 0.008576390333473682,
+          "cumulative_optimizer_photo_exposures": 72192
+        },
+        {
+          "step": 142,
+          "loss": 0.008497796021401882,
+          "cumulative_optimizer_photo_exposures": 72704
+        },
+        {
+          "step": 143,
+          "loss": 0.008420411497354507,
+          "cumulative_optimizer_photo_exposures": 73216
+        },
+        {
+          "step": 144,
+          "loss": 0.00834418460726738,
+          "cumulative_optimizer_photo_exposures": 73728
+        },
+        {
+          "step": 145,
+          "loss": 0.008269090205430984,
+          "cumulative_optimizer_photo_exposures": 74240
+        },
+        {
+          "step": 146,
+          "loss": 0.0081951217725873,
+          "cumulative_optimizer_photo_exposures": 74752
+        },
+        {
+          "step": 147,
+          "loss": 0.008122237399220467,
+          "cumulative_optimizer_photo_exposures": 75264
+        },
+        {
+          "step": 148,
+          "loss": 0.008050445467233658,
+          "cumulative_optimizer_photo_exposures": 75776
+        },
+        {
+          "step": 149,
+          "loss": 0.007979673333466053,
+          "cumulative_optimizer_photo_exposures": 76288
+        },
+        {
+          "step": 150,
+          "loss": 0.007909939624369144,
+          "cumulative_optimizer_photo_exposures": 76800
+        },
+        {
+          "step": 151,
+          "loss": 0.007841209881007671,
+          "cumulative_optimizer_photo_exposures": 77312
+        },
+        {
+          "step": 152,
+          "loss": 0.007773471996188164,
+          "cumulative_optimizer_photo_exposures": 77824
+        },
+        {
+          "step": 153,
+          "loss": 0.007706701289862394,
+          "cumulative_optimizer_photo_exposures": 78336
+        },
+        {
+          "step": 154,
+          "loss": 0.007640863303095102,
+          "cumulative_optimizer_photo_exposures": 78848
+        },
+        {
+          "step": 155,
+          "loss": 0.007575960364192724,
+          "cumulative_optimizer_photo_exposures": 79360
+        },
+        {
+          "step": 156,
+          "loss": 0.007511978503316641,
+          "cumulative_optimizer_photo_exposures": 79872
+        },
+        {
+          "step": 157,
+          "loss": 0.007448872551321983,
+          "cumulative_optimizer_photo_exposures": 80384
+        },
+        {
+          "step": 158,
+          "loss": 0.007386649958789349,
+          "cumulative_optimizer_photo_exposures": 80896
+        },
+        {
+          "step": 159,
+          "loss": 0.0073252832517027855,
+          "cumulative_optimizer_photo_exposures": 81408
+        },
+        {
+          "step": 160,
+          "loss": 0.007264775689691305,
+          "cumulative_optimizer_photo_exposures": 81920
+        },
+        {
+          "step": 161,
+          "loss": 0.007205063942819834,
+          "cumulative_optimizer_photo_exposures": 82432
+        },
+        {
+          "step": 162,
+          "loss": 0.007146166637539864,
+          "cumulative_optimizer_photo_exposures": 82944
+        },
+        {
+          "step": 163,
+          "loss": 0.00708808284252882,
+          "cumulative_optimizer_photo_exposures": 83456
+        },
+        {
+          "step": 164,
+          "loss": 0.0070307510904967785,
+          "cumulative_optimizer_photo_exposures": 83968
+        },
+        {
+          "step": 165,
+          "loss": 0.006974199786782265,
+          "cumulative_optimizer_photo_exposures": 84480
+        },
+        {
+          "step": 166,
+          "loss": 0.006918398663401604,
+          "cumulative_optimizer_photo_exposures": 84992
+        },
+        {
+          "step": 167,
+          "loss": 0.006863330025225878,
+          "cumulative_optimizer_photo_exposures": 85504
+        },
+        {
+          "step": 168,
+          "loss": 0.006808995269238949,
+          "cumulative_optimizer_photo_exposures": 86016
+        },
+        {
+          "step": 169,
+          "loss": 0.0067553436383605,
+          "cumulative_optimizer_photo_exposures": 86528
+        },
+        {
+          "step": 170,
+          "loss": 0.006702413782477379,
+          "cumulative_optimizer_photo_exposures": 87040
+        },
+        {
+          "step": 171,
+          "loss": 0.006650152616202831,
+          "cumulative_optimizer_photo_exposures": 87552
+        },
+        {
+          "step": 172,
+          "loss": 0.006598582025617361,
+          "cumulative_optimizer_photo_exposures": 88064
+        },
+        {
+          "step": 173,
+          "loss": 0.006547664292156696,
+          "cumulative_optimizer_photo_exposures": 88576
+        },
+        {
+          "step": 174,
+          "loss": 0.006497369147837162,
+          "cumulative_optimizer_photo_exposures": 89088
+        },
+        {
+          "step": 175,
+          "loss": 0.006447732914239168,
+          "cumulative_optimizer_photo_exposures": 89600
+        },
+        {
+          "step": 176,
+          "loss": 0.006398709956556559,
+          "cumulative_optimizer_photo_exposures": 90112
+        },
+        {
+          "step": 177,
+          "loss": 0.006350308656692505,
+          "cumulative_optimizer_photo_exposures": 90624
+        },
+        {
+          "step": 178,
+          "loss": 0.0063025192357599735,
+          "cumulative_optimizer_photo_exposures": 91136
+        },
+        {
+          "step": 179,
+          "loss": 0.0062553053721785545,
+          "cumulative_optimizer_photo_exposures": 91648
+        },
+        {
+          "step": 180,
+          "loss": 0.006208684295415878,
+          "cumulative_optimizer_photo_exposures": 92160
+        },
+        {
+          "step": 181,
+          "loss": 0.006162634119391441,
+          "cumulative_optimizer_photo_exposures": 92672
+        },
+        {
+          "step": 182,
+          "loss": 0.0061171469278633595,
+          "cumulative_optimizer_photo_exposures": 93184
+        },
+        {
+          "step": 183,
+          "loss": 0.006072208285331726,
+          "cumulative_optimizer_photo_exposures": 93696
+        },
+        {
+          "step": 184,
+          "loss": 0.006027816329151392,
+          "cumulative_optimizer_photo_exposures": 94208
+        },
+        {
+          "step": 185,
+          "loss": 0.005983968265354633,
+          "cumulative_optimizer_photo_exposures": 94720
+        },
+        {
+          "step": 186,
+          "loss": 0.005940630566328764,
+          "cumulative_optimizer_photo_exposures": 95232
+        },
+        {
+          "step": 187,
+          "loss": 0.005897821392863989,
+          "cumulative_optimizer_photo_exposures": 95744
+        },
+        {
+          "step": 188,
+          "loss": 0.0058555142022669315,
+          "cumulative_optimizer_photo_exposures": 96256
+        },
+        {
+          "step": 189,
+          "loss": 0.00581370759755373,
+          "cumulative_optimizer_photo_exposures": 96768
+        },
+        {
+          "step": 190,
+          "loss": 0.005772387608885765,
+          "cumulative_optimizer_photo_exposures": 97280
+        },
+        {
+          "step": 191,
+          "loss": 0.005731562618166208,
+          "cumulative_optimizer_photo_exposures": 97792
+        },
+        {
+          "step": 192,
+          "loss": 0.005691197235137224,
+          "cumulative_optimizer_photo_exposures": 98304
+        },
+        {
+          "step": 193,
+          "loss": 0.00565130403265357,
+          "cumulative_optimizer_photo_exposures": 98816
+        },
+        {
+          "step": 194,
+          "loss": 0.00561188068240881,
+          "cumulative_optimizer_photo_exposures": 99328
+        },
+        {
+          "step": 195,
+          "loss": 0.0055729057639837265,
+          "cumulative_optimizer_photo_exposures": 99840
+        },
+        {
+          "step": 196,
+          "loss": 0.0055343834683299065,
+          "cumulative_optimizer_photo_exposures": 100352
+        },
+        {
+          "step": 197,
+          "loss": 0.00549627561122179,
+          "cumulative_optimizer_photo_exposures": 100864
+        },
+        {
+          "step": 198,
+          "loss": 0.005458616651594639,
+          "cumulative_optimizer_photo_exposures": 101376
+        },
+        {
+          "step": 199,
+          "loss": 0.005421383306384087,
+          "cumulative_optimizer_photo_exposures": 101888
+        },
+        {
+          "step": 200,
+          "loss": 0.0053845555521547794,
+          "cumulative_optimizer_photo_exposures": 102400
+        }
+      ],
+      "final_checkpoint_sha256": "1010f24ae2d957a6eb2736d48a5bdb04c4ac1051d6d736a08fc975d7080f20e1"
+    }
+  ],
+  "chart_captions": {
+    "ko": "서로 다른 두 TRAIN 학습의 실제 200단계 손실 기록이다. 검출 성능 곡선이 아니며 두 손실의 절댓값을 순위 비교하지 않는다. 중간 checkpoint의 DEV 성능은 미측정이다.",
+    "en": "Actual loss at all 200 steps of two separate TRAIN runs. These are not detection-performance curves; loss magnitudes are not comparable across runs. Intermediate-checkpoint DEV performance is unmeasured.",
+    "vi": "Giá trị loss thực tế ở toàn bộ 200 bước của hai lần huấn luyện TRAIN riêng biệt. Đây không phải đường cong hiệu năng phát hiện; không xếp hạng các lần chạy theo độ lớn loss. Chưa đo hiệu năng DEV ở checkpoint trung gian."
+  }
+}

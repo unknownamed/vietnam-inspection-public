@@ -23,4 +23,17 @@ cd geometry
 python -m unittest discover -s tests
 ```
 
-초기 앱, 통합 하네스의 영역 계산, 배포 안내의 검수 절차, 최종 발표의 다국어 보고서를 함께 수록했습니다. 현장 원본 사진·가중치·내부 설치 패키지는 비공개 자료입니다.
+## 원본별 통합 범위
+
+| 원본 저장소 | 공개본에 담은 내용 |
+| --- | --- |
+| [vietnam-inspection-agent](../prototype) | 초기 앱, 기획서, 개발 명세, 데이터 출처, 테스트를 포함한 기본 브랜치 전체 68개 파일과 커밋 이력 |
+| [mnc-inspection-showcase](../archive/showcase) | 최종 제출 코드·다국어 안내·샘플·녹화 영상·평가 자료를 포함한 기본 브랜치 전체 334개 파일과 커밋 이력 |
+| [mnc-inspection-release](../archive/release) | 사용 안내, 화면 녹화, 자료 출처를 포함한 기본 브랜치 전체 25개 파일 |
+| [mnc-inspection-harness](../archive/harness) | 발표·배포·초기 앱 자료와 파일 내용이 일치하는 186개 원본 파일. 영역 계산 코드와 테스트는 [geometry](../geometry)에도 수록 |
+
+하네스의 내부 장비 식별자·접속 경로가 포함된 개발 기록과 운영 구성, 모델 파일이 든 설치 ZIP은 비공개 원본에 보관합니다. 아래 발표 자료는 공개 샘플을 사용한 대회 시연입니다.
+
+[제출 코드·발표 녹화 원본 다운로드](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009) · [검수 절차 도식](demo/inspection-flow.svg) · [사진 이용 조건](demo/sample-source.md)
+
+원본 폴더의 문서와 링크는 제출 당시 버전입니다. 현재 사용할 수 있는 시연과 보고서는 [프로젝트 첫 화면](../README.md)에서 선택하세요.

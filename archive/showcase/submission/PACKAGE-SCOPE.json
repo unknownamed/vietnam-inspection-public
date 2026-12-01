@@ -1,0 +1,17 @@
+{
+  "role": "LOCAL_DEMO009_DEFAULT_EXISTING008_LIVE_OPTION_NO_NEW_SERVER",
+  "default_entry": "Start.cmd -> local file DEMO009",
+  "optional_entry": "Start-Live.cmd -> existing008 warm attachment",
+  "package_file_check_is_not_browser_or_PDF_PASS": true,
+  "existing8912_active008_unchanged": true,
+  "original009_assets_unchanged": true,
+  "new_servers_or_ports": 0,
+  "new_model_loads": 0,
+  "Thread_saved_reports_reuse": "Main observed item1/R1 KO/VI GET200 and PDF structure read; existing result only",
+  "Thread_new_resident_inspection": "NOT_VERIFIED",
+  "Thread_CU_PDF_viewer": "NOT_VERIFIED",
+  "GUI_recording_download_viewer": "PENDING_MAIN_ACTUAL_ACCEPTANCE",
+  "ZIP_created_by_this_task": false,
+  "private_media_included": false,
+  "archived_host_templates_not_coldstart_installers": true
+}

@@ -1,0 +1,160 @@
+{
+  "role": "preserved_exposed_development_evaluations_not_factory_FINAL_or_current_model_attestation",
+  "units": "ratios in [0,1], counts exact as recorded",
+  "targets_not_measurements": {
+    "image_recall": 0.95,
+    "normal_FPR_max": 0.02,
+    "instance_recall_IoU05_one_to_one": 0.9,
+    "box_precision": 0.9,
+    "supported_type_macro_F1": 0.9
+  },
+  "rows": [
+    {
+      "id": "Surface GTweighted200 / exposed DEV32",
+      "source_id": "SURFACE-DEV32",
+      "scope": "preserved development evaluation; not a current resident-model byte attestation",
+      "positive_images": 12,
+      "normal_images": 20,
+      "image_recall": 0.25,
+      "normal_FPR": 0.0,
+      "counts": {
+        "fn": 9,
+        "fp": 0,
+        "tn": 20,
+        "tp": 3
+      },
+      "instance_GT": 20,
+      "instance_IoU05_one_to_one_recall": 0.1,
+      "box_precision": 0.6666666666666666,
+      "matched_instances": 2,
+      "predicted_boxes": 3,
+      "type_macro_F1": null
+    },
+    {
+      "id": "Thread T7 / GT-ROI conditional",
+      "source_id": "THREAD-CONDITIONAL",
+      "scope": "GT ROI supplied; not detection-to-type",
+      "positive_images": 14,
+      "normal_images": null,
+      "GT_ROIs": 27,
+      "type_correct_ROIs": 26,
+      "image_recall": null,
+      "normal_FPR": null,
+      "instance_IoU05_one_to_one_recall": null,
+      "box_precision": null,
+      "type_macro_F1": 0.961038961038961,
+      "type_macro_F1_role": "conditional only"
+    },
+    {
+      "id": "Casting A512 head200 / exposed DEV32",
+      "source_id": "CASTING-A512",
+      "scope": "image GT only; legacy preserved path, not 009 DEMO capability",
+      "positive_images": 16,
+      "normal_images": 16,
+      "image_recall": 1.0,
+      "normal_FPR": 0.0,
+      "instance_IoU05_one_to_one_recall": null,
+      "box_precision": null,
+      "type_macro_F1": null
+    },
+    {
+      "id": "Casting A512 head200 / additional exposed DEV128",
+      "source_id": "CASTING-A512",
+      "scope": "image GT only; same final200, disjoint extension to DEV160",
+      "positive_images": 64,
+      "normal_images": 64,
+      "image_recall": 1.0,
+      "normal_FPR": 0.0,
+      "instance_IoU05_one_to_one_recall": null,
+      "box_precision": null,
+      "type_macro_F1": null
+    },
+    {
+      "id": "Team AMF / direct raw 2039 subset",
+      "source_id": "TEAM-2039-RAW",
+      "scope": "supplied trained S2b backbone and product head; raw detector policy; no new fitting",
+      "positive_images": 477,
+      "normal_images": 579,
+      "image_recall": 0.6415094339622641,
+      "normal_FPR": 0.03454231433506045,
+      "counts": {
+        "tp": 306,
+        "fn": 171,
+        "fp": 20,
+        "tn": 559
+      },
+      "semantic_mean_defect_IoU": 0.15338520069955996,
+      "instance_IoU05_one_to_one_recall": null,
+      "box_precision": null,
+      "type_macro_F1": null
+    },
+    {
+      "id": "Team ANMF / direct raw 2039 subset",
+      "source_id": "TEAM-2039-RAW",
+      "scope": "supplied trained S2b backbone and product head; raw detector policy; no new fitting",
+      "positive_images": 447,
+      "normal_images": 536,
+      "image_recall": 0.3243847874720358,
+      "normal_FPR": 0.005597014925373134,
+      "counts": {
+        "tp": 145,
+        "fn": 302,
+        "fp": 3,
+        "tn": 533
+      },
+      "semantic_mean_defect_IoU": 0.07674551252336614,
+      "instance_IoU05_one_to_one_recall": null,
+      "box_precision": null,
+      "type_macro_F1": null
+    },
+    {
+      "id": "Thread native-context / separate unadopted experiment",
+      "source_id": "THREAD-NATIVE-EXPERIMENT",
+      "scope": "not registered conditional API, not automatic replacement",
+      "positive_images": 14,
+      "normal_images": 18,
+      "image_recall": 1.0,
+      "normal_FPR": 0.1111111111111111,
+      "counts": {
+        "tp": 14,
+        "fn": 0,
+        "fp": 2,
+        "tn": 16
+      },
+      "instance_GT": 27,
+      "instance_IoU05_one_to_one_recall": 0.2222222222222222,
+      "box_precision": 0.09523809523809523,
+      "matched_instances": 6,
+      "predicted_boxes": 63,
+      "type_macro_F1": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SURFACE-DEV32",
+      "sha256": "ac05f5f8ac0b633980b5fc8ce7b290b70b720b81e001824f17da019bd34719a5",
+      "bytes": 124701
+    },
+    {
+      "source_id": "THREAD-CONDITIONAL",
+      "sha256": "6837610aa9da2632ff3499a642266ae553a5eecc145d0bc0e5195babe50ef4bd",
+      "bytes": 4781
+    },
+    {
+      "source_id": "CASTING-A512",
+      "sha256": "002e9b1c206f94f45f49fa42d8c30966b6610acca806ec5211b605c0458f0228",
+      "bytes": 43685
+    },
+    {
+      "source_id": "TEAM-2039-RAW",
+      "sha256": "46b484ee9cc38e343c87fb428ad16b3e1ce264c583a4a16b1bf077ac05447c29",
+      "bytes": 1363
+    },
+    {
+      "source_id": "THREAD-NATIVE-EXPERIMENT",
+      "sha256": "9de7dfdca896bb63d8a8226695baf6d50036f382d19cda131c6548e62812ac84",
+      "bytes": 107621
+    }
+  ],
+  "no_recalculation": true
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "mode": "standalone_demo_file_only",
+  "entry_file": "demo/demo.html",
+  "presentation_build": "009",
+  "expected_files": [
+    {
+      "path": "demo/demo-pdf-v2.js",
+      "sha256": "a2f76b31fad66505e2f25e105341450f664df34dc0d7dca9aed62ff0ef57fe78",
+      "bytes": 15032
+    },
+    {
+      "path": "demo/demo-sample.js",
+      "sha256": "87e76487057a1b899049878d7e77cc16db09b5ec9f018d4dfa2ee9ed087400c7",
+      "bytes": 831193
+    },
+    {
+      "path": "demo/demo.css",
+      "sha256": "ec09fb47fd8ea4e159fba50b31aa58519f7d5dacebc721d9eb95ecd52a991ae7",
+      "bytes": 14746
+    },
+    {
+      "path": "demo/demo.html",
+      "sha256": "df4236d5d9c1fec7f29cb5e7629eda295c8bd2b2b1e41f22646157e0a33b0680",
+      "bytes": 9313
+    },
+    {
+      "path": "demo/demo.js",
+      "sha256": "fa33255fa721cb7817ef4ddd0671a37552c6f635f3e458eba825cda26036fc2c",
+      "bytes": 39580
+    },
+    {
+      "path": "demo/logo.png",
+      "sha256": "cc2a5ce58254bcd1431fb7a7b401870e5c85d5ee710f4f9dd1bbf0b42b9beddf",
+      "bytes": 3911
+    },
+    {
+      "path": "demo/operator.css",
+      "sha256": "82f3cf45ae58fa0acefaac379eeb9a4e41f63b6ebd301ce53e2e3146624f9285",
+      "bytes": 21570
+    },
+    {
+      "path": "demo/operator.js",
+      "sha256": "79d216cea42f695e7fd31a68d2c5fdca0afdf6c6ff045670cb594d9c93d744a1",
+      "bytes": 7849
+    },
+    {
+      "path": "demo/report.css",
+      "sha256": "94593526ae9170b31019397f75a920009e60eb90064f63af6320cdb249ed4785",
+      "bytes": 6769
+    },
+    {
+      "path": "demo/report.js",
+      "sha256": "d3a01f71bd99d2b4d86a70c0a32062a4835e999e9333736bc982c1635920390a",
+      "bytes": 56228
+    },
+    {
+      "path": "demo/roi-fine-controls.css",
+      "sha256": "612e6cd07bb74aa3f80ffb4268de971238b630f854930da764d84dc849f54cbb",
+      "bytes": 3489
+    },
+    {
+      "path": "demo/roi-fine-controls.js",
+      "sha256": "f73aa4773ec70628307e64c9f5eb723da383cc09246c063ec4a74eaf9e50d62e",
+      "bytes": 15699
+    },
+    {
+      "path": "demo/roi-pointer-v2.css",
+      "sha256": "0ee7b27a48a3055f64b41cf4676ed10ec25ab17eda5c0e8f413854be56671b22",
+      "bytes": 2588
+    },
+    {
+      "path": "demo/roi-pointer-v2.js",
+      "sha256": "274b204fb1a105c1c43e57b92af6cc65fe5383e9cd405fa1407eebaacc22719f",
+      "bytes": 7514
+    }
+  ]
+}

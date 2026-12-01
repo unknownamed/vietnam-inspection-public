@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+models/
+vendor/
+runs/
+records/reviews.sqlite
+secrets.*
+*.env
+qa/
+reviews/role_packets.json
+reviews/locale_audit.json
+reviews/model_runs/

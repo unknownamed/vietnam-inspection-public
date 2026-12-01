@@ -1,0 +1,37 @@
+{
+  "checked_on": "2026-10-08",
+  "pages": 3,
+  "sections": 3,
+  "figures": 6,
+  "body_and_captions_characters": 884,
+  "actual_samples": {
+    "normal": 1,
+    "defect": 2,
+    "split": "train",
+    "source_hashes_verified": true
+  },
+  "annotation_scope": "Ground-truth boxes from provider masks; no model prediction or fabricated performance",
+  "docx_qa": {
+    "all_pages_visually_inspected": true,
+    "method": "Packaged render_docx.py rasterization with existing hidden Word conversion fallback",
+    "sha256": "006d5ce5eb96a73501f99a2372b692717e3947bdf4ce8a4c904138a460c2a844"
+  },
+  "html_qa": {
+    "desktop": {
+      "sections": 3,
+      "figures": 6,
+      "documentOverflow": false,
+      "textOverflow": 0
+    },
+    "mobile": {
+      "documentOverflow": false
+    },
+    "pageErrors": [],
+    "externalRequests": 0,
+    "photoZoom": "PASS",
+    "anchorNavigation": "PASS"
+  },
+  "html_sha256": "12bf553e52f9e24558864fcc16487c03d0bc91e859adce5850110a47ed364898",
+  "actual_model_evaluation": "NOT_RUN",
+  "native_translation_approval": "NOT_DONE"
+}

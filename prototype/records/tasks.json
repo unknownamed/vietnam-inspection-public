@@ -1,0 +1,15 @@
+{
+  "policy": "Each task is complete only with evidence and a passing acceptance check. Do not auto mark physical defect type or cause as verified.",
+  "tasks": [
+    {"id":"T01","depends_on":[],"title":"Install isolated environment and record package lock","acceptance":"GPU preflight passes; environment file saved","status":"todo"},
+    {"id":"T02","depends_on":[],"title":"Acquire dataset and model under their access terms","acceptance":"Local paths, provenance, SHA256 and license records exist","status":"todo"},
+    {"id":"T03","depends_on":["T02"],"title":"Audit and freeze dataset splits","acceptance":"No cross-split duplicates; expected counts; data_audit.json exists","status":"todo"},
+    {"id":"T04","depends_on":["T01","T03"],"title":"Run frozen feature baseline","acceptance":"Bank and calibration artifacts; validation results and runtime recorded","status":"todo"},
+    {"id":"T05","depends_on":["T04"],"title":"Compare backbones preprocessing and bank size on validation","acceptance":"experiment registry and decision record include failures and selected config","status":"todo"},
+    {"id":"T06","depends_on":["T05"],"title":"Evaluate selected configuration on locked test set","acceptance":"Test release recorded; predictions and metrics saved","status":"todo"},
+    {"id":"T07","depends_on":["T04"],"title":"Complete inspector workflow and multilingual reports","acceptance":"New upload, review history, correction, report export, i18n checks pass","status":"todo"},
+    {"id":"T08","depends_on":["T07"],"title":"Validate Vietnamese terminology with a local reviewer","acceptance":"Glossary approval record and usability observations exist","status":"todo"},
+    {"id":"T09","depends_on":["T06","T07"],"title":"Package offline and server deployment","acceptance":"Fresh machine smoke test; optional overseas access test; rollback and backup tested","status":"todo"},
+    {"id":"T10","depends_on":["T08","T09"],"title":"Prepare evidence based English presentation","acceptance":"Real result gallery including failures; decision trail; recorded fallback","status":"todo"}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-10-08T06:59:16.956985+00:00",
+  "contract_tests": {
+    "count": 12,
+    "result": "PASS",
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "ui_smoke": {
+    "result": "PASS",
+    "command": "python tests/ui_smoke.py",
+    "scope": "Isolated synthetic fixtures; three language rendering, human confirmation and SQLite persistence; not visual browser QA or model performance"
+  },
+  "dependencies": {
+    "pip_check": "PASS",
+    "lockfile": "requirements-win-core.lock.txt"
+  },
+  "localization": {
+    "structural_checks": "PASS",
+    "semantic_release": "PENDING_REVIEW",
+    "actual_language_model_calls": "NOT_RUN",
+    "factory_native_review": "NOT_DONE"
+  },
+  "model_pipeline": {
+    "actual_checkpoint_test": "NOT_RUN",
+    "real_dataset_evaluation": "NOT_RUN",
+    "reason": "PyTorch, local backbone repository, dataset and authorized checkpoint not installed or acquired in this task"
+  },
+  "document_qa": {
+    "pages": 22,
+    "all_pages_visually_inspected": true,
+    "conversion": "Installed Word hidden PDF fallback after native soffice.exe missing; packaged render_docx.py Poppler rasterization",
+    "final_docx_sha256": "c10786def64056a46c4e7e0d6538c7b718ad37fccb82c6b3df91df0559cc1f04"
+  },
+  "core_packages": {
+    "numpy": "2.5.3",
+    "Pillow": "12.3.0",
+    "jsonschema": "4.26.0",
+    "streamlit": "1.65.0"
+  },
+  "source_hashes": {
+    "app.py": "7d785e1a939d97a2b2c98b55c986ce658eb8fd94595a7e5a03c633ec55a7e493",
+    "core.py": "3953bd82a1656bba81ce5f93df206ccb59052783b8fc843cf776ee2641580073",
+    "data_adapter.py": "71cc4e4ae4a736da741f93616a25f551ae189e21a18def0b4e6904c43efb552f",
+    "encoder.py": "f742c8db687e7f723e4a0ad05d82ae7a27ce4fdfa08f451b8309491a62f04b0d",
+    "harness.py": "cb4d2523906e26717a5f49896429bd4b58267083908678217835939ffb7858e3",
+    "locale_harness.py": "20240e83a9f939fa584f8cde2c89207d4e1fb70c2ced618adeef29ac101c3b26",
+    "role_runner.py": "d9af68a8115d4949f795326b3e3fcc58a84058b0278f08c763d7acb30aba033e"
+  },
+  "production_deployment": "NOT_DONE"
+}

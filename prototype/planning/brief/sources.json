@@ -1,0 +1,76 @@
+{
+  "dataset": "KSDD2",
+  "source_page": "https://www.vicos.si/resources/kolektorsdd2/",
+  "dataset_zip": "https://data.vicos.si/datasets/KSDD/KolektorSDD2.zip",
+  "split": "train",
+  "attribution": "Kolektor Group d.o.o.; ViCoS Lab; Bozic, Tabernik and Skocaj 2021 Mixed supervision for surface-defect detection",
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "examples": [
+    {
+      "sample_id": "11009",
+      "zip_image_member": "train/11009.png",
+      "zip_mask_member": "train/11009_GT.png",
+      "image_file": "11009.png",
+      "mask_file": "11009_GT.png",
+      "is_defect": false,
+      "dimensions": [
+        228,
+        637
+      ],
+      "bbox": null,
+      "image_sha256": "c57bc6a21473f930e07ed8712ad0275213a64c3cd7297e147dd2ba2bbab0af79",
+      "mask_sha256": "85b03bb1db070faf4a49483f9d64d2fd59046202cda3eddd9f537e4dbfb46834"
+    },
+    {
+      "sample_id": "11612",
+      "zip_image_member": "train/11612.png",
+      "zip_mask_member": "train/11612_GT.png",
+      "image_file": "11612.png",
+      "mask_file": "11612_GT.png",
+      "is_defect": true,
+      "dimensions": [
+        229,
+        640
+      ],
+      "bbox": [
+        103,
+        30,
+        229,
+        453
+      ],
+      "image_sha256": "e56f62325016ba1caf63a5040016dd79b081740ebb11d1060d7781ebbe48bbe7",
+      "mask_sha256": "a895148bf39b3f71c4822f8378364707bc028cdc5ba349a8d3927dd809ca78c2"
+    },
+    {
+      "sample_id": "12071",
+      "zip_image_member": "train/12071.png",
+      "zip_mask_member": "train/12071_GT.png",
+      "image_file": "12071.png",
+      "mask_file": "12071_GT.png",
+      "is_defect": true,
+      "dimensions": [
+        231,
+        634
+      ],
+      "bbox": [
+        28,
+        0,
+        211,
+        291
+      ],
+      "image_sha256": "956f077ae19b92ee664616138e1e1a707a35f4777842ff1f44e3602d9fb06bfd",
+      "mask_sha256": "9d5819120b6ea629c5b174d31f9ae6b7e3cfedbf6807b1fc3580861068f4c6d3"
+    }
+  ],
+  "transformations": [
+    "Display scaling",
+    "Aspect-preserving letterbox example",
+    "Zoom crop",
+    "Bounding box from supplied ground-truth mask"
+  ],
+  "annotation_scope": "Supplied dataset annotation, not DINOv3 prediction",
+  "actual_model_results": false,
+  "bytes_retrieved": 2636465,
+  "archive_bytes": 853126555
+}

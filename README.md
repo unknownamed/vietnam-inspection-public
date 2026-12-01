@@ -46,7 +46,7 @@ MSDD에서 추가 학습에 따른 평균 정밀도 차이는 **0.15%p**였고, 
 | [검수 절차 도식](docs/demo/inspection-flow.svg) | 품목 선택, 사진 등록, 검수, 보고서 저장 순서를 한국어·베트남어로 볼 수 있습니다. |
 | 저장된 보고서 | 같은 시연 결과를 [한국어](docs/demo/report-ko.pdf), [영어](docs/demo/report-en.pdf), [베트남어](docs/demo/report-vi.pdf) PDF로 비교할 수 있습니다. |
 
-[테스트 실행 방법과 공개 범위](docs/implementation.md)
+[검사 코드와 테스트 실행 방법](docs/implementation.md) · [원본 4개 저장소의 통합 범위](docs/implementation.md#원본별-통합-범위) · [발표 패키지](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009)
 
 ## 대회와 팀
 
