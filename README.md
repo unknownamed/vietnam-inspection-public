@@ -11,6 +11,8 @@
 
 시연의 **부위 검토** 단계입니다. 오른쪽 목록의 번호는 사진에 표시한 위치와 대응합니다. [저장한 보고서의 같은 부위 보기](docs/demo/inspection-regions.png)
 
+[이전 개발 기록](docs/history/README.md) · [날짜별 변경 내역](docs/history/commits.md)
+
 ## 현장에서 가져온 질문
 
 금속 표면에 밝은 자국이 보일 때, 다음 검수자는 사진의 어디를 다시 봐야 할까요? 팀은 M&C Electronics Vina가 제시한 제조 현장 과제에서 출발해, 의심 부위를 찾는 단계와 사람이 확인한 내용을 보고서에 옮기는 단계를 연결했습니다.
@@ -51,6 +53,10 @@ MSDD에서 추가 학습에 따른 평균 정밀도 차이는 **0.15%p**였고, 
 ## 대회와 팀
 
 과학기술정보통신부와 정보통신기획평가원이 주최하고 국립창원대학교 SW중심대학사업단이 주관한 프로그램입니다. 국립창원대와 FPT대 학생 24명이 6개 연합팀을 꾸려 하노이에서 나흘간 제조 현장 과제를 개발했습니다. 우리 팀은 부품 외관 검사와 다국어 보고서 시연을 발표해 <strong>FPT코리아상(최우수상·3등)</strong>을 받았습니다.
+
+<a href="https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1437157"><img src="docs/competition/hanoi-hackathon.png" width="720" alt="하노이 글로벌 AI 해커톤 무대 앞에 모인 대회 참가자 단체사진"></a>
+
+하노이 글로벌 AI 해커톤 참가자 단체사진. 사진 제공 · 국립창원대학교.
 
 [국립창원대 현장 기사](https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1436335) · [국립창원대 시상식 기사](https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1437157)
 
