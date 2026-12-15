@@ -7,9 +7,9 @@
 
 [한국어 시연 영상](docs/demo/inspection-ko.mp4) · [Tiếng Việt](docs/demo/inspection-vi.mp4) · [English](docs/demo/inspection-en.mp4) · [시연에서 저장한 검사 보고서 PDF](docs/demo/report-ko.pdf)
 
-<a href="docs/demo/region-editor.png"><img src="docs/demo/region-editor.png" width="720" alt="공개 샘플 사진에서 검사 영역 세 곳을 표시하고 선택한 부위의 위치를 조정하는 화면"></a>
+<a href="docs/demo/inspection-ko.mp4"><img src="docs/demo/inspection-demo.gif" width="720" alt="공개 샘플 사진에서 부위 후보를 제안받아 위치를 옮기고, 부위별 검토 결과와 검수 의견을 PDF 보고서로 저장하는 시연"></a>
 
-시연의 **부위 검토** 단계입니다. 오른쪽 목록의 번호는 사진에 표시한 위치와 대응합니다. [저장한 보고서의 같은 부위 보기](docs/demo/inspection-regions.png)
+사진 선택 → 부위 제안·조정 → 확정 → 부위별 검토 → 검수 의견 저장 → PDF 보고서까지 이어지는 시연입니다. [부위 편집 화면 크게 보기](docs/demo/region-editor.png) · [저장한 보고서의 같은 부위 보기](docs/demo/inspection-regions.png)
 
 [공개 데이터 실험 결과](#무엇을-실험했나요) · [이전 개발 기록](docs/history/README.md) · [발표 자료 다운로드](https://github.com/unknownamed/vietnam-inspection-public/releases/tag/final009)
 
