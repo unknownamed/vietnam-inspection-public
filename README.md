@@ -56,7 +56,7 @@ MSDD에서 추가 학습에 따른 평균 정밀도 차이는 **0.15%p**였고, 
 
 <a href="https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1437157"><img src="docs/competition/hanoi-hackathon.png" width="720" alt="하노이 글로벌 AI 해커톤 무대 앞에 모인 대회 참가자 단체사진"></a>
 
-하노이 글로벌 AI 해커톤 참가자 단체사진. 사진 제공 · 국립창원대학교.
+SW-DNA² 글로벌 산학해커톤 참가자 단체사진. 사진 제공 · 국립창원대학교.
 
 [국립창원대 현장 기사](https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1436335) · [국립창원대 시상식 기사](https://www.changwon.ac.kr/portal/na/ntt/selectNttInfo.do?mi=13606&nttSn=1437157)
 
