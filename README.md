@@ -2,7 +2,7 @@
 
 **검수자가 사진에서 표시한 부위와 판정 이유를 같은 보고서에 남기는 제조 AI 프로젝트입니다.**
 
-**최우수상 · FPT코리아상 (3등)**<br>
+**최우수상 · FPT코리아 사장상 (3등)**<br>
 2026년 10월 · 베트남 하노이 FPT대학교 · CWNU SW-DNA² 글로벌 프론티어 프로그램 글로벌 산학 해커톤
 
 [한국어 시연 영상](docs/demo/inspection-ko.mp4) · [Tiếng Việt](docs/demo/inspection-vi.mp4) · [English](docs/demo/inspection-en.mp4) · [시연에서 저장한 검사 보고서 PDF](docs/demo/report-ko.pdf)
